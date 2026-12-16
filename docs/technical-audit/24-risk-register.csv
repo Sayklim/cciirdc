@@ -1,0 +1,16 @@
+id,risk,likelihood,impact,rating,related,mitigation,owner
+R-01,Forged admin token if JWT secret unset,Unknown,Critical,High,F-001,Verify and rotate (T-001/T-002/T-005),Hosting admin + dev
+R-02,Secrets or DB dumps reachable from the web,Unknown,Critical,High,F-003;F-028,Authorized check; move files out (T-001/T-010),Hosting admin
+R-03,Admin password brute force,Medium,High,High,F-005,Rate limit + MFA (T-006/T-040),Dev
+R-04,Exploited dependency vulnerability,Medium,High,High,F-012,Patch and monitor (T-011),Dev
+R-05,Content loss with no tested backup,Medium,High,High,doc 18,Backup and restore drill (T-045),Hosting admin
+R-06,Outage from single process/host,Medium,Medium,Medium,doc 14,Monitoring and restart policy (T-044/T-047),Hosting admin
+R-07,Refactoring breaks behavior,Medium,Medium,Medium,F-014,Contract tests first (T-016),Dev
+R-08,Image migration corrupts data,Low,High,Medium,F-011,Checksums and backup (T-029),Dev
+R-09,URL changes lose search ranking,Medium,Medium,Medium,F-022,301 map and sitemap (T-033),Dev
+R-10,CSP breaks site features,Medium,Low,Low,F-004,Report-only first on staging (T-007),Dev
+R-11,Single developer dependency (bus factor),High,Medium,High,F-021 docs,Documentation and Git (T-004/T-021),Management
+R-12,Personal data collected without policy,Medium,Medium,Medium,F-018,Retention and privacy notice (T-025),Management
+R-13,Scope creep into new services,Medium,Medium,Medium,doc 16,Phase gates and approvals,Management
+R-14,Amharic rendering issues on some devices,Low,Medium,Low,F-022,Self-hosted font and device tests (T-024),Dev
+R-15,Node 20 end of life on host,Medium,Medium,Medium,doc 03,Upgrade runtime on staging first,Hosting admin

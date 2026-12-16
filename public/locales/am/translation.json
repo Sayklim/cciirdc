@@ -1,0 +1,188 @@
+{
+    "nav": {
+        "home": "መነሻ",
+        "about": "ስለ CCIIRDC",
+        "services": "አገልግሎቶች",
+        "news": "ዜና",
+        "gallery": "ጋለሪ",
+        "downloads": "መረጃዎች",
+        "contact": "ያግኙን",
+        "admin": "አስተዳደር",
+        "language_toggle": "ወደ እንግሊዝኛ ቀይር",
+        "title": "የኬሚካል እና ኮንስትራክሽን ግብዓቶች ኢንዱስትሪ ምርምርና ልማት ማዕከል",
+        "read_more": "ተጨማሪ ያንብቡ"
+    },
+    "hero": {
+        "title": "የኬሚካልና ኮንስትራክሽን ግብዓቶች ኢንዱስትሪን ማዘመን",
+        "subtitle": "CCIIRDC: በኢትዮጵያ የኬሚካልና ኮንስትራክሽን ግብዓቶች ዘርፍ ምርምርንና ጥራትን ማራመድ።",
+        "cta": "ስራዎቻችንን ያስሱ",
+        "learn_more": "ተጨማሪ ይወቁ",
+        "hud_global": "ወቅታዊ መረጃዎች",
+        "hud_status": "ተቋማዊ መረጃ",
+        "sector_intel": "የዘርፍ ምርምር",
+        "headlines_sync": "በየቀኑ የሚታደስ",
+        "all_intel": "ሁሉንም ዜናዎች ይመልከቱ"
+    },
+    "home": {
+        "headlines": "የቅርብ ጊዜ የኢንዱስትሪ ዜናዎች",
+        "strategy_title": "የዘርፍ ማዘመኛ",
+        "strategy_desc": "CCIIRDC በኬሚካል እና በኮንስትራክሽን ግብዓቶች ዘርፍ የተሰማሩ ፋብሪካዎችን አቅም መገንባት እና የቴክኖሎጂ ሽግግርን ለማፋጠን ቆርጦ ተነስቷል።",
+        "mission_directive": "የእኛ ተልዕኮ",
+        "ai_integration": "የምርምር ልማት",
+        "ai_desc": "ለኢንዱስትሪ ግብዓት የሚሆኑ አማራጭ ጥሬ ዕቃዎችን እና ዘላቂ የኬሚካል መፍትሄዎችን ማጥናት።",
+        "data_fabric": "የጥራት ማረጋገጫ",
+        "data_desc": "ዓለም አቀፍ ደረጃዎችን የጠበቁ የላቦራቶሪ ምርመራዎችን ማረጋገጥ።",
+        "explore_roadmap": "የስትራቴጂውን የመንገድ ካርታ ያስሱ",
+        "phase_status": "የማዘመን ሁኔታ",
+        "national_goal": "የኤክስፖርት እድገት",
+        "rd_works": "የምርምርና ልማት ፕሮጀክቶች",
+        "rd_desc": "የኢትዮጵያን የኮንስትራክሽንና ኬሚካል ዘርፍ የወደፊት ተስፋ መፍጠር።",
+        "project_status": "የጥራት ፕሮቶኮል ያስፈልጋል",
+        "view_project": "ዝርዝሩን ይመልከቱ",
+        "partners": "ስትራቴጂካዊ አጋሮች",
+        "institutional": "ተቋማዊ",
+        "alliance": "ትብብር",
+        "feedback_title": "ተቋማዊ አስተያየት",
+        "rate_us": "አገልግሎታችንን ይገምግሙ",
+        "rating_recorded": "Rating Recorded",
+        "rate_platform": "መድረኩን ይገምግሙ",
+        "full_name": "ሙሉ ስም",
+        "org_name": "ድርጅት / ስም",
+        "email_address": "ኢሜይል አድራሻ",
+        "message": "መልዕክት",
+        "message_placeholder": "አስተያየትዎን ወይም ጥያቄዎን እዚህ ያብራሩ...",
+        "submit_report": "ሪፖርቱን ያቅርቡ"
+    },
+    "about": {
+        "overview_title": "ስለ CCIIRDC",
+        "leadership_title": "የአመራር ቡድን",
+        "leadership_subtitle": "Meet the experts driving Ethiopia's industrial transformation.",
+        "overview_p1": "የኬሚካል እና ኮንስትራክሽን ግብዓቶች ኢንዱስትሪ ምርምርና ልማት ማዕከል (CCIIRDC) በኢንዱስትሪ ሚኒስቴር ስር ተዋቅሮ የሚገኝ ተቋም ሲሆን ዘርፉን ለማዘመንና ተወዳዳሪነቱን ለማሳደግ የተቋቋመ ነው።",
+        "overview_p2": "ማዕከሉ በዘርፉ ላይ ለተሰማሩ ፋብሪካዎችና ባለሀብቶች የቴክኒክ ድጋፍ፣ የምርምር ሥራዎችና የአቅም ግንባታ አገልግሎቶችን ይሰጣል።",
+        "leaders": {
+            "dr_solomon": {
+                "name": "አቶ አበበ ከበደ",
+                "role": "ዋና ዳይሬክተር",
+                "bio": "በኢንዱስትሪ ምርምርና ልማት ዘርፍ ውስጥ ከ20 ዓመታት በላይ የአመራር ልምድ ያላቸው።"
+            },
+            "martha_k": {
+                "name": "ወ/ሮ ማርታ ከበደ",
+                "role": "ምክትል ዳይሬክተር - ምርምር",
+                "bio": "በኢንዱስትሪ ኬሚስትሪ እና በዘላቂ ቁሳቁስ ሳይንስ ባለሙያ።"
+            },
+            "bekele_g": {
+                "name": "አቶ በቀለ ግርማ",
+                "role": "ምክትል ዳይሬክተር - ቴክኒክ",
+                "bio": "በኢንዱስትሪ ምህንድስና እና በኮንስትራክሽን ግብዓቶች ማሻሻል ላይ ልዩ ባለሙያ።"
+            }
+        },
+        "pillars": {
+            "mission": {
+                "title": "ተልዕኮ",
+                "desc": "በቴክኒክ ብቃትና በፈጠራ የኢትዮጵያን የኬሚካልና ኮንስትራክሽን ግብዓቶች ኢንዱስትሪ ማጠናከር።"
+            },
+            "vision": {
+                "title": "ራዕይ",
+                "desc": "በምስራቅ አፍሪካ ቀዳሚ የኢንዱስትሪ ምርምር ማዕከል መሆን።"
+            },
+            "mandate": {
+                "title": "ስልጣን",
+                "desc": "ለዘርፉ ምርምርና ልማት፣ የላቦራቶሪ አገልግሎትና የአቅም ግንባታ ስልጠናዎችን መስጠት።"
+            }
+        },
+        "strategic": {
+            "title": "የኢንዱስትሪ እድገት መሠረት",
+            "desc": "እንደ ዋና ተቋም፣ በፈጠራ እና በቴክኒክ ድጋፍ እድገትን እናበረታታለን።",
+            "points": [
+                "የቴክኖሎጂ ሽግግር",
+                "የጥራት ደረጃዎች",
+                "የጥሬ ዕቃ ምርምር",
+                "የአቅም ግንባታ"
+            ]
+        }
+    },
+    "services": {
+        "compact_title": "አገልግሎቶቻችን",
+        "intro": "CCIIRDC የኬሚካል እና ኮንስትራክሽን ግብዓቶች ዘርፉን ምርታማነትና ጥራት ለማሳደግ ታስበው የተዘጋጁ ዘርፈ-ብዙ አገልግሎቶችን ይሰጣል።",
+        "request_form": "የአገልግሎት መጠየቂያ ቅጽ",
+        "read_more": "ተጨማሪ ያንብቡ",
+        "items": [
+            {
+                "category": "ምርምርና ልማት (R&D)",
+                "title": "አማራጭ የግብዓት ምርምር",
+                "description": "ከውጭ የሚገቡ የኬሚካልና ኮንስትራክሽን ግብዓቶችን በአገር ውስጥ ምርቶች መተካት።",
+                "tag": "ምርምር",
+                "details": "ለኢንዱስትሪ ግብዓቶች ዘላቂ የማምረቻ ዘዴዎችን ማዘጋጀት።"
+            },
+            {
+                "category": "የላቦራቶሪና የጥራት ቁጥጥር",
+                "title": "የግብዓትና የቁስ ምርመራ",
+                "description": "የኬሚካል ውህደት፣ ጥንካሬ እና ዘላቂነት ላይ ዘመናዊ ምርመራ ማድረግ።",
+                "tag": "ጥራት",
+                "details": "ወደ ውጭ የሚላኩ ምርቶች ዓለም አቀፍ የገዢዎችን ፍላጎት ማሟላታቸውን ማረጋገጥ።"
+            }
+        ]
+    },
+    "pages": {
+        "downloads": {
+            "title": "የመረጃ ማዕከል",
+            "desc": "የኢንዱስትሪ የመንገድ ካርታዎችን፣ የጥራት ደረጃዎችንና የምርምር ጽሁፎችን እዚህ ያግኙ።",
+            "stats_label": "ቴክኒካዊ መመሪያዎች",
+            "table_identity": "ርዕስ",
+            "table_classification": "ምድብ",
+            "table_capacity": "መጠን",
+            "table_download": "አውርድ",
+            "released": "ቀን",
+            "extended_search": "መረጃዎችን ፈልግ"
+        },
+        "services": {
+            "title": "ቴክኒካዊ የአገልግሎት ማዕቀፍ",
+            "sys_ref": "ተቋማዊ አገልግሎቶች",
+            "inquire": "አሁን ይጠይቁ",
+            "core_capability": "ዋና አገልግሎቶች",
+            "divisional_insights": "ቴክኒካዊ እይታዎች",
+            "form_desc": "ጥያቄዎን ያቅርቡ። የእኛ ባለሙያዎች በአጭር ጊዜ ውስጥ ቴክኒካዊ ምላሽ ይሰጡዎታል።",
+            "secure_protocol": "Service Protocol",
+            "inst_name": "የኩባንያ ስም",
+            "authority": "Contact Person",
+            "service_req": "Service Type",
+            "project_brief": "ዝርዝሮች",
+            "send_requisition": "ጥያቄውን ላክ",
+            "matrix_return": "ወደ አገልግሎቶች ተመለስ",
+            "initiate_contact": "ያግኙን",
+            "mission_briefing": "አጠቃላይ እይታ"
+        },
+        "news": {
+            "title": "የኢንዱስትሪ ዜናዎች",
+            "subtitle": "ከኢትዮጵያ የኬሚካልና ኮንስትራክሽን ግብዓቶች ዘርፍ ወቅታዊ መረጃዎች።",
+            "query": "ዜና ፈልግ...",
+            "access_intel": "ጽሁፉን አንብብ",
+            "extended_scan": "ማህደሩን ያስሱ",
+            "detail": {
+                "not_found": "ዜናው አልተገኘም",
+                "return_feed": "ወደ ዜና ዝርዝር ተመለስ",
+                "editorial": "CCIIRDC ግንኙነት",
+                "back_matrix": "ወደ ማህደር ተመለስ",
+                "request_briefing": "ተጨማሪ መረጃ ጠይቅ",
+                "request_desc": "ለሚዲያ ጥያቄዎች ወይም ዝርዝር ሪፖርቶች የእኛን የኮሙኒኬሽን ቡድን ያግኙ።"
+            }
+        }
+    },
+    "footer": {
+        "desc": "CCIIRDC በኢትዮጵያ የኬሚካል እና ኮንስትራክሽን ግብዓቶች ኢንዱስትሪ ውስጥ ለምርምርና ልማት ዋና ማዕከል ሲሆን፣ ዘመናዊነትንና ዓለም አቀፍ ተወዳዳሪነትን ያፋጥናል።",
+        "nav_head": "Quick Links",
+        "legal_head": "ህጋዊ",
+        "contact_head": "Contact Us",
+        "rights": "All rights reserved.",
+        "location": "Addis Ababa, Ethiopia",
+        "location_sub": "CCIIRDC Headquarters",
+        "policies": {
+            "privacy": "የግላዊነት ፖሊሲ",
+            "terms": "የአጠቃቀም ውሎች",
+            "compliance": "ደረጃዎች",
+            "cookies": "የኩኪ ፖሊሲ"
+        },
+        "status_encrypted": "የተረጋገጠ ተቋም",
+        "status_ssl": "Government Official"
+    }
+}

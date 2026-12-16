@@ -1,0 +1,188 @@
+{
+    "nav": {
+        "home": "Home",
+        "about": "About",
+        "services": "Services",
+        "news": "News",
+        "gallery": "Gallery",
+        "downloads": "Resources",
+        "contact": "Contact",
+        "admin": "Admin",
+        "language_toggle": "Switch to Amharic",
+        "title": "Chemical and Construction Inputs Industry Research and Development Center",
+        "read_more": "Read More"
+    },
+    "hero": {
+        "title": "Modernizing the Chemical & Construction Inputs Industry",
+        "subtitle": "CCIIRDC: Driving research and innovation in Ethiopia's industrial sector.",
+        "cta": "Explore Our Work",
+        "learn_more": "Learn More",
+        "hud_global": "LATEST UPDATES",
+        "hud_status": "Institutional Portal",
+        "sector_intel": "Sector Research",
+        "headlines_sync": "Updated Daily",
+        "all_intel": "View All News"
+    },
+    "home": {
+        "headlines": "Latest Industry News",
+        "strategy_title": "Sector Modernization",
+        "strategy_desc": "CCIIRDC is dedicated to building capacity and accelerating technology transfer in Ethiopia's chemical and construction inputs sector.",
+        "mission_directive": "Our Mandate",
+        "ai_integration": "Research Development",
+        "ai_desc": "Exploring alternative industrial inputs and sustainable chemical solutions.",
+        "data_fabric": "Quality Assurance",
+        "data_desc": "Ensuring international standards through ISO certified laboratory testing.",
+        "explore_roadmap": "Explore Strategy Roadmap",
+        "phase_status": "Modernization Status",
+        "national_goal": "Export Growth",
+        "rd_works": "Research & Development Projects",
+        "rd_desc": "Innovating the future of Ethiopian construction materials.",
+        "project_status": "Quality Protocol Required",
+        "view_project": "View Details",
+        "partners": "Strategic Partners",
+        "institutional": "Institutional",
+        "alliance": "Alliance",
+        "feedback_title": "Stakeholder Feedback",
+        "rate_us": "Rate our services",
+        "rating_recorded": "Rating Recorded",
+        "rate_platform": "Rate our platform",
+        "full_name": "Full Name",
+        "org_name": "Organization / Name",
+        "email_address": "Email Address",
+        "message": "Message",
+        "message_placeholder": "Describe your feedback or request...",
+        "submit_report": "Submit Report"
+    },
+    "about": {
+        "overview_title": "About CCIIRDC",
+        "leadership_title": "Leadership Team",
+        "leadership_subtitle": "Meet the experts driving Ethiopia's industrial transformation.",
+        "overview_p1": "The Chemical and Construction Inputs Industry Research and Development Center (CCIIRDC) is an institution under Ethiopia's Ministry of Industry working to build capacity and accelerate technology transfer in the chemical and construction inputs sector.",
+        "overview_p2": "We provide research, capacity building, and technical support to factories engaged in chemical and construction inputs, focusing on local raw material utilization and substituting imported products.",
+        "leaders": {
+            "dr_solomon": {
+                "name": "Ato Abebe Kebede",
+                "role": "Director General",
+                "bio": "20+ years of leadership in the industrial research and development sector."
+            },
+            "martha_k": {
+                "name": "W/ro Martha Kebede",
+                "role": "Deputy Director - Research",
+                "bio": "Expert in industrial chemistry and sustainable material science."
+            },
+            "bekele_g": {
+                "name": "Ato Bekele Girma",
+                "role": "Deputy Director - Technical",
+                "bio": "Specialist in industrial engineering and construction material optimization."
+            }
+        },
+        "pillars": {
+            "mission": {
+                "title": "Mission",
+                "desc": "Empowering the Ethiopian industry through technical excellence and innovation in chemical and construction inputs."
+            },
+            "vision": {
+                "title": "Vision",
+                "desc": "To be the leading industrial research center in East Africa."
+            },
+            "mandate": {
+                "title": "Mandate",
+                "desc": "Providing R&D, laboratory services, and capacity building for the sector."
+            }
+        },
+        "strategic": {
+            "title": "The Cornerstone of Industrial Growth",
+            "desc": "As a central institution, we foster growth through innovation and technical support.",
+            "points": [
+                "Tech Transfer",
+                "Quality Standards",
+                "Material Research",
+                "Capacity Building"
+            ]
+        }
+    },
+    "services": {
+        "compact_title": "Our Services",
+        "intro": "CCIIRDC provides comprehensive R&D and technical services to enhance the productivity and competitiveness of the chemical and construction inputs sector.",
+        "request_form": "Service Request Form",
+        "read_more": "Read More",
+        "items": [
+            {
+                "category": "Research & Development (R&D)",
+                "title": "Local Raw Material Research",
+                "description": "Substituting imported chemical and construction inputs with local products.",
+                "tag": "R&D",
+                "details": "Developing sustainable production methods for industrial materials."
+            },
+            {
+                "category": "Laboratory & Quality Control",
+                "title": "Material & Input Testing",
+                "description": "State-of-the-art testing for chemical composition, strength, and durability.",
+                "tag": "Quality",
+                "details": "Ensuring exports meet international requirements."
+            }
+        ]
+    },
+    "pages": {
+        "downloads": {
+            "title": "Resource Center",
+            "desc": "Access industry roadmaps, quality standards, and research papers for the chemical and construction sector.",
+            "stats_label": "Technical Manuals",
+            "table_identity": "Title",
+            "table_classification": "Category",
+            "table_capacity": "Size",
+            "table_download": "Download",
+            "released": "Date",
+            "extended_search": "Search Resources"
+        },
+        "services": {
+            "title": "Technical Service Matrix",
+            "sys_ref": "Institutional Services",
+            "inquire": "Inquire Now",
+            "core_capability": "CORE SERVICES",
+            "divisional_insights": "TECHNICAL INSIGHTS",
+            "form_desc": "Submit your inquiry. Our experts will respond with a technical proposal shortly.",
+            "secure_protocol": "Service Protocol",
+            "inst_name": "Company Name",
+            "authority": "Contact Person",
+            "service_req": "Service Type",
+            "project_brief": "Details",
+            "send_requisition": "Submit Request",
+            "matrix_return": "Back to Services",
+            "initiate_contact": "Contact Us",
+            "mission_briefing": "Overview"
+        },
+        "news": {
+            "title": "Industry News",
+            "subtitle": "Updates and insights from the Ethiopian chemical and construction inputs ecosystem.",
+            "query": "Search News...",
+            "access_intel": "Read Article",
+            "extended_scan": "Explore Archive",
+            "detail": {
+                "not_found": "News Article Not Found",
+                "return_feed": "Back to Feed",
+                "editorial": "CCIIRDC COMMUNICATIONS",
+                "back_matrix": "Back to Archive",
+                "request_briefing": "Request More Info",
+                "request_desc": "Contact our communications team for media inquiries or detailed reports."
+            }
+        }
+    },
+    "footer": {
+        "desc": "CCIIRDC is a primary center under the Ministry of Industry for building capacity and technology transfer in Ethiopia's chemical and construction inputs sector.",
+        "nav_head": "Quick Links",
+        "legal_head": "Legal",
+        "contact_head": "Contact Us",
+        "rights": "All rights reserved.",
+        "location": "Addis Ababa, Ethiopia",
+        "location_sub": "CCIIRDC Headquarters",
+        "policies": {
+            "privacy": "Privacy Policy",
+            "terms": "Terms of Use",
+            "compliance": "Standards",
+            "cookies": "Cookie Policy"
+        },
+        "status_encrypted": "Verified Institution",
+        "status_ssl": "Government Official"
+    }
+}

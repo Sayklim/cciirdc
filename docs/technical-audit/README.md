@@ -1,0 +1,23 @@
+# CCIIRDC Technical Audit
+
+Status: audit, assessment and planning complete (Phases 1-20). **No application code, server, database or live site was modified.** Implementation is awaiting approval (see `26-final-recommendations.md`).
+
+Start with `00-executive-summary.md`. Findings use shared IDs (`F-nnn`) from `findings-register.md`; tasks use `T-nnn` (`23-implementation-backlog.csv`); risks `R-nn` (`24-risk-register.csv`).
+
+| # | Document |
+|---|---|
+| 00 | Executive summary |
+| 01-02 | Project discovery; existing architecture with Mermaid diagrams (also see `diagrams/`) |
+| 03-04 | Technology stack; code quality and architecture |
+| 05-06 | Frontend; UI/UX |
+| 07-09 | Backend; security (vulnerability register); database |
+| 10-13 | Performance; accessibility; multilingual; SEO |
+| 14-15 | Plesk/infrastructure (unverified, info requests); CMS |
+| 16-18 | Institutional services; testing; monitoring and reliability |
+| 19-20 | Scorecard; gap analysis |
+| 21-22 | Target architecture; roadmap |
+| 23-24 | Backlog CSV; risk register CSV |
+| 25-26 | Deployment and rollback; final recommendations and scenarios |
+
+Evidence labels: **Confirmed** (seen in code or run locally), **Potential** (needs verification), **Unverified** (not visible from source). Secret values are never reproduced; only file/line references are given.
+Limits: no live-site access, no browser/Lighthouse/axe runs, no database access, no official-documentation verification of upgrade targets yet (required before implementation).

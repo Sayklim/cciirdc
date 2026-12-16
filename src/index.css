@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Mono:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap');
+
+@theme {
+  --font-english: "DM Sans", sans-serif;
+  --font-heading: "Playfair Display", serif;
+  --font-amharic: "Noto Sans Ethiopic", sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  /* ETHIOPIAN SCIENTIFIC EXCELLENCE PALETTE */
+  --color-primary:       #065F46;   /* deep forest green */
+  --color-primary-mid:  #059669;   /* vibrant emerald */
+  --color-primary-light:#34D399;   /* light mint */
+  --color-accent:       #D97706;   /* warm amber */
+  --color-accent-light: #FCD34D;   /* golden yellow */
+  --color-teal:         #0891B2;   /* science teal */
+  --color-surface:      #F0FDF9;   /* faint mint white */
+  --color-dark:         #0F172A;   /* deep navy */
+  --color-text:         #1E293B;   /* slate */
+  --color-muted:        #64748B;   /* muted slate */
+
+  /* LEGACY ALIASES — so existing code doesn't break */
+  --color-etidi-blue:  var(--color-primary);
+  --color-etidi-gold:  var(--color-accent);
+  --color-etidi-red:   #B91C1C;
+
+  --animate-infinite-scroll: infinite-scroll 50s linear infinite;
+  @keyframes infinite-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @keyframes loading {
+    0%   { transform: translateX(-100%); }
+    50%  { transform: translateX(0%); }
+    100% { transform: translateX(100%); }
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px)  rotate(0deg); }
+    50%       { transform: translateY(-20px) rotate(3deg); }
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  @keyframes pulse-ring {
+    0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.4); }
+    70%  { transform: scale(1);    box-shadow: 0 0 0 12px rgba(5, 150, 105, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+  }
+
+  --shadow-soft-sm:  0 1px 3px rgba(15,23,42,0.04), 0 1px 2px rgba(15,23,42,0.06);
+  --shadow-soft-md:  0 4px 16px rgba(15,23,42,0.06), 0 2px 8px rgba(15,23,42,0.04);
+  --shadow-soft-lg:  0 20px 50px rgba(15,23,42,0.08), 0 8px 24px rgba(15,23,42,0.06);
+  --shadow-soft-xl:  0 32px 80px rgba(15,23,42,0.12);
+  --shadow-green:    0 0 40px rgba(6, 95, 70, 0.15);
+  --shadow-amber:    0 0 40px rgba(217, 119, 6, 0.15);
+}
+
+/* ─────────────────────────── BASE ─────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-english);
+    @apply text-slate-700 bg-white antialiased overflow-x-hidden;
+    line-height: 1.7;
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    @apply text-slate-900;
+    line-height: 1.2;
+  }
+
+  [lang="am"] body,
+  .Amharic-font {
+    font-family: var(--font-amharic) !important;
+    line-height: 1.85;
+    letter-spacing: 0;
+    font-size: 1.1em;
+  }
+
+  ::selection {
+    background: #065F46;
+    color: white;
+  }
+}
+
+/* ─────────────────────────── COMPONENTS ─────────────────────────── */
+@layer components {
+
+  /* ── Layout ── */
+  .compact-container {
+    @apply max-w-[1380px] mx-auto px-5 md:px-10 lg:px-16;
+  }
+
+  /* ── Cards ── */
+  .sci-card {
+    @apply bg-white border border-slate-100 rounded-3xl overflow-hidden transition-all duration-500;
+    box-shadow: var(--shadow-soft-sm);
+  }
+  .sci-card:hover {
+    box-shadow: var(--shadow-soft-lg);
+    @apply -translate-y-1 border-emerald-100;
+  }
+
+  /* Kept for backward compat */
+  .industrial-card {
+    @apply bg-white border border-slate-100 rounded-3xl overflow-hidden transition-all duration-500;
+    box-shadow: var(--shadow-soft-sm);
+  }
+  .industrial-card:hover {
+    box-shadow: var(--shadow-soft-lg);
+    @apply -translate-y-1 border-emerald-100;
+  }
+
+  /* ── Glassmorphism ── */
+  .glass {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.5);
+  }
+
+  .glass-dark {
+    background: rgba(6, 95, 70, 0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* ── Navbar ── */
+  .nav-bar {
+    @apply bg-white/95 border-b border-slate-100/80 transition-all duration-500;
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-bar.scrolled {
+    box-shadow: 0 4px 24px rgba(15,23,42,0.05);
+  }
+
+  /* ── Typography ── */
+  .text-gradient-green {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #065F46 0%, #059669 50%, #0891B2 100%);
+  }
+
+  .text-gradient-amber {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
+  }
+
+  /* Kept for compat */
+  .text-luxury-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #065F46 0%, #059669 50%, #0891B2 100%);
+  }
+
+  .font-technical {
+    font-family: var(--font-mono);
+    @apply tracking-[0.18em] uppercase text-[10px] font-semibold text-slate-500;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-semibold text-white transition-all duration-300 select-none cursor-pointer;
+    background: linear-gradient(135deg, #065F46, #059669);
+    box-shadow: 0 4px 20px rgba(6,95,70,0.35);
+  }
+  .btn-primary:hover {
+    @apply -translate-y-0.5;
+    box-shadow: 0 8px 30px rgba(6,95,70,0.45);
+    filter: brightness(1.05);
+  }
+  .btn-primary:active { @apply scale-[0.98]; }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-semibold border-2 border-slate-200 text-slate-700 transition-all duration-300 cursor-pointer;
+  }
+  .btn-outline:hover {
+    @apply border-emerald-600 text-emerald-700 -translate-y-0.5;
+  }
+
+  .btn-haptic {
+    @apply transition-all active:scale-[0.97] duration-200 select-none cursor-pointer;
+  }
+
+  /* ── Badges ── */
+  .badge {
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold border;
+  }
+  .badge-green {
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold border bg-emerald-50 text-emerald-700 border-emerald-100;
+  }
+  .badge-amber {
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold border bg-amber-50 text-amber-700 border-amber-100;
+  }
+  .badge-teal {
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold border bg-cyan-50 text-cyan-700 border-cyan-100;
+  }
+
+  /* ── Section headings ── */
+  .section-label {
+    @apply font-mono text-[10px] tracking-[0.25em] uppercase text-emerald-600 font-semibold;
+  }
+
+  /* ── Decorative ── */
+  .dot-grid {
+    background-image: radial-gradient(circle, rgba(6,95,70,0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .stripe-pattern {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 8px,
+      rgba(6,95,70,0.03) 8px,
+      rgba(6,95,70,0.03) 16px
+    );
+  }
+
+  /* Legacy — keeps existing code from breaking */
+  .pattern-technical-grid {
+    background-image:
+      linear-gradient(rgba(6,95,70,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(6,95,70,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* ── Animations ── */
+  .animate-infinite-scroll {
+    animation: var(--animate-infinite-scroll);
+  }
+
+  .animate-float {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+    background-size: 200% auto;
+    animation: shimmer 2s linear infinite;
+  }
+
+  .animate-pulse-ring {
+    animation: pulse-ring 2s ease-out infinite;
+  }
+
+  /* ── Dividers ── */
+  .divider-green {
+    @apply h-px bg-gradient-to-r from-transparent via-emerald-200 to-transparent;
+  }
+}
+
+/* ─────────────────────────── SCROLLBAR ─────────────────────────── */
+::-webkit-scrollbar        { width: 6px; }
+::-webkit-scrollbar-track  { background: #f8fafc; }
+::-webkit-scrollbar-thumb  { background: #cbd5e1; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #065F46; }
