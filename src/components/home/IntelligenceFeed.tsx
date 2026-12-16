@@ -92,7 +92,7 @@ const IntelligenceFeed = ({ newsItems: initialItems, title, titleAm }: Intellige
                         <div>
                             <div className="badge-green mb-4">
                                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                                <span className="font-mono uppercase tracking-widest text-[10px]">
+                                <span className="font-mono uppercase tracking-widest text-xs">
                                     {isAmharic ? 'ወቅታዊ' : 'Latest'}
                                 </span>
                             </div>
@@ -109,16 +109,20 @@ const IntelligenceFeed = ({ newsItems: initialItems, title, titleAm }: Intellige
                         <div className="hidden md:flex items-center gap-4">
                             <div className="flex items-center gap-2">
                                 <button
+                                    type="button"
+                                    aria-label={isAmharic ? 'ቀዳሚ ዜና' : 'Previous news'}
                                     onClick={handlePrev}
-                                    className="h-11 w-11 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:border-emerald-500 hover:text-emerald-600 transition-all shadow-sm"
+                                    className="h-11 w-11 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:border-emerald-500 hover:text-emerald-700 transition-all shadow-sm"
                                 >
-                                    <ChevronLeft className="h-5 w-5" />
+                                    <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                                 </button>
                                 <button
+                                    type="button"
+                                    aria-label={isAmharic ? 'ቀጣይ ዜና' : 'Next news'}
                                     onClick={handleNext}
-                                    className="h-11 w-11 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:border-emerald-500 hover:text-emerald-600 transition-all shadow-sm"
+                                    className="h-11 w-11 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:border-emerald-500 hover:text-emerald-700 transition-all shadow-sm"
                                 >
-                                    <ChevronRight className="h-5 w-5" />
+                                    <ChevronRight className="h-5 w-5" aria-hidden="true" />
                                 </button>
                             </div>
                             <Link
@@ -169,12 +173,12 @@ const IntelligenceFeed = ({ newsItems: initialItems, title, titleAm }: Intellige
                                         <div>
                                             <div className="flex items-center justify-between mb-3">
                                                 <span className={cn(
-                                                    'text-[11px] font-bold text-emerald-700 uppercase tracking-widest',
+                                                    'text-xs font-bold text-emerald-700 uppercase tracking-widest',
                                                     isAmharic && 'Amharic-font'
                                                 )}>
                                                     {item.category}
                                                 </span>
-                                                <span className="text-[11px] text-slate-400 font-mono font-medium">{item.date}</span>
+                                                <span className="text-xs text-slate-500 font-mono font-medium">{item.date}</span>
                                             </div>
                                             <h3 className={cn(
                                                 'text-[15px] font-bold text-slate-900 leading-snug line-clamp-3 group-hover:text-emerald-700 transition-colors',
@@ -183,8 +187,8 @@ const IntelligenceFeed = ({ newsItems: initialItems, title, titleAm }: Intellige
                                                 {isAmharic && item.titleAm ? item.titleAm : item.title}
                                             </h3>
                                         </div>
-                                        <div className="flex items-center gap-1.5 text-emerald-600 opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0">
-                                            <span className="text-[11px] font-semibold">{isAmharic ? 'ተጨማሪ' : 'Read more'}</span>
+                                        <div className="flex items-center gap-1.5 text-emerald-700 opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0">
+                                            <span className="text-xs font-semibold">{isAmharic ? 'ተጨማሪ' : 'Read more'}</span>
                                             <ArrowUpRight className="h-3.5 w-3.5" />
                                         </div>
                                     </div>
@@ -203,14 +207,19 @@ const IntelligenceFeed = ({ newsItems: initialItems, title, titleAm }: Intellige
                     {items.map((_, i) => (
                         <button
                             key={i}
+                            type="button"
+                            aria-label={isAmharic ? `ወደ ዜና ${i + 1} ሂድ` : `Go to news item ${i + 1}`}
+                            aria-current={currentIndex % items.length === i ? 'true' : undefined}
                             onClick={() => { if (!isTransitioning) setCurrentIndex(i); }}
-                            className={cn(
-                                'h-1 rounded-full transition-all duration-500',
+                            className="group flex h-6 items-center px-0.5"
+                        >
+                            <span className={cn(
+                                'block h-1.5 rounded-full transition-all duration-500',
                                 currentIndex % items.length === i
                                     ? 'w-10 bg-gradient-to-r from-emerald-500 to-teal-500'
-                                    : 'w-3 bg-slate-200 hover:bg-slate-300'
-                            )}
-                        />
+                                    : 'w-3 bg-slate-300 group-hover:bg-slate-400'
+                            )} />
+                        </button>
                     ))}
                 </div>
             </div>

@@ -1,3 +1,4 @@
+import { pickLang } from '../lib/utils';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FileText, Search, Database, ArrowDownToLine } from 'lucide-react';
@@ -49,7 +50,7 @@ const Downloads = () => {
                             transition={{ duration: 0.8 }}
                         >
                             <div className="badge-green mb-8">
-                                <span className={cn('font-mono uppercase tracking-widest text-[10px]', isAmharic && 'Amharic-font text-[11px]')}>
+                                <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font text-xs')}>
                                     {isAmharic ? 'የመረጃ ማከማቻ' : 'Resources & Documents'}
                                 </span>
                             </div>
@@ -58,13 +59,13 @@ const Downloads = () => {
                                 "font-black text-slate-900 leading-tight mb-10",
                                 isAmharic ? "Amharic-font text-4xl md:text-6xl lg:text-7xl leading-[1.2]" : "text-5xl md:text-7xl lg:text-8xl tracking-tighter"
                             )}>
-                                {isReady ? (isAmharic ? content.header.titleAm : content.header.title) : "Technical Assets"}
+                                {isReady ? (pickLang(isAmharic, content.header.titleAm, content.header.title)) : "Technical Assets"}
                             </h1>
                             <p className={cn(
                                 "text-xl md:text-2xl text-slate-600 font-medium leading-relaxed max-w-xl border-l-4 border-emerald-600 pl-10",
                                 isAmharic && "Amharic-font"
                             )}>
-                                {isReady ? (isAmharic ? content.header.subtitleAm : content.header.subtitle) : "Access industrial standards and research documentation."}
+                                {isReady ? (pickLang(isAmharic, content.header.subtitleAm, content.header.subtitle)) : "Access industrial standards and research documentation."}
                             </p>
                         </motion.div>
 
@@ -78,7 +79,7 @@ const Downloads = () => {
                                     <div className="h-10 w-10 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-700 border border-emerald-100">
                                         <Search className="h-5 w-5" />
                                     </div>
-                                    <span className={cn("font-mono text-[10px] text-slate-500 uppercase tracking-widest font-black", isAmharic && "Amharic-font")}>
+                                    <span className={cn("font-mono text-xs text-slate-500 uppercase tracking-widest font-black", isAmharic && "Amharic-font")}>
                                         {isAmharic ? 'መረጃ ፈልግ' : 'Search Database'}
                                     </span>
                                 </div>
@@ -113,10 +114,10 @@ const Downloads = () => {
                             <table className="w-full text-left">
                                 <thead>
                                     <tr className="border-b border-emerald-100 bg-emerald-950">
-                                        <th className={cn("px-10 py-8 text-[11px] font-bold uppercase text-emerald-400 tracking-widest font-mono", isAmharic && "Amharic-font")}>{t('pages.downloads.table_identity')}</th>
-                                        <th className={cn("px-10 py-8 text-[11px] font-bold uppercase text-emerald-400 tracking-widest font-mono", isAmharic && "Amharic-font")}>{t('pages.downloads.table_classification')}</th>
-                                        <th className={cn("px-10 py-8 text-[11px] font-bold uppercase text-emerald-400 tracking-widest font-mono", isAmharic && "Amharic-font")}>{t('pages.downloads.table_capacity')}</th>
-                                        <th className={cn("px-10 py-8 text-[11px] font-bold uppercase text-emerald-400 tracking-widest font-mono text-right", isAmharic && "Amharic-font")}>{isAmharic ? 'አውርድ' : 'DOWNLOAD'}</th>
+                                        <th className={cn("px-10 py-8 text-xs font-bold uppercase text-emerald-400 tracking-widest font-mono", isAmharic && "Amharic-font")}>{t('pages.downloads.table_identity')}</th>
+                                        <th className={cn("px-10 py-8 text-xs font-bold uppercase text-emerald-400 tracking-widest font-mono", isAmharic && "Amharic-font")}>{t('pages.downloads.table_classification')}</th>
+                                        <th className={cn("px-10 py-8 text-xs font-bold uppercase text-emerald-400 tracking-widest font-mono", isAmharic && "Amharic-font")}>{t('pages.downloads.table_capacity')}</th>
+                                        <th className={cn("px-10 py-8 text-xs font-bold uppercase text-emerald-400 tracking-widest font-mono text-right", isAmharic && "Amharic-font")}>{isAmharic ? 'አውርድ' : 'DOWNLOAD'}</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100">
@@ -130,7 +131,7 @@ const Downloads = () => {
                                         >
                                             <td className="px-10 py-8">
                                                 <div className="flex items-center gap-6">
-                                                    <div className="h-14 w-14 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-sm border border-emerald-100">
+                                                    <div className="h-14 w-14 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-sm border border-emerald-100">
                                                         <FileText className="h-6 w-6" />
                                                     </div>
                                                     <div>
@@ -138,23 +139,23 @@ const Downloads = () => {
                                                             {isAmharic && resource.titleAm ? resource.titleAm : resource.title}
                                                         </div>
                                                         <div className="flex items-center gap-4">
-                                                            <span className="font-mono text-[9px] text-slate-500 font-bold uppercase tracking-widest">{isAmharic ? 'የወጣበት ቀን' : 'Date'}: {resource.date}</span>
+                                                            <span className="font-mono text-xs text-slate-500 font-bold uppercase tracking-widest">{isAmharic ? 'የወጣበት ቀን' : 'Date'}: {resource.date}</span>
                                                             <div className="h-1 w-1 bg-amber-500 rounded-full" />
-                                                            <span className="font-mono text-[9px] text-emerald-600 font-black uppercase tracking-widest">{isAmharic ? 'ደረጃ ሀ' : 'Tier 1 Access'}</span>
+                                                            <span className="font-mono text-xs text-emerald-700 font-black uppercase tracking-widest">{isAmharic ? 'ደረጃ ሀ' : 'Tier 1 Access'}</span>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </td>
                                             <td className="px-10 py-8">
                                                 <span className={cn(
-                                                    "inline-block px-3 py-1 bg-emerald-50 text-emerald-700 font-mono text-[9px] font-black uppercase tracking-widest rounded-lg border border-emerald-100",
+                                                    "inline-block px-3 py-1 bg-emerald-50 text-emerald-700 font-mono text-xs font-black uppercase tracking-widest rounded-lg border border-emerald-100",
                                                     isAmharic && "Amharic-font"
                                                 )}>
                                                     {resource.type}
                                                 </span>
                                             </td>
                                             <td className="px-10 py-8">
-                                                <div className="flex items-center text-slate-400 font-mono text-[11px] font-bold">
+                                                <div className="flex items-center text-slate-500 font-mono text-xs font-bold">
                                                     <Database className="h-4 w-4 mr-2 text-amber-500" />
                                                     {resource.size.toUpperCase()}
                                                 </div>
@@ -186,14 +187,14 @@ const Downloads = () => {
                         </div>
 
                         <div className="p-10 bg-slate-50/50 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-8">
-                            <div className={cn("font-mono text-[10px] text-slate-500 uppercase tracking-widest font-black", isAmharic && "Amharic-font")}>
+                            <div className={cn("font-mono text-xs text-slate-500 uppercase tracking-widest font-black", isAmharic && "Amharic-font")}>
                                 {isAmharic ? `${filteredResources.length} መረጃዎች ተገኝተዋል` : `STATUS: ${filteredResources.length} RECORDS FOUND`}
                             </div>
                             <div className="flex gap-6">
                                 <motion.button 
                                     whileHover={{ y: -2 }}
                                     className={cn(
-                                        "btn-primary px-10 py-4 text-[11px]",
+                                        "btn-primary px-10 py-4 text-xs",
                                         isAmharic && "Amharic-font"
                                     )}
                                 >
@@ -205,7 +206,7 @@ const Downloads = () => {
                     
                     <div className="mt-16 flex flex-col items-center">
                         <div className="h-px w-20 bg-slate-100 mb-8" />
-                        <div className="flex items-center gap-3 text-slate-300 font-mono text-[9px] font-black uppercase tracking-widest opacity-60">
+                        <div className="flex items-center gap-3 text-slate-500 font-mono text-xs font-black uppercase tracking-widest">
                             Institutional Resource Repository
                         </div>
                     </div>

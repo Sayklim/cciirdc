@@ -1,3 +1,4 @@
+import { pickLang } from '../../lib/utils';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Compass, Eye, Award } from 'lucide-react';
@@ -66,7 +67,7 @@ const MissionVisionValues = ({ content: items }: { content: AboutPillar[] }) => 
                         className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gray-50 border border-gray-100 mb-8"
                     >
                         <span className="h-2 w-2 bg-[#c5a059] rounded-full" />
-                        <span className="font-technical text-[10px] text-[#003366] uppercase tracking-[0.2em]">{isAmharic ? 'ስትራቴጂካዊ መመሪያዎች' : 'Strategic Directives'}</span>
+                        <span className="font-technical text-xs text-[#003366] uppercase tracking-[0.2em]">{isAmharic ? 'ስትራቴጂካዊ መመሪያዎች' : 'Strategic Directives'}</span>
                     </motion.div>
                     
                     <h2 className={cn(
@@ -76,7 +77,7 @@ const MissionVisionValues = ({ content: items }: { content: AboutPillar[] }) => 
                         {isAmharic ? 'የአሰራር ማዕቀፍ' : 'Operational'} <span className="text-[#003366]">Framework</span>
                     </h2>
                     <p className={cn(
-                        "font-technical text-[11px] text-gray-400 uppercase tracking-widest font-black",
+                        "font-technical text-xs text-gray-400 uppercase tracking-widest font-black",
                         isAmharic && "Amharic-font"
                     )}>
                         {isAmharic ? 'ተልዕኮ፣ ራዕይ እና እሴቶች' : 'Mission, Vision & Values Spectrum'}
@@ -103,14 +104,14 @@ const MissionVisionValues = ({ content: items }: { content: AboutPillar[] }) => 
                                 </div>
 
                                 <div className="mb-6">
-                                    <span className="font-technical text-[9px] text-[#c5a059] uppercase tracking-[0.3em] mb-4 block font-black">
-                                        {isAmharic ? item.labelAm : item.label}
+                                    <span className="font-technical text-xs text-[#c5a059] uppercase tracking-[0.3em] mb-4 block font-black">
+                                        {pickLang(isAmharic, item.labelAm, item.label)}
                                     </span>
                                     <h3 className={cn(
                                         "text-2xl font-black text-[#0a0a0a] leading-tight uppercase tracking-tight group-hover:text-[#003366] transition-colors duration-500",
                                         isAmharic && "Amharic-font"
                                     )}>
-                                        {isAmharic ? item.titleAm : item.title}
+                                        {pickLang(isAmharic, item.titleAm, item.title)}
                                     </h3>
                                 </div>
 
@@ -118,12 +119,12 @@ const MissionVisionValues = ({ content: items }: { content: AboutPillar[] }) => 
                                     "text-sm text-gray-500 font-medium leading-relaxed mb-12 flex-grow",
                                     isAmharic && "Amharic-font text-base"
                                 )}>
-                                    {isAmharic ? item.descAm : item.desc}
+                                    {pickLang(isAmharic, item.descAm, item.desc)}
                                 </p>
 
                                 <div className="pt-8 border-t border-gray-50">
                                     <div className="flex items-center justify-between">
-                                        <span className="font-technical text-[10px] text-gray-300 uppercase tracking-widest font-black">
+                                        <span className="font-technical text-xs text-gray-300 uppercase tracking-widest font-black">
                                             {isAmharic ? 'የመመሪያ ቁጥር' : 'Directive ID'}_{item.ref || (i+1)}
                                         </span>
                                         <div className="h-2 w-2 bg-[#c5a059] rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />

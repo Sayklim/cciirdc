@@ -1,3 +1,4 @@
+import { pickLang } from '../lib/utils';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Camera, Calendar, MapPin, ZoomIn, X, Shield } from 'lucide-react';
@@ -59,8 +60,8 @@ const Gallery = () => {
                             className="max-w-3xl"
                         >
                             <div className="badge-green mb-8">
-                                <Camera className="h-3 w-3 text-emerald-600" />
-                                <span className={cn('font-mono uppercase tracking-widest text-[10px]', isAmharic && 'Amharic-font text-[11px]')}>
+                                <Camera className="h-3 w-3 text-emerald-700" />
+                                <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font text-xs')}>
                                     {isAmharic ? 'የጋለሪ መረጃዎች' : 'Institutional Media Archive'}
                                 </span>
                             </div>
@@ -69,13 +70,13 @@ const Gallery = () => {
                                 "font-black text-slate-900 leading-tight mb-10",
                                 isAmharic ? "Amharic-font text-4xl md:text-6xl lg:text-7xl leading-[1.2]" : "text-5xl md:text-7xl lg:text-8xl tracking-tighter"
                             )}>
-                                {isReady ? (isAmharic ? content.header.titleAm : content.header.title) : "Visual Gallery"}
+                                {isReady ? (pickLang(isAmharic, content.header.titleAm, content.header.title)) : "Visual Gallery"}
                             </h1>
                             <p className={cn(
                                 "text-xl md:text-2xl text-slate-600 font-medium leading-relaxed max-w-xl border-l-4 border-emerald-600 pl-10",
                                 isAmharic && "Amharic-font"
                             )}>
-                                {isReady ? (isAmharic ? content.header.subtitleAm : content.header.subtitle) : "Capturing the progress of industrial innovation."}
+                                {isReady ? (pickLang(isAmharic, content.header.subtitleAm, content.header.subtitle)) : "Capturing the progress of industrial innovation."}
                             </p>
                         </motion.div>
 
@@ -88,14 +89,14 @@ const Gallery = () => {
                                     transition={{ delay: i * 0.05 }}
                                     onClick={() => setActiveFilter(cat.id)}
                                     className={cn(
-                                        "px-6 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-widest transition-all",
+                                        "px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest transition-all",
                                         activeFilter === cat.id
                                             ? "bg-emerald-700 text-white shadow-lg"
-                                            : "bg-white text-slate-400 border border-slate-100 hover:text-emerald-700 hover:border-emerald-200",
+                                            : "bg-white text-slate-500 border border-slate-100 hover:text-emerald-700 hover:border-emerald-200",
                                         isAmharic && "Amharic-font"
                                     )}
                                 >
-                                    {isAmharic ? cat.labelAm : cat.label}
+                                    {pickLang(isAmharic, cat.labelAm, cat.label)}
                                 </motion.button>
                             ))}
                         </div>
@@ -141,24 +142,24 @@ const Gallery = () => {
                                                 <div className="absolute inset-0 p-8 flex flex-col justify-end">
                                                     <div className="flex items-center gap-3 mb-4">
                                                         <span className={cn(
-                                                            "px-3 py-1 bg-amber-500 text-amber-950 font-mono text-[9px] font-black uppercase tracking-widest rounded-lg",
+                                                            "px-3 py-1 bg-amber-500 text-amber-950 font-mono text-xs font-black uppercase tracking-widest rounded-lg",
                                                             isAmharic && "Amharic-font"
                                                         )}>
                                                             {categories.find(c => c.id === item.category)?.[isAmharic ? 'labelAm' : 'label']}
                                                         </span>
-                                                        <span className="font-mono text-[9px] text-white/50 uppercase tracking-widest font-bold">{item.date}</span>
+                                                        <span className="font-mono text-xs text-white/50 uppercase tracking-widest font-bold">{item.date}</span>
                                                     </div>
-                                                    <h3 className={cn(
+                                                    <h2 className={cn(
                                                         "text-xl lg:text-2xl font-black text-white mb-2 leading-tight group-hover:text-amber-400 transition-colors",
                                                         isAmharic && "Amharic-font"
                                                     )}>
-                                                        {isAmharic ? item.titleAm : item.title}
-                                                    </h3>
+                                                        {pickLang(isAmharic, item.titleAm, item.title)}
+                                                    </h2>
                                                     <p className={cn(
-                                                        "text-white text-[11px] leading-relaxed line-clamp-2 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 font-medium",
+                                                        "text-white text-xs leading-relaxed line-clamp-2 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 font-medium",
                                                         isAmharic && "Amharic-font text-xs leading-[1.4]"
                                                     )}>
-                                                        {isAmharic ? item.descriptionAm : item.description}
+                                                        {pickLang(isAmharic, item.descriptionAm, item.description)}
                                                     </p>
                                                 </div>
 
@@ -184,8 +185,8 @@ const Gallery = () => {
                             <div className="h-20 w-20 bg-emerald-50 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-sm border border-emerald-100">
                                 <Camera className="h-8 w-8 text-emerald-200" />
                             </div>
-                            <h3 className="text-2xl font-black text-slate-300 uppercase tracking-tight">{isAmharic ? 'ምንም ምስል አልተገኘም' : 'Archive Empty'}</h3>
-                            <p className="font-mono text-[11px] text-slate-400 mt-4 uppercase tracking-[0.4em] font-black">{isAmharic ? 'የፍለጋ ውጤት የለም' : 'No visual records match filter'}</p>
+                            <h3 className="text-2xl font-black text-slate-500 uppercase tracking-tight">{isAmharic ? 'ምንም ምስል አልተገኘም' : 'Archive Empty'}</h3>
+                            <p className="font-mono text-xs text-slate-500 mt-4 uppercase tracking-[0.4em] font-black">{isAmharic ? 'የፍለጋ ውጤት የለም' : 'No visual records match filter'}</p>
                         </div>
                     )}
                 </div>
@@ -224,7 +225,7 @@ const Gallery = () => {
                                 />
                                 <div className="absolute top-10 left-10 flex items-center gap-4">
                                     <div className="h-1 lg:w-16 bg-emerald-500 rounded-full" />
-                                    <span className="font-mono text-[9px] text-emerald-400 font-bold uppercase tracking-widest">CCIIRDC Archive</span>
+                                    <span className="font-mono text-xs text-emerald-400 font-bold uppercase tracking-widest">CCIIRDC Archive</span>
                                 </div>
                             </div>
 
@@ -240,8 +241,8 @@ const Gallery = () => {
                                             <Shield className="h-6 w-6 text-emerald-400" />
                                         </div>
                                         <div>
-                                            <div className="font-mono text-[9px] text-white/30 uppercase tracking-widest mb-1 font-bold">Scientific Category</div>
-                                            <span className={cn("text-[11px] font-black text-amber-500 uppercase tracking-widest", isAmharic && "Amharic-font")}>
+                                            <div className="font-mono text-xs text-white/30 uppercase tracking-widest mb-1 font-bold">Scientific Category</div>
+                                            <span className={cn("text-xs font-black text-amber-500 uppercase tracking-widest", isAmharic && "Amharic-font")}>
                                                 {categories.find(c => c.id === selectedImage.category)?.[isAmharic ? 'labelAm' : 'label']}
                                             </span>
                                         </div>
@@ -251,7 +252,7 @@ const Gallery = () => {
                                         "font-black text-white mb-10 leading-tight",
                                         isAmharic ? "Amharic-font text-3xl md:text-4xl" : "text-4xl md:text-5xl lg:text-6xl tracking-tighter"
                                     )}>
-                                        {isAmharic ? selectedImage.titleAm : selectedImage.title}
+                                        {pickLang(isAmharic, selectedImage.titleAm, selectedImage.title)}
                                     </h2>
 
                                     <div className="space-y-6 mb-12 px-8 border-l-4 border-emerald-600">
@@ -273,12 +274,12 @@ const Gallery = () => {
                                         "text-white/70 font-medium text-lg leading-relaxed mb-16",
                                         isAmharic && "Amharic-font text-[1.1rem] leading-[1.6]"
                                     )}>
-                                        {isAmharic ? selectedImage.descriptionAm : selectedImage.description}
+                                        {pickLang(isAmharic, selectedImage.descriptionAm, selectedImage.description)}
                                     </p>
 
                                     <div className="pt-10 border-t border-white/5">
                                         <div className="flex items-center gap-4 mb-6">
-                                            <p className="font-mono text-[10px] font-black text-emerald-500 tracking-widest uppercase">Institutional Media Verification</p>
+                                            <p className="font-mono text-xs font-black text-emerald-500 tracking-widest uppercase">Institutional Media Verification</p>
                                         </div>
                                         <div className="flex gap-2">
                                             {[1,2,3,4].map(i => (

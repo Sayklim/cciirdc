@@ -35,12 +35,12 @@ const mapBackendToServiceItem = (item: BackendRow): ServiceItemWithMedia => {
     // Enhanced fallback for images if not provided by backend
     if (!mapped.imageUrl) {
         const fallbackImages: Record<string, string> = {
-            'R&D': 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop',
-            'Technical': 'https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?q=80&w=800&auto=format&fit=crop',
-            'Capacity': 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800&auto=format&fit=crop',
-            'Support': 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop'
+            'R&D': '/images/lab.webp',
+            'Technical': '/images/lab.webp',
+            'Capacity': '/images/factory.webp',
+            'Support': '/images/lab.webp'
         };
-        mapped.imageUrl = fallbackImages[mapped.tag] || 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=800&auto=format&fit=crop';
+        mapped.imageUrl = fallbackImages[mapped.tag] || '/images/factory.webp';
     }
 
     return mapped;

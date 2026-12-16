@@ -1,3 +1,4 @@
+import { pickLang } from '../../lib/utils';
 import type { HomeContent } from '../../services/homeService';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -68,8 +69,8 @@ const FeedbackSection = ({ content }: { content: HomeContent['feedback'] | undef
                 {/* Section header */}
                 <div className="text-center mb-16">
                     <div className="badge-green mx-auto mb-6 w-fit">
-                        <MessageSquare className="h-3.5 w-3.5 text-emerald-600" />
-                        <span className={cn('font-mono uppercase tracking-widest text-[10px]', isAmharic && 'Amharic-font text-[11px]')}>
+                        <MessageSquare className="h-3.5 w-3.5 text-emerald-700" />
+                        <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font text-xs')}>
                             {isAmharic ? 'አስተያየት' : 'Feedback'}
                         </span>
                     </div>
@@ -79,13 +80,13 @@ const FeedbackSection = ({ content }: { content: HomeContent['feedback'] | undef
                             ? 'Amharic-font text-4xl md:text-5xl'
                             : 'text-4xl md:text-5xl'
                     )}>
-                        {isAmharic ? content.titleAm : content.title}
+                        {pickLang(isAmharic, content.titleAm, content.title)}
                     </h2>
                     <p className={cn(
                         'text-slate-500 max-w-xl mx-auto text-lg',
                         isAmharic && 'Amharic-font text-xl'
                     )}>
-                        {isAmharic ? content.rateUsAm : content.rateUs}
+                        {pickLang(isAmharic, content.rateUsAm, content.rateUs)}
                     </p>
                 </div>
 
@@ -107,8 +108,8 @@ const FeedbackSection = ({ content }: { content: HomeContent['feedback'] | undef
                             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 mb-8">
                                 <Star className="h-3.5 w-3.5 text-amber-300" />
                                 <span className={cn(
-                                    'text-[10px] text-white/80',
-                                    isAmharic ? 'Amharic-font text-[11px]' : 'font-mono uppercase tracking-widest'
+                                    'text-xs text-white/80',
+                                    isAmharic ? 'Amharic-font text-xs' : 'font-mono uppercase tracking-widest'
                                 )}>
                                     {isAmharic ? 'ደህንነቱ የተጠበቀ' : 'Secure Feedback'}
                                 </span>
@@ -120,7 +121,7 @@ const FeedbackSection = ({ content }: { content: HomeContent['feedback'] | undef
                                     ? 'Amharic-font text-3xl md:text-4xl'
                                     : 'text-3xl md:text-4xl'
                             )}>
-                                {isAmharic ? content.titleAm : content.title}
+                                {pickLang(isAmharic, content.titleAm, content.title)}
                             </h3>
                             <p className={cn(
                                 'text-white/60 text-[14px]',
@@ -136,6 +137,9 @@ const FeedbackSection = ({ content }: { content: HomeContent['feedback'] | undef
                                 {[1, 2, 3, 4, 5].map(star => (
                                     <button
                                         key={star}
+                                        type="button"
+                                        aria-label={isAmharic ? `${star} ከ5` : `${star} of 5 stars`}
+                                        aria-pressed={rating === star}
                                         onMouseEnter={() => setHoverRating(star)}
                                         onMouseLeave={() => setHoverRating(0)}
                                         onClick={() => setRating(star)}
@@ -166,7 +170,7 @@ const FeedbackSection = ({ content }: { content: HomeContent['feedback'] | undef
                             </AnimatePresence>
                         </div>
 
-                        <div className="relative z-10 text-[10px] font-mono uppercase tracking-widest text-white/25">
+                        <div className="relative z-10 text-xs font-mono uppercase tracking-widest text-white/25">
                             CCIIRDC · {isAmharic ? 'የኢትዮጵያ ኢንዱስትሪ ሚኒስቴር' : 'Ministry of Industry · Ethiopia'}
                         </div>
                     </div>
@@ -182,14 +186,14 @@ const FeedbackSection = ({ content }: { content: HomeContent['feedback'] | undef
                                     className="h-full flex flex-col items-center justify-center text-center py-8"
                                 >
                                     <div className="h-20 w-20 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center mb-6">
-                                        <CheckCircle2 className="h-10 w-10 text-emerald-600" />
+                                        <CheckCircle2 className="h-10 w-10 text-emerald-700" />
                                     </div>
-                                    <h4 className={cn(
+                                    <h3 className={cn(
                                         'font-black text-slate-900 text-2xl mb-3',
                                         isAmharic && 'Amharic-font'
                                     )}>
                                         {isAmharic ? 'ተልኳል!' : 'Thank You!'}
-                                    </h4>
+                                    </h3>
                                     <p className={cn(
                                         'text-slate-500 text-[15px] mb-8 max-w-xs',
                                         isAmharic && 'Amharic-font'
@@ -221,7 +225,7 @@ const FeedbackSection = ({ content }: { content: HomeContent['feedback'] | undef
                                         )}>
                                             {isAmharic ? 'አስተያየትዎን ይፃፉ' : 'Share your thoughts'}
                                         </h3>
-                                        <p className="text-slate-400 text-[13px]">
+                                        <p className="text-slate-500 text-[13px]">
                                             {isAmharic ? 'ሁሉም መስኮች ያስፈልጋሉ' : 'All fields are required'}
                                         </p>
                                     </div>
@@ -238,33 +242,33 @@ const FeedbackSection = ({ content }: { content: HomeContent['feedback'] | undef
                                         {/* Name */}
                                         <div className="space-y-2">
                                             <label className={cn(
-                                                'text-[11px] font-semibold text-slate-500 uppercase tracking-widest',
+                                                'text-xs font-semibold text-slate-500 uppercase tracking-widest',
                                                 isAmharic && 'Amharic-font text-[12px]'
                                             )}>
-                                                {isAmharic ? content.fullNameLabelAm : content.fullNameLabel}
+                                                {pickLang(isAmharic, content.fullNameLabelAm, content.fullNameLabel)}
                                             </label>
                                             <input
                                                 type="text"
                                                 value={formData.name}
                                                 onChange={e => setFormData({ ...formData, name: e.target.value })}
                                                 placeholder={isAmharic ? 'ሙሉ ስም' : 'Full Name'}
-                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-3.5 text-[14px] font-medium text-slate-800 placeholder:text-slate-300 focus:outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100 transition-all"
+                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-3.5 text-[14px] font-medium text-slate-800 placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100 transition-all"
                                             />
                                         </div>
                                         {/* Email */}
                                         <div className="space-y-2">
                                             <label className={cn(
-                                                'text-[11px] font-semibold text-slate-500 uppercase tracking-widest',
+                                                'text-xs font-semibold text-slate-500 uppercase tracking-widest',
                                                 isAmharic && 'Amharic-font text-[12px]'
                                             )}>
-                                                {isAmharic ? content.emailLabelAm : content.emailLabel}
+                                                {pickLang(isAmharic, content.emailLabelAm, content.emailLabel)}
                                             </label>
                                             <input
                                                 type="email"
                                                 value={formData.email}
                                                 onChange={e => setFormData({ ...formData, email: e.target.value })}
                                                 placeholder={isAmharic ? 'ኢሜል አድራሻ' : 'Email address'}
-                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-3.5 text-[14px] font-medium text-slate-800 placeholder:text-slate-300 focus:outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100 transition-all"
+                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-3.5 text-[14px] font-medium text-slate-800 placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100 transition-all"
                                             />
                                         </div>
                                     </div>
@@ -272,17 +276,17 @@ const FeedbackSection = ({ content }: { content: HomeContent['feedback'] | undef
                                     {/* Message */}
                                     <div className="space-y-2">
                                         <label className={cn(
-                                            'text-[11px] font-semibold text-slate-500 uppercase tracking-widest',
+                                            'text-xs font-semibold text-slate-500 uppercase tracking-widest',
                                             isAmharic && 'Amharic-font text-[12px]'
                                         )}>
-                                            {isAmharic ? content.messageLabelAm : content.messageLabel}
+                                            {pickLang(isAmharic, content.messageLabelAm, content.messageLabel)}
                                         </label>
                                         <textarea
                                             rows={4}
                                             value={formData.message}
                                             onChange={e => setFormData({ ...formData, message: e.target.value })}
                                             placeholder={isAmharic ? 'አስተያየትዎን ይፃፉ...' : 'Write your message here...'}
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-3.5 text-[14px] font-medium text-slate-800 placeholder:text-slate-300 focus:outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100 transition-all resize-none"
+                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-3.5 text-[14px] font-medium text-slate-800 placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100 transition-all resize-none"
                                         />
                                     </div>
 
@@ -293,7 +297,7 @@ const FeedbackSection = ({ content }: { content: HomeContent['feedback'] | undef
                                         className="w-full btn-primary justify-center text-[14px] py-4"
                                     >
                                         <span className={cn(isAmharic && 'Amharic-font')}>
-                                            {isAmharic ? content.submitButtonTextAm : content.submitButtonText}
+                                            {pickLang(isAmharic, content.submitButtonTextAm, content.submitButtonText)}
                                         </span>
                                         <Send className="h-4 w-4" />
                                     </motion.button>

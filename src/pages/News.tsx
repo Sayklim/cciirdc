@@ -1,3 +1,4 @@
+import { pickLang } from '../lib/utils';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -53,8 +54,8 @@ const News = () => {
                             className="max-w-3xl"
                         >
                             <div className="badge-green mb-8">
-                                <Sparkles className="h-3 w-3 text-emerald-600" />
-                                <span className={cn('font-mono uppercase tracking-widest text-[10px]', isAmharic && 'Amharic-font text-[11px]')}>
+                                <Sparkles className="h-3 w-3 text-emerald-700" />
+                                <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font text-xs')}>
                                     {isAmharic ? 'ወቅታዊ መረጃዎች' : 'Institutional News Feed'}
                                 </span>
                             </div>
@@ -63,13 +64,13 @@ const News = () => {
                                 "font-black text-slate-900 leading-tight mb-10",
                                 isAmharic ? "Amharic-font text-4xl md:text-6xl lg:text-7xl leading-[1.2]" : "text-5xl md:text-7xl lg:text-8xl tracking-tighter"
                             )}>
-                                {isReady ? (isAmharic ? content.header.titleAm : content.header.title) : "Institutional News"}
+                                {isReady ? ((pickLang(isAmharic, content.header.titleAm, content.header.title)) || content.header.title || "Institutional News") : "Institutional News"}
                             </h1>
                             <p className={cn(
                                 "text-xl md:text-2xl text-slate-600 font-medium leading-relaxed max-w-xl border-l-4 border-emerald-600 pl-10",
                                 isAmharic && "Amharic-font"
                             )}>
-                                {isReady ? (isAmharic ? content.header.subtitleAm : content.header.subtitle) : "Stay informed with our latest research and updates."}
+                                {isReady ? (pickLang(isAmharic, content.header.subtitleAm, content.header.subtitle)) : "Stay informed with our latest research and updates."}
                             </p>
                         </motion.div>
 
@@ -79,7 +80,7 @@ const News = () => {
                             className="relative lg:w-[450px] group"
                         >
                             <div className="absolute inset-y-0 left-6 flex items-center pointer-events-none">
-                                <Search className="h-4 w-4 text-emerald-600 group-focus-within:scale-110 transition-transform" />
+                                <Search className="h-4 w-4 text-emerald-700 group-focus-within:scale-110 transition-transform" />
                             </div>
                             <input
                                 type="text"
@@ -121,7 +122,7 @@ const News = () => {
                                             <div className="absolute top-10 left-10 flex items-center gap-3">
                                                 <div className="badge-green bg-white/10 backdrop-blur-md border-white/20 text-white">
                                                     <Binary className="h-3 w-3" />
-                                                    <span className={cn('font-mono uppercase tracking-widest text-[10px]', isAmharic && 'Amharic-font text-[11px]')}>
+                                                    <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font text-xs')}>
                                                         {isAmharic ? 'ዋና ዜና' : 'FEATURED NEWS'}
                                                     </span>
                                                 </div>
@@ -131,15 +132,15 @@ const News = () => {
                                         <div className="lg:w-2/5 p-12 lg:p-16 flex flex-col justify-center relative">
                                             <div className="flex items-center gap-4 mb-8">
                                                 <span className={cn(
-                                                    "px-4 py-1.5 bg-emerald-700 text-white font-mono text-[9px] uppercase tracking-widest rounded-xl font-bold shadow-md",
+                                                    "px-4 py-1.5 bg-emerald-700 text-white font-mono text-xs uppercase tracking-widest rounded-xl font-bold shadow-md",
                                                     isAmharic && "Amharic-font"
                                                 )}>
                                                     {featuredNews.category}
                                                 </span>
                                                 <div className="h-px w-8 bg-slate-100" />
-                                                <div className="flex items-center gap-2 text-slate-400">
+                                                <div className="flex items-center gap-2 text-slate-500">
                                                     <Calendar className="h-4 w-4" />
-                                                    <span className="font-mono text-[9px] font-bold uppercase tracking-widest">{featuredNews.date}</span>
+                                                    <span className="font-mono text-xs font-bold uppercase tracking-widest">{featuredNews.date}</span>
                                                 </div>
                                             </div>
 
@@ -158,7 +159,7 @@ const News = () => {
                                             </p>
 
                                             <div className={cn(
-                                                "inline-flex items-center gap-3 text-emerald-700 group-hover:text-amber-600 font-bold text-[11px] uppercase tracking-[0.3em] transition-all group-hover:translate-x-4",
+                                                "inline-flex items-center gap-3 text-emerald-700 group-hover:text-amber-700 font-bold text-xs uppercase tracking-[0.3em] transition-all group-hover:translate-x-4",
                                                 isAmharic && "Amharic-font"
                                             )}>
                                                 <span>{t('pages.news.access_intel')}</span>
@@ -198,7 +199,7 @@ const News = () => {
                                             
                                             <div className="absolute top-6 left-6">
                                                 <span className={cn(
-                                                    "inline-block px-3 py-1.5 bg-white/90 backdrop-blur-md text-emerald-800 font-mono text-[9px] uppercase tracking-widest rounded-xl font-bold shadow-lg border border-white/20",
+                                                    "inline-block px-3 py-1.5 bg-white/90 backdrop-blur-md text-emerald-800 font-mono text-xs uppercase tracking-widest rounded-xl font-bold shadow-lg border border-white/20",
                                                     isAmharic && "Amharic-font"
                                                 )}>
                                                     {item.category}
@@ -208,9 +209,9 @@ const News = () => {
 
                                         <div className="p-10 flex-grow flex flex-col">
                                             <div className="mb-6 flex items-center justify-between">
-                                                <div className="flex items-center gap-2 text-slate-400">
+                                                <div className="flex items-center gap-2 text-slate-500">
                                                     <Calendar className="h-4 w-4" />
-                                                    <span className="font-mono text-[9px] font-bold uppercase tracking-widest">{item.date}</span>
+                                                    <span className="font-mono text-xs font-bold uppercase tracking-widest">{item.date}</span>
                                                 </div>
                                                 <div className="h-1.5 w-1.5 bg-emerald-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                                             </div>
@@ -230,7 +231,7 @@ const News = () => {
                                             </p>
 
                                             <div className="mt-auto pt-8 border-t border-slate-50 flex items-center justify-between">
-                                                <span className="font-mono text-[9px] text-slate-400 font-bold uppercase tracking-widest">Article Ref_{item.id.toUpperCase()}</span>
+                                                <span className="font-mono text-xs text-slate-500 font-bold uppercase tracking-widest">Article Ref_{item.id.toUpperCase()}</span>
                                                 <div className="h-10 w-10 flex items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-sm group-hover:rotate-12">
                                                     <ArrowRight className="h-4 w-4" />
                                                 </div>
@@ -261,7 +262,7 @@ const News = () => {
                         <Rocket className="h-5 w-5 group-hover:-translate-y-2 transition-transform duration-500" />
                         {t('pages.news.extended_scan')}
                     </button>
-                    <div className="mt-12 font-mono text-[8px] font-bold text-slate-400 uppercase tracking-widest opacity-60">CCIIRDC News Archive</div>
+                    <div className="mt-12 font-mono text-xs font-bold text-slate-500 uppercase tracking-widest opacity-60">CCIIRDC News Archive</div>
                 </motion.div>
             </div>
         </div>

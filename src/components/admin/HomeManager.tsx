@@ -79,7 +79,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             titleAm: "አዲሱ ተነሳሽነት",
             subtitle: "Enter description here...",
             subtitleAm: "መግለጫ እዚህ ያስገቡ...",
-            image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=90&w=1600",
+            image: "/images/lab.webp",
             accent: "text-blue-500"
         };
         setContent({ ...content, heroSlides: [...content.heroSlides, newSlide] });

@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Lock, Users, Loader2, ShieldCheck, Sparkles, FlaskConical } from 'lucide-react';
+import { Loader2, ShieldCheck, FlaskConical } from 'lucide-react';
+import { TextField } from '../components/ui/Field';
+import Button from '../components/ui/Button';
+import Alert from '../components/ui/Alert';
+import { usePageMeta } from '../lib/usePageMeta';
 import { useAuth } from '../context/AuthContext';
 
 
@@ -27,15 +31,17 @@ const LoginPage = () => {
             if (user) {
                 navigate('/admin', { replace: true });
             } else {
-                setError('Access Denied — Invalid credentials.');
+                setError('Sign-in failed. Check your username and password.');
             }
         } finally {
             setIsLoading(false);
         }
     };
 
+    usePageMeta('Staff sign-in | CCIIRDC');
+
     return (
-        <div className="fixed inset-0 bg-white flex items-center justify-center p-6 overflow-hidden">
+        <main id="main-content" className="fixed inset-0 bg-white flex items-center justify-center p-6 overflow-hidden">
             {/* Background Atmosphere */}
             <div className="absolute inset-0 dot-grid opacity-40 z-0 pointer-events-none" />
             <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-emerald-600/5 blur-[150px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
@@ -58,72 +64,49 @@ const LoginPage = () => {
                         
                         <h1 className="text-lg font-black text-slate-900 tracking-tight uppercase mb-2 flex flex-col items-center leading-tight">
                             <span className="text-emerald-800">የኬሚካል እና ኮንስትራክሽን ግብዓቶች ኢንዱስትሪ</span>
-                            <span className="text-amber-600">ምርምርና ልማት ማዕከል</span>
+                            <span className="text-amber-700">ምርምርና ልማት ማዕከል</span>
                         </h1>
                         <div className="badge-green mx-auto mb-2 py-1">
                             <ShieldCheck className="h-3 w-3 text-emerald-600" />
-                            <span className="font-mono text-[9px] uppercase tracking-widest font-bold">Secure Admin Access</span>
+                            <span className="font-mono text-xs uppercase tracking-widest font-bold">Staff sign-in</span>
                         </div>
                     </div>
 
                     <form onSubmit={handleSubmit} className="space-y-6">
-                        <div className="space-y-2">
-                            <label className="font-mono text-[9px] font-black text-slate-400 ml-4 uppercase tracking-widest">IDENTIFIER</label>
-                            <div className="relative group">
-                                <Users className="absolute left-6 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-300 group-focus-within:text-emerald-600 transition-colors" />
-                                <input
-                                    type="text"
-                                    value={username}
-                                    onChange={e => setUsername(e.target.value)}
-                                    className="w-full bg-slate-50 border border-slate-100 rounded-2xl py-4 pl-14 pr-8 text-sm font-bold placeholder:text-slate-300 focus:ring-4 focus:ring-emerald-50 focus:border-emerald-600 focus:bg-white transition-all uppercase tracking-widest outline-none"
-                                    placeholder="ACCESSCODE"
-                                />
-                            </div>
-                        </div>
+                        <TextField
+                            label="Username"
+                            type="text"
+                            autoComplete="username"
+                            required
+                            value={username}
+                            onChange={e => setUsername(e.target.value)}
+                        />
+                        <TextField
+                            label="Password"
+                            type="password"
+                            autoComplete="current-password"
+                            required
+                            value={password}
+                            onChange={e => setPassword(e.target.value)}
+                        />
 
-                        <div className="space-y-2">
-                            <label className="font-mono text-[9px] font-black text-slate-400 ml-4 uppercase tracking-widest">SECURITY_KEY</label>
-                            <div className="relative group">
-                                <Lock className="absolute left-6 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-300 group-focus-within:text-emerald-600 transition-colors" />
-                                <input
-                                    type="password"
-                                    value={password}
-                                    onChange={e => setPassword(e.target.value)}
-                                    className="w-full bg-slate-50 border border-slate-100 rounded-2xl py-4 pl-14 pr-8 text-sm font-bold placeholder:text-slate-300 focus:ring-4 focus:ring-emerald-50 focus:border-emerald-600 focus:bg-white transition-all tracking-[0.5em] outline-none"
-                                    placeholder="••••••••"
-                                />
-                            </div>
-                        </div>
+                        {error && <Alert tone="error">{error}</Alert>}
 
-                        {error && (
-                            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-4 rounded-xl bg-red-50 border border-red-100">
-                                <p className="text-[10px] font-bold text-red-600 uppercase tracking-widest text-center">{error}</p>
-                            </motion.div>
-                        )}
-
-                        <button
-                            type="submit"
-                            disabled={isLoading}
-                            className="w-full btn-primary justify-center py-4 text-[11px] shadow-emerald-900/10"
-                        >
-                            {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : (
-                                <>
-                                    <span>Initiate Protocol</span>
-                                    <Sparkles className="h-4 w-4" />
-                                </>
-                            )}
-                        </button>
+                        <Button type="submit" size="lg" loading={isLoading} className="w-full">
+                            {isLoading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
+                            {isLoading ? 'Signing in…' : 'Sign in'}
+                        </Button>
                     </form>
 
                     <div className="mt-10 pt-8 border-t border-slate-100 text-center">
-                        <div className="flex items-center justify-center gap-3 text-slate-300 font-mono text-[8px] font-bold uppercase tracking-widest">
-                            <FlaskConical className="h-3 w-3" />
-                            CCIIRDC_OS V4.0 / SECURE_LAYER_ALPHA
+                        <div className="flex items-center justify-center gap-3 text-slate-600 text-xs font-semibold">
+                            <FlaskConical className="h-3 w-3" aria-hidden="true" />
+                            CCIIRDC
                         </div>
                     </div>
                 </div>
             </motion.div>
-        </div>
+        </main>
     );
 };
 

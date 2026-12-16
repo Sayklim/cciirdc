@@ -1,3 +1,4 @@
+import { pickLang } from '../../lib/utils';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, ShieldCheck, Compass, Eye, Award } from 'lucide-react';
@@ -65,7 +66,7 @@ const StrategicPillarSection = ({ content, pillars = [] }: Props) => {
                         className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gray-50 border border-gray-100 mb-8"
                     >
                         <span className="h-2 w-2 bg-[#c5a059] rounded-full" />
-                        <span className="font-technical text-[10px] text-[#003366] uppercase tracking-[0.2em]">
+                        <span className="font-technical text-xs text-[#003366] uppercase tracking-[0.2em]">
                             {isAmharic ? 'ስትራቴጂካዊ ራዕይ' : 'Strategic Vision'}
                         </span>
                     </motion.div>
@@ -78,7 +79,7 @@ const StrategicPillarSection = ({ content, pillars = [] }: Props) => {
                         <span className="text-[#003366]">{isAmharic ? 'እና እሴቶች' : '& Values'}</span>
                     </h2>
                     <p className={cn(
-                        "font-technical text-[11px] text-gray-400 uppercase tracking-widest font-black",
+                        "font-technical text-xs text-gray-400 uppercase tracking-widest font-black",
                         isAmharic && "Amharic-font"
                     )}>
                         {isAmharic ? 'ተልዕኮ፣ ራዕይ እና እሴቶች' : 'Mission, Vision & Values Spectrum'}
@@ -105,14 +106,14 @@ const StrategicPillarSection = ({ content, pillars = [] }: Props) => {
                                 </div>
 
                                 <div className="mb-6">
-                                    <span className="font-technical text-[9px] text-[#c5a059] uppercase tracking-[0.3em] mb-4 block font-black">
-                                        {isAmharic ? item.labelAm : item.label}
+                                    <span className="font-technical text-xs text-[#c5a059] uppercase tracking-[0.3em] mb-4 block font-black">
+                                        {pickLang(isAmharic, item.labelAm, item.label)}
                                     </span>
                                     <h3 className={cn(
                                         "text-2xl font-black text-[#0a0a0a] leading-tight uppercase tracking-tight group-hover:text-[#003366] transition-colors duration-500",
                                         isAmharic && "Amharic-font"
                                     )}>
-                                        {isAmharic ? item.titleAm : item.title}
+                                        {pickLang(isAmharic, item.titleAm, item.title)}
                                     </h3>
                                 </div>
 
@@ -120,12 +121,12 @@ const StrategicPillarSection = ({ content, pillars = [] }: Props) => {
                                     "text-sm text-gray-500 font-medium leading-relaxed mb-12 flex-grow",
                                     isAmharic && "Amharic-font text-base"
                                 )}>
-                                    {isAmharic ? item.descAm : item.desc}
+                                    {pickLang(isAmharic, item.descAm, item.desc)}
                                 </p>
 
                                 <div className="pt-8 border-t border-gray-50">
                                     <div className="flex items-center justify-between">
-                                        <span className="font-technical text-[10px] text-gray-300 uppercase tracking-widest font-black">
+                                        <span className="font-technical text-xs text-gray-300 uppercase tracking-widest font-black">
                                             {item.ref}
                                         </span>
                                         <div className="h-2 w-2 bg-[#c5a059] rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -155,25 +156,25 @@ const StrategicPillarSection = ({ content, pillars = [] }: Props) => {
                                     className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gray-50 border border-gray-100 mb-8 w-fit"
                                 >
                                     <ShieldCheck className="h-3.5 w-3.5 text-[#c5a059]" />
-                                    <span className="font-technical text-[8px] text-[#003366] uppercase tracking-widest">STRATEGIC_PILLAR_ALPHA</span>
+                                    <span className="font-technical text-xs text-[#003366] uppercase tracking-widest">STRATEGIC_PILLAR_ALPHA</span>
                                 </motion.div>
 
                                 <h2 className={cn(
                                     "text-4xl md:text-5xl font-black text-[#0a0a0a] uppercase tracking-tighter leading-none mb-8",
                                     isAmharic && "Amharic-font"
                                 )}>
-                                    {isAmharic ? content.titleAm : content.title}
+                                    {pickLang(isAmharic, content.titleAm, content.title)}
                                 </h2>
 
                                 <p className={cn(
                                     "text-base text-gray-500 font-medium leading-relaxed mb-12 border-l-4 border-[#003366] pl-8",
                                     isAmharic && "Amharic-font"
                                 )}>
-                                    {isAmharic ? content.descAm : content.desc}
+                                    {pickLang(isAmharic, content.descAm, content.desc)}
                                 </p>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                    {(isAmharic ? content.pointsAm : content.points).map((point, i) => (
+                                    {(pickLang(isAmharic, content.pointsAm, content.points)).map((point, i) => (
                                         <motion.div
                                             key={i}
                                             whileHover={{ x: 5 }}
@@ -183,7 +184,7 @@ const StrategicPillarSection = ({ content, pillars = [] }: Props) => {
                                                 <CheckCircle2 className="h-3 w-3" />
                                             </div>
                                             <span className={cn(
-                                                "text-[10px] font-black tracking-widest uppercase text-[#0a0a0a] group-hover:text-[#003366] transition-colors",
+                                                "text-xs font-black tracking-widest uppercase text-[#0a0a0a] group-hover:text-[#003366] transition-colors",
                                                 isAmharic && "Amharic-font"
                                             )}>
                                                 {point}
@@ -195,7 +196,7 @@ const StrategicPillarSection = ({ content, pillars = [] }: Props) => {
 
                             <div className="lg:w-1/2 relative min-h-[500px] overflow-hidden group">
                                 <img
-                                    src={content.imageUrl || "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=90&w=1200"}
+                                    src={content.imageUrl || "/images/factory.webp"}
                                     className="absolute inset-0 w-full h-full object-cover transition-all duration-1000 group-hover:scale-105"
                                     alt="Strategic Vision"
                                 />

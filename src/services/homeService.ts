@@ -127,7 +127,7 @@ export const homeService = {
                     titleAm: "የላቀ የኬሚካል እና ኮንስትራክሽን ምርምር",
                     subtitle: "Empowering Ethiopia's industrial sector through material science and laboratory excellence.",
                     subtitleAm: "በማቴሪያል ሳይንስ እና በላቦራቶሪ ልቀት የኢትዮጵያን የኢንዱስትሪ ዘርፍ ማብቃት።",
-                    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1600",
+                    image: "/images/lab.webp",
                     accent: "#059669"
                 },
                 {
@@ -136,7 +136,7 @@ export const homeService = {
                     titleAm: "ዘላቂ የኢንዱስትሪ ግብዓቶች",
                     subtitle: "Developing local alternatives for chemical and construction materials to ensure self-sufficiency.",
                     subtitleAm: "የራስን አቅም ለማረጋገጥ ለኬሚካል እና ለኮንስትራክሽን ማቴሪያሎች የአገር ውስጥ አማራጮችን ማልማት።",
-                    image: "https://images.unsplash.com/photo-1541888946425-d81bb19480c5?auto=format&fit=crop&q=80&w=1600",
+                    image: "/images/factory.webp",
                     accent: "#D97706"
                 }
             ],
@@ -154,7 +154,7 @@ export const homeService = {
                 desc: "CCIIRDC is dedicated to modernizing the chemical and construction input industries through cutting-edge R&D and policy advisory.",
                 descAm: "ማዕከሉ በዘመናዊ ምርምር እና ልማት እንዲሁም በፖሊሲ ምክረ ሃሳብ የኬሚካል እና የኮንስትራክሽን ግብዓት ኢንዱስትሪዎችን ለማዘመን ቁርጠኛ ነው።",
                 phaseProgress: 85,
-                imageUrl: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=1200",
+                imageUrl: "/images/factory.webp",
                 phaseLabel: "Implementation Phase", phaseLabelAm: "የትግበራ ደረጃ",
                 aiTitle: "Chemical Synthesis", aiTitleAm: "የኬሚካል ውህደት", 
                 aiDesc: "Optimizing industrial processes for local production.", 
@@ -215,7 +215,7 @@ export const homeService = {
                 descriptionAm: "በኢትዮጵያ ታምርት ጥላ ስር ከውጭ የሚገቡ የኬሚካል እና የኮንስትራክሽን ግብዓቶችን በላቀ የአገር ውስጥ ፈጠራዎች መተካትን ማፋጠን።",
                 buttonText: "Discover the Roadmap",
                 buttonTextAm: "ካርታውን ይመልከቱ",
-                imageUrl: "https://images.unsplash.com/photo-1541888946425-d81bb19480c5?auto=format&fit=crop&q=80&w=1200"
+                imageUrl: "/images/factory.webp"
             },
             labels: {
                 updatesTitle: "Technical Intelligence",

@@ -107,7 +107,7 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             roleAm: 'ኃላፊነት',
             bio: 'Biography details...',
             bioAm: 'የሕይወት ታሪክ...',
-            image: 'https://ui-avatars.com/api/?name=New+Leader&background=1a365d&color=fff&size=200'
+            image: '/logo.png'
         };
         setContent({ ...content, leaders: [...(content.leaders || []), newLeader] });
     };

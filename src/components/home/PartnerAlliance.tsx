@@ -1,3 +1,4 @@
+import { pickLang } from '../../lib/utils';
 import type { HomeContent } from '../../services/homeService';
 import { motion } from 'framer-motion';
 import { Cpu, Building, GraduationCap, Settings, Globe, Rocket } from 'lucide-react';
@@ -28,9 +29,9 @@ const PartnerAlliance = ({ content }: { content: HomeContent | null }) => {
     const partnersRaw = content.partners || [];
     const partners = partnersRaw.map((p) => ({
         ...p,
-        name: isAmharic ? p.nameAm : p.name,
+        name: pickLang(isAmharic, p.nameAm, p.name),
         logo: p.logoImage
-            ? <img src={p.logoImage} alt={isAmharic ? p.nameAm : p.name} className="h-full w-full object-contain p-2" loading="lazy" />
+            ? <img src={p.logoImage} alt={pickLang(isAmharic, p.nameAm, p.name)} className="h-full w-full object-contain p-2" loading="lazy" />
             : iconMap[p.logoType as keyof typeof iconMap],
     }));
 
@@ -51,7 +52,7 @@ const PartnerAlliance = ({ content }: { content: HomeContent | null }) => {
                             className="badge-green mb-5"
                         >
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                            <span className={cn('font-mono uppercase tracking-widest text-[11px]', isAmharic && 'Amharic-font')}>
+                            <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font')}>
                                 {isAmharic ? (content.alliancesTitleAm || 'የአጋርነት ትስስር') : (content.alliancesTitle || 'Alliance Network')}
                             </span>
                         </motion.div>
@@ -90,13 +91,13 @@ const PartnerAlliance = ({ content }: { content: HomeContent | null }) => {
                                     <div className="h-24 w-24 rounded-2xl bg-white border border-slate-100 shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-center p-3 transition-all duration-300 group-hover/item:border-emerald-200 group-hover/item:shadow-[0_8px_24px_rgba(6,95,70,0.12)]">
                                         <div className={cn(
                                             'h-full w-full transition-all duration-300',
-                                            !partner.logoImage && 'text-slate-300 group-hover/item:text-emerald-600'
+                                            !partner.logoImage && 'text-slate-500 group-hover/item:text-emerald-700'
                                         )}>
                                             {partner.logo}
                                         </div>
                                     </div>
                                     <span className={cn(
-                                        'text-[11px] font-bold text-slate-600 group-hover/item:text-slate-900 transition-colors text-center max-w-[88px] leading-tight',
+                                        'text-xs font-bold text-slate-600 group-hover/item:text-slate-900 transition-colors text-center max-w-[88px] leading-tight',
                                         isAmharic ? 'Amharic-font text-[13px] leading-[1.2]' : 'uppercase tracking-widest font-mono'
                                     )}>
                                         {partner.name}

@@ -20,6 +20,7 @@ Start with `00-executive-summary.md`. Findings use shared IDs (`F-nnn`) from `fi
 | 25-26 | Deployment and rollback; final recommendations and scenarios |
 | 27 | Stage 0-1 implementation log and deployment checklist |
 | 28 | Stage 2 implementation log |
+| 29 | Stage 3 implementation log |
 
 Evidence labels: **Confirmed** (seen in code or run locally), **Potential** (needs verification), **Unverified** (not visible from source). Secret values are never reproduced; only file/line references are given.
 Limits: no live-site access, no browser/Lighthouse/axe runs, no database access, no official-documentation verification of upgrade targets yet (required before implementation).

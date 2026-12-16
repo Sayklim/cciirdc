@@ -1,3 +1,4 @@
+import { pickLang } from '../../lib/utils';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Linkedin, Mail } from 'lucide-react';
@@ -40,7 +41,7 @@ const LeadershipTeam = ({ content: leaders }: { content: AboutLeader[] | null })
                         className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gray-50 border border-gray-100 mb-8"
                     >
                         <span className="h-1.5 w-1.5 bg-[#c5a059] rounded-full" />
-                        <span className="font-technical text-[8px] text-[#003366] uppercase tracking-widest">GOVERNANCE_PROTOCOL</span>
+                        <span className="font-technical text-xs text-[#003366] uppercase tracking-widest">GOVERNANCE_PROTOCOL</span>
                     </motion.div>
                     
                     <h2 className={cn(
@@ -96,13 +97,13 @@ const LeadershipTeam = ({ content: leaders }: { content: AboutLeader[] | null })
                                         "text-2xl font-black text-white leading-tight uppercase tracking-tight",
                                         isAmharic && "Amharic-font"
                                     )}>
-                                        {isAmharic ? leader.nameAm : leader.name}
+                                        {pickLang(isAmharic, leader.nameAm, leader.name)}
                                     </h3>
                                     <p className={cn(
-                                        "text-[10px] font-black text-white/50 uppercase tracking-widest mt-2",
+                                        "text-xs font-black text-white/50 uppercase tracking-widest mt-2",
                                         isAmharic && "Amharic-font"
                                     )}>
-                                        {isAmharic ? leader.roleAm : leader.role}
+                                        {pickLang(isAmharic, leader.roleAm, leader.role)}
                                     </p>
                                 </div>
                             </motion.div>
@@ -119,7 +120,7 @@ const LeadershipTeam = ({ content: leaders }: { content: AboutLeader[] | null })
                                     "text-xs text-gray-500 font-medium italic",
                                     isAmharic && "Amharic-font"
                                 )}>
-                                    "{isAmharic ? leader.bioAm : leader.bio}"
+                                    "{pickLang(isAmharic, leader.bioAm, leader.bio)}"
                                 </p>
                                 <div className="flex items-center justify-between">
                                     <div className="flex space-x-6">

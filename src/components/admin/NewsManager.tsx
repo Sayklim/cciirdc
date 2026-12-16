@@ -29,7 +29,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
         excerptAm: '',
         content: '',
         contentAm: '',
-        image: 'https://images.unsplash.com/photo-1519389403731-da0c2420a162?auto=format&fit=crop&q=80&w=800'
+        image: '/images/lab.webp'
     });
 
     useEffect(() => {
@@ -56,7 +56,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                 excerptAm: '',
                 content: '',
                 contentAm: '',
-                image: 'https://images.unsplash.com/photo-1519389403731-da0c2420a162?auto=format&fit=crop&q=80&w=800'
+                image: '/images/lab.webp'
             });
         }
         setActiveLangTab('EN');

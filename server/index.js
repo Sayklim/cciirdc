@@ -2,6 +2,7 @@
 const config = require('./config');
 const pool = require('./db');
 const app = require('./app');
+const { runMigrations } = require('./migrations/run');
 
 if (require.main === module) {
     app.listen(config.port, async () => {
@@ -9,6 +10,8 @@ if (require.main === module) {
         try {
             await pool.query('SELECT 1');
             console.log('Database connection OK');
+            const applied = await runMigrations(pool);
+            if (applied.length) console.log('Applied migrations:', applied.join(', '));
         } catch (error) {
             console.error('Database connection FAILED:', error.code || error.message);
         }

@@ -51,6 +51,14 @@ const feedbackSchema = z.object({
     rating: z.coerce.number().int().min(0).max(5).nullable().optional(),
 });
 
+const contactSchema = z.object({
+    kind: z.enum(['contact', 'service_request']).default('contact'),
+    name: z.string().trim().min(1).max(255),
+    email: z.string().trim().email().max(255),
+    organization: optStr(255), jobTitle: optStr(255), subject: optStr(255),
+    message: z.string().trim().min(5).max(5000),
+});
+
 const loginSchema = z.object({
     username: str(100).min(1),
     password: str(200).min(1),
@@ -119,6 +127,6 @@ const CONTENT_KEYS = {
 module.exports = {
     validate, checkPassword, newId, CONTENT_KEYS,
     newsSchema, serviceSchema, gallerySchema, resourceSchema, feedbackSchema,
-    loginSchema, userCreateSchema, userUpdateSchema,
+    loginSchema, contactSchema, userCreateSchema, userUpdateSchema,
     normalizeNews, normalizeService, normalizeGallery,
 };

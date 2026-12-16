@@ -15,6 +15,7 @@ const { spawnSync } = require('child_process');
 const mysql = require('mysql2/promise');
 const bcrypt = require('bcryptjs');
 const request = require('supertest');
+const { runMigrations } = require('../migrations/run');
 
 assert.equal(process.env.DB_NAME, 'cciirdc_test', 'tests must only use the test database');
 
@@ -30,7 +31,7 @@ async function setupDatabase() {
     await admin.query('CREATE DATABASE `cciirdc_test` CHARACTER SET utf8mb4');
     await admin.query('USE `cciirdc_test`');
     const sql = fs.readFileSync(path.join(__dirname, '..', 'schema.sql'), 'utf8');
-    const tables = sql.match(/CREATE TABLE IF NOT EXISTS[\s\S]*?\);/g);
+    const tables = sql.match(/CREATE TABLE IF NOT EXISTS[\s\S]*?;/g);
     assert.ok(tables && tables.length === 7, 'expected 7 tables in schema.sql');
     for (const ddl of tables) await admin.query(ddl);
     await admin.end();
@@ -53,6 +54,8 @@ before(async () => {
     await setupDatabase();
     app = require('../index');
     pool = require('../db');
+    assert.deepEqual(await runMigrations(pool), ['001_contact_messages.sql']);
+    assert.deepEqual(await runMigrations(pool), [], 'migrations are applied once');
     await seedUser('USR-A', 'admin1', 'admin');
     await seedUser('USR-E', 'editor1', 'editor');
     await seedUser('USR-G', 'guest1', 'guest');
@@ -260,6 +263,44 @@ describe('feedback', () => {
         assert.equal((await request(app).get('/api/feedback')).status, 401);
         assert.equal((await request(app).get('/api/feedback').set(auth(gu))).status, 403);
         assert.equal((await request(app).get('/api/feedback').set(auth(ed))).status, 200);
+    });
+});
+
+describe('contact messages', () => {
+    const valid = { name: 'Abebe Kebede', email: 'abebe@example.test', subject: 'Lab testing', message: 'Please advise on cement testing.' };
+    test('validation, honeypot and storage', async () => {
+        assert.equal((await request(app).post('/api/contact').send({ ...valid, email: 'not-an-email' })).status, 400);
+        assert.equal((await request(app).post('/api/contact').send({ ...valid, message: 'hi' })).status, 400);
+        const bot = await request(app).post('/api/contact').send({ ...valid, website: 'http://spam.example' });
+        assert.equal(bot.status, 201); // looks successful to the bot
+        const ok = await request(app).post('/api/contact').send(valid);
+        assert.equal(ok.status, 201);
+        const svc = await request(app).post('/api/contact').send({ ...valid, kind: 'service_request', organization: 'Cement PLC', jobTitle: 'QA lead' });
+        assert.equal(svc.status, 201);
+        const [rows] = await pool.query('SELECT kind, status, organization FROM contact_messages ORDER BY created_at');
+        assert.equal(rows.length, 2, 'honeypot submissions are not stored');
+        assert.deepEqual(rows.map((r) => r.status), ['new', 'new']);
+        assert.equal(rows.find((r) => r.kind === 'service_request').organization, 'Cement PLC');
+    });
+    test('public form is rate limited', async () => {
+        const r = await request(app).post('/api/contact').send(valid); // 6th request from this client
+        assert.equal(r.status, 429);
+    });
+    test('only staff can read; status and delete rules', async () => {
+        const gu = await tokenFor('guest1'); const ed = await tokenFor('editor1'); const ad = await tokenFor('admin1');
+        assert.equal((await request(app).get('/api/contact')).status, 401);
+        assert.equal((await request(app).get('/api/contact').set(auth(gu))).status, 403);
+        const list = await request(app).get('/api/contact').set(auth(ed));
+        assert.equal(list.status, 200);
+        assert.equal(list.body.length, 2);
+        assert.ok(list.body[0].createdAt && 'jobTitle' in list.body[0]);
+        const id = list.body[0].id;
+        assert.equal((await request(app).put(`/api/contact/${id}/status`).set(auth(ed)).send({ status: 'read' })).status, 200);
+        assert.equal((await request(app).put(`/api/contact/${id}/status`).set(auth(ed)).send({ status: 'bogus' })).status, 400);
+        assert.equal((await request(app).put('/api/contact/NOPE/status').set(auth(ed)).send({ status: 'read' })).status, 404);
+        assert.equal((await request(app).delete(`/api/contact/${id}`).set(auth(ed))).status, 403);
+        assert.equal((await request(app).delete(`/api/contact/${id}`).set(auth(ad))).status, 200);
+        assert.equal((await request(app).delete(`/api/contact/${id}`).set(auth(ad))).status, 404);
     });
 });
 

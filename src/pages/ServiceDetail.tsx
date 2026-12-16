@@ -94,7 +94,7 @@ const ServiceDetail = () => {
                         >
                             <button
                                 onClick={() => navigate(-1)}
-                                className="inline-flex items-center text-amber-500 font-mono text-[10px] uppercase tracking-[0.5em] mb-12 hover:text-white transition-all group cursor-pointer"
+                                className="inline-flex items-center text-amber-500 font-mono text-xs uppercase tracking-[0.5em] mb-12 hover:text-white transition-all group cursor-pointer"
                             >
                                 <ArrowLeft className="mr-4 h-4 w-4 group-hover:-translate-x-3 transition-transform" />
                                 {isAmharic ? "ወደ ኋላ ተመለስ" : "BACK TO SERVICES"}
@@ -105,7 +105,7 @@ const ServiceDetail = () => {
                                     initial={{ opacity: 0, x: -20 }}
                                     animate={{ opacity: 1, x: 0 }}
                                     transition={{ delay: 0.3 }}
-                                    className="inline-block px-6 py-2 bg-emerald-600 text-white font-mono text-[10px] font-black uppercase tracking-widest rounded-full shadow-lg"
+                                    className="inline-block px-6 py-2 bg-emerald-600 text-white font-mono text-xs font-black uppercase tracking-widest rounded-full shadow-lg"
                                 >
                                     {item.category}
                                 </motion.span>
@@ -148,7 +148,7 @@ const ServiceDetail = () => {
                                 viewport={{ once: true }}
                                 className="badge-green mb-10"
                             >
-                                <span className="font-mono text-[9px] text-emerald-600 uppercase tracking-[0.4em] font-black">{isAmharic ? 'የአገልግሎት ዝርዝር' : 'SERVICE_DETAILS'}</span>
+                                <span className="font-mono text-xs text-emerald-700 uppercase tracking-[0.4em] font-black">{isAmharic ? 'የአገልግሎት ዝርዝር' : 'SERVICE_DETAILS'}</span>
                             </motion.div>
                             
                             <h2 className={cn(
@@ -165,12 +165,12 @@ const ServiceDetail = () => {
                             </p>
 
                             <div className="sci-card p-10 md:p-16 lg:p-20 bg-white border-emerald-50 shadow-xl overflow-hidden group">
-                                <div className="absolute top-0 right-0 p-12 text-emerald-600/5 group-hover:text-emerald-600/10 transition-all duration-1000 pointer-events-none transform group-hover:scale-110">
+                                <div className="absolute top-0 right-0 p-12 text-emerald-700/5 group-hover:text-emerald-700/10 transition-all duration-1000 pointer-events-none transform group-hover:scale-110">
                                     <FlaskConical className="h-64 w-64" />
                                 </div>
                                 <div className="relative z-10">
-                                    <div className="font-mono text-[10px] text-emerald-700 uppercase tracking-[0.5em] mb-12 flex items-center font-black">
-                                        <FlaskConical className="h-6 w-6 mr-6 text-emerald-600" /> {isAmharic ? 'ቴክኒካዊ መግለጫ' : 'TECHNICAL DESCRIPTION'}
+                                    <div className="font-mono text-xs text-emerald-700 uppercase tracking-[0.5em] mb-12 flex items-center font-black">
+                                        <FlaskConical className="h-6 w-6 mr-6 text-emerald-700" /> {isAmharic ? 'ቴክኒካዊ መግለጫ' : 'TECHNICAL DESCRIPTION'}
                                     </div>
                                     <div className={cn(
                                         "text-slate-700 leading-relaxed font-medium text-xl whitespace-pre-line border-t border-slate-50 pt-12",
@@ -184,7 +184,7 @@ const ServiceDetail = () => {
 
                         {/* Deployment Workflow Section */}
                         <div className="mt-40 mb-24">
-                            <h3 className={cn("text-[11px] font-mono font-black uppercase text-slate-300 tracking-[0.5em] mb-16 flex items-center", isAmharic && "Amharic-font")}>
+                            <h3 className={cn("text-xs font-mono font-black uppercase text-slate-500 tracking-[0.5em] mb-16 flex items-center", isAmharic && "Amharic-font")}>
                                 <div className="h-px w-12 bg-slate-100 mr-6" /> {isAmharic ? 'የኦፕሬሽን ሂደት' : 'Deployment Lifecycle'}
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
@@ -240,8 +240,8 @@ const ServiceDetail = () => {
                                         { label: isAmharic ? 'ተቋም' : 'Center', value: 'CCIIRDC' },
                                     ].map((stat, i) => (
                                         <div key={i} className="flex items-center justify-between py-4 border-b border-white/5 last:border-0">
-                                            <span className="font-mono text-[9px] text-white/30 uppercase tracking-widest font-black">{stat.label}</span>
-                                            <span className="text-[11px] font-black text-white uppercase tracking-widest font-mono italic">{stat.value}</span>
+                                            <span className="font-mono text-xs text-white/30 uppercase tracking-widest font-black">{stat.label}</span>
+                                            <span className="text-xs font-black text-white uppercase tracking-widest font-mono italic">{stat.value}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -250,7 +250,7 @@ const ServiceDetail = () => {
                                     whileHover={{ scale: 1.03, backgroundColor: '#059669' }}
                                     whileTap={{ scale: 0.97 }}
                                     onClick={() => navigate('/contact')}
-                                    className="w-full bg-white text-emerald-950 py-6 rounded-2xl font-black uppercase text-[11px] tracking-[0.4em] flex items-center justify-center group shadow-2xl transition-all"
+                                    className="w-full bg-white text-emerald-950 py-6 rounded-2xl font-black uppercase text-xs tracking-[0.4em] flex items-center justify-center group shadow-2xl transition-all"
                                 >
                                     <span>{t('pages.services.initiate_contact', 'REQUISITION_NOW')}</span>
                                     <ChevronRight className="ml-4 h-5 w-5 group-hover:translate-x-4 transition-transform" />
@@ -263,11 +263,11 @@ const ServiceDetail = () => {
                                <div className="h-10 w-10 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-700">
                                     <Terminal className="h-5 w-5" />
                                </div>
-                               <span className="font-mono text-[10px] font-black uppercase tracking-[0.3em] text-emerald-800">{isAmharic ? 'የስርዓት ሁኔታ' : 'System Status'}</span>
+                               <span className="font-mono text-xs font-black uppercase tracking-[0.3em] text-emerald-800">{isAmharic ? 'የስርዓት ሁኔታ' : 'System Status'}</span>
                            </div>
-                           <div className="space-y-4 font-mono text-[9px] text-slate-400 group-hover:text-slate-600 transition-colors uppercase italic font-bold">
-                               <p className="flex justify-between"><span>{isAmharic ? 'የኢንክሪፕሽን ሁነታ' : 'Encryption Mode'}</span> <span className="text-emerald-600">Active</span></p>
-                               <p className="flex justify-between"><span>{isAmharic ? 'የፕሮቶኮል ሁኔታ' : 'Protocol Status'}</span> <span className="text-emerald-600">Online</span></p>
+                           <div className="space-y-4 font-mono text-xs text-slate-500 group-hover:text-slate-600 transition-colors uppercase italic font-bold">
+                               <p className="flex justify-between"><span>{isAmharic ? 'የኢንክሪፕሽን ሁነታ' : 'Encryption Mode'}</span> <span className="text-emerald-700">Active</span></p>
+                               <p className="flex justify-between"><span>{isAmharic ? 'የፕሮቶኮል ሁኔታ' : 'Protocol Status'}</span> <span className="text-emerald-700">Online</span></p>
                            </div>
                         </div>
                     </div>

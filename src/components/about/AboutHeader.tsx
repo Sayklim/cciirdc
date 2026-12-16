@@ -1,3 +1,4 @@
+import { pickLang } from '../../lib/utils';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { type AboutContent } from '../../services/aboutService';
@@ -35,14 +36,14 @@ const AboutHeader = ({ content }: { content: AboutContent['header'] | null }) =>
                             className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gray-50 border border-gray-100 mb-8"
                         >
                             <span className="h-2 w-2 bg-[#c5a059] rounded-full" />
-                            <span className="font-technical text-[10px] text-[#003366] uppercase tracking-[0.2em]">{isAmharic ? 'ስለ እኛ' : 'Institutional Overview'}</span>
+                            <span className="font-technical text-xs text-[#003366] uppercase tracking-[0.2em]">{isAmharic ? 'ስለ እኛ' : 'Institutional Overview'}</span>
                         </motion.div>
 
                         <h1 className={cn(
                             "text-5xl md:text-7xl font-black text-[#0a0a0a] uppercase tracking-tighter leading-[0.85] mb-12",
                             isAmharic && "Amharic-font"
                         )}>
-                            {isAmharic ? content.titleAm : content.title}
+                            {pickLang(isAmharic, content.titleAm, content.title)}
                         </h1>
 
                         <div className="space-y-8 border-l-8 border-[#003366] pl-12">
@@ -50,13 +51,13 @@ const AboutHeader = ({ content }: { content: AboutContent['header'] | null }) =>
                                 "text-2xl text-[#0a0a0a] font-bold leading-tight",
                                 isAmharic && "Amharic-font text-3xl"
                             )}>
-                                {isAmharic ? content.p1Am : content.p1}
+                                {pickLang(isAmharic, content.p1Am, content.p1)}
                             </p>
                             <p className={cn(
                                 "text-base text-gray-500 font-medium leading-relaxed max-w-xl",
                                 isAmharic && "Amharic-font"
                             )}>
-                                {isAmharic ? content.p2Am : content.p2}
+                                {pickLang(isAmharic, content.p2Am, content.p2)}
                             </p>
                         </div>
                     </motion.div>
@@ -69,17 +70,17 @@ const AboutHeader = ({ content }: { content: AboutContent['header'] | null }) =>
                     >
                         <div className="industrial-card rounded-[4rem] overflow-hidden group border-white">
                             <img 
-                                src={content.imageUrl || "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1200"} 
+                                src={content.imageUrl || "/images/lab.webp"} 
                                 className="w-full h-[500px] object-cover transition-all duration-1000 group-hover:scale-105 transform-gpu [backface-visibility:hidden] will-change-transform" 
                                 alt="Institutional Precision" 
                             />
                             <div className="absolute inset-x-0 bottom-0 p-12 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent">
                                 <div className="text-5xl font-black text-white italic tracking-tighter mb-2">{content.stats.value}</div>
                                 <div className={cn(
-                                    "font-technical text-[11px] text-[#c5a059] uppercase tracking-widest font-black",
+                                    "font-technical text-xs text-[#c5a059] uppercase tracking-widest font-black",
                                     isAmharic && "Amharic-font"
                                 )}>
-                                    {isAmharic ? content.stats.labelAm : content.stats.label}
+                                    {pickLang(isAmharic, content.stats.labelAm, content.stats.label)}
                                 </div>
                             </div>
                         </div>

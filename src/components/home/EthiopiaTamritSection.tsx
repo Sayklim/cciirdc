@@ -1,3 +1,4 @@
+import { pickLang } from '../../lib/utils';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -70,7 +71,7 @@ const EthiopiaTamritSection = ({ content }: EthiopiaTamritProps) => {
                     >
                         <div className="relative rounded-[2.5rem] overflow-hidden shadow-[0_24px_80px_rgba(6,95,70,0.12)]">
                             <img
-                                src={content.imageUrl || 'https://images.unsplash.com/photo-1541888946425-d81bb19480c5?auto=format&fit=crop&q=80&w=1200'}
+                                src={content.imageUrl || '/images/factory.webp'}
                                 alt="Ethiopia Industry"
                                 className="w-full h-[560px] object-cover transition-transform duration-1000 group-hover:scale-105"
                                 loading="lazy"
@@ -96,7 +97,7 @@ const EthiopiaTamritSection = ({ content }: EthiopiaTamritProps) => {
                             </div>
                             <div>
                                 <p className={cn(
-                                    'text-[11px] text-slate-500 mb-0.5',
+                                    'text-xs text-slate-500 mb-0.5',
                                     isAmharic ? 'Amharic-font text-[12px]' : 'uppercase tracking-widest font-mono font-semibold'
                                 )}>
                                     {isAmharic ? 'ፈጣን ዕድገት' : 'Industry Growth'}
@@ -121,8 +122,8 @@ const EthiopiaTamritSection = ({ content }: EthiopiaTamritProps) => {
                     >
                         <div className="badge-green mb-6">
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                            <span className={cn('font-mono uppercase tracking-widest text-[11px]', isAmharic && 'Amharic-font')}>
-                                {isAmharic ? content.subtitleAm : content.subtitle}
+                            <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font')}>
+                                {pickLang(isAmharic, content.subtitleAm, content.subtitle)}
                             </span>
                         </div>
 
@@ -132,7 +133,7 @@ const EthiopiaTamritSection = ({ content }: EthiopiaTamritProps) => {
                                 ? 'Amharic-font text-4xl md:text-5xl leading-[1.2]'
                                 : 'text-4xl md:text-5xl lg:text-6xl tracking-tight'
                         )}>
-                            {isAmharic ? content.titleAm : content.title}
+                            {pickLang(isAmharic, content.titleAm, content.title)}
                         </h2>
 
                         {/* Accent bar */}
@@ -142,7 +143,7 @@ const EthiopiaTamritSection = ({ content }: EthiopiaTamritProps) => {
                             'text-slate-600 text-lg leading-relaxed mb-10',
                             isAmharic && 'Amharic-font text-[1.1rem] leading-[1.65]'
                         )}>
-                            {isAmharic ? content.descriptionAm : content.description}
+                            {pickLang(isAmharic, content.descriptionAm, content.description)}
                         </p>
 
                         {/* Highlights */}
@@ -165,16 +166,16 @@ const EthiopiaTamritSection = ({ content }: EthiopiaTamritProps) => {
                             <div className="p-5 rounded-2xl border border-emerald-100 bg-emerald-50">
                                 <p className="text-3xl font-black text-emerald-700">100%</p>
                                 <p className={cn(
-                                    'text-[11px] text-emerald-600 mt-1.5',
+                                    'text-xs text-emerald-700 mt-1.5',
                                     isAmharic ? 'Amharic-font text-[12px]' : 'uppercase tracking-widest font-medium'
                                 )}>
                                     {isAmharic ? 'ሀገራዊ ትስስር' : 'Local Integration'}
                                 </p>
                             </div>
                             <div className="p-5 rounded-2xl border border-amber-100 bg-amber-50">
-                                <p className="text-3xl font-black text-amber-600">P1</p>
+                                <p className="text-3xl font-black text-amber-700">P1</p>
                                 <p className={cn(
-                                    'text-[11px] text-amber-600 mt-1.5',
+                                    'text-xs text-amber-700 mt-1.5',
                                     isAmharic ? 'Amharic-font text-[12px]' : 'uppercase tracking-widest font-medium'
                                 )}>
                                     {isAmharic ? 'የሥራ ደረጃ' : 'Phase Status'}
@@ -189,7 +190,7 @@ const EthiopiaTamritSection = ({ content }: EthiopiaTamritProps) => {
                                 className="btn-primary text-[13px] font-semibold"
                             >
                                 <span className={cn(isAmharic && 'Amharic-font')}>
-                                    {isAmharic ? content.buttonTextAm : content.buttonText}
+                                    {pickLang(isAmharic, content.buttonTextAm, content.buttonText)}
                                 </span>
                                 <ArrowRight className="h-4 w-4" />
                             </motion.button>

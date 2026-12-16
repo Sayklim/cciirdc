@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Outlet, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -7,6 +8,8 @@ import CommandPalette from './components/common/CommandPalette';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import { FlaskConical } from 'lucide-react';
+import SkipLink from './components/ui/SkipLink';
+import { usePageMeta } from './lib/usePageMeta';
 
 import { Toaster } from 'react-hot-toast';
 
@@ -21,6 +24,7 @@ const NewsDetail = lazy(() => import('./pages/NewsDetail'));
 const LoginPage = lazy(() => import('./pages/Login'));
 const Gallery = lazy(() => import('./pages/Gallery'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 const PageLoader = () => (
   <div className="min-h-screen flex items-center justify-center bg-[#F0FDF9] relative overflow-hidden">
@@ -33,7 +37,7 @@ const PageLoader = () => (
         </div>
       </div>
       <div className="flex flex-col items-center gap-4">
-        <div className="text-[11px] font-bold text-emerald-800 tracking-[0.4em] uppercase animate-pulse">Synchronizing Scientific Data</div>
+        <div role="status" className="text-sm font-semibold text-emerald-800">በመጫን ላይ… / Loading…</div>
         <div className="h-1 w-40 bg-emerald-100 rounded-full overflow-hidden">
            <div className="h-full bg-emerald-600 w-1/3 animate-[loading_2s_ease-in-out_infinite]" />
         </div>
@@ -42,12 +46,29 @@ const PageLoader = () => (
   </div>
 );
 
+const ROUTE_TITLE_KEYS: Record<string, string> = {
+  '/': 'nav.home', '/about': 'nav.about', '/services': 'nav.services', '/news': 'nav.news',
+  '/gallery': 'nav.gallery', '/downloads': 'nav.downloads', '/contact': 'nav.contact',
+};
+
+// Sets a per-page title and description (translated) for list pages; detail pages set their own.
+const RouteMeta = () => {
+  const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const key = ROUTE_TITLE_KEYS[pathname];
+  const title = pathname === '/'
+    ? 'CCIIRDC | Ethiopian Chemical & Construction Research'
+    : key ? `${t(key)} | CCIIRDC` : undefined;
+  usePageMeta(title, t('meta.description'));
+  return null;
+};
+
 const MainLayout = () => {
   const { i18n } = useTranslation();
   return (
     <div className="min-h-screen flex flex-col" dir="ltr" lang={i18n.language}>
       <Navbar />
-      <main className="flex-grow pt-20 lg:pt-24">
+      <main id="main-content" tabIndex={-1} className="flex-grow pt-20 lg:pt-24 focus:outline-none">
         <Outlet />
       </main>
       <Footer />
@@ -59,18 +80,20 @@ import { ErrorBoundary } from 'react-error-boundary';
 import type { FallbackProps } from 'react-error-boundary';
 
 const ErrorFallback = ({ error, resetErrorBoundary }: FallbackProps) => (
-  <div className="min-h-screen flex items-center justify-center bg-white p-10 text-center">
+  <div role="alert" className="min-h-screen flex items-center justify-center bg-white p-10 text-center">
     <div className="max-w-md space-y-6">
-      <div className="inline-flex items-center justify-center h-16 w-16 bg-red-50 text-red-600 rounded-2xl border border-red-100 mb-4">
-        <FlaskConical className="h-8 w-8" />
+      <div className="inline-flex items-center justify-center h-16 w-16 bg-red-50 text-red-700 rounded-2xl border border-red-100 mb-4">
+        <FlaskConical className="h-8 w-8" aria-hidden="true" />
       </div>
-      <h1 className="text-2xl font-black text-slate-900 uppercase tracking-tight">System Interruption</h1>
-      <p className="text-slate-500 text-sm font-medium">{error instanceof Error ? error.message : String(error)}</p>
-      <button 
-        onClick={resetErrorBoundary} 
-        className="btn-primary text-[12px] py-3"
+      <h1 className="text-2xl font-bold text-slate-900">የሆነ ስህተት ተፈጥሯል / Something went wrong</h1>
+      {import.meta.env.DEV && (
+        <p className="text-slate-600 text-sm">{error instanceof Error ? error.message : String(error)}</p>
+      )}
+      <button
+        onClick={resetErrorBoundary}
+        className="inline-flex min-h-11 items-center rounded-xl bg-emerald-700 px-6 py-2.5 font-semibold text-white hover:bg-emerald-800"
       >
-        Restart System
+        እንደገና ሞክር / Try again
       </button>
     </div>
   </div>
@@ -79,7 +102,10 @@ const ErrorFallback = ({ error, resetErrorBoundary }: FallbackProps) => (
 function App() {
   return (
     <Router>
+      <MotionConfig reducedMotion="user">
       <AuthProvider>
+        <SkipLink />
+        <RouteMeta />
         <Toaster 
           position="bottom-right" 
           toastOptions={{ 
@@ -90,7 +116,7 @@ function App() {
               fontSize: '12px', 
               fontWeight: 600,
               padding: '16px 24px',
-              fontFamily: 'DM Sans, sans-serif',
+              fontFamily: 'var(--font-english)',
               boxShadow: '0 10px 30px rgba(6, 95, 70, 0.2)'
             } 
           }} 
@@ -119,11 +145,13 @@ function App() {
                 <Route path="/gallery" element={<Gallery />} />
                 <Route path="/downloads" element={<Downloads />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="*" element={<NotFound />} />
               </Route>
             </Routes>
           </Suspense>
         </ErrorBoundary>
       </AuthProvider>
+      </MotionConfig>
     </Router>
   );
 }

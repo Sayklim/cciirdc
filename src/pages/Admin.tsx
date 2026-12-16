@@ -5,7 +5,7 @@ import {
     Activity, FileUp, Newspaper, LogOut, BarChart3,
     Settings, Home, Info, Phone, Shield, Lock,
     Globe, Camera, MessageSquare,
-    Database, Layout, FlaskConical, Sparkles
+    Database, Mail, Layout, FlaskConical, Sparkles
 } from 'lucide-react';
 import { ResearchActivityChart, SectorPerformanceChart } from '../components/admin/OverviewCharts';
 import NewsManager from '../components/admin/NewsManager';
@@ -17,6 +17,7 @@ import HomeManager from '../components/admin/HomeManager';
 import GalleryManager from '../components/admin/GalleryManager';
 import UserManager from '../components/admin/UserManager';
 import FeedbackManager from '../components/admin/FeedbackManager';
+import MessagesManager from '../components/admin/MessagesManager';
 import SecuritySettings from '../components/admin/SecuritySettings';
 import FooterManager from '../components/admin/FooterManager';
 import { useAuth } from '../context/AuthContext';
@@ -124,6 +125,7 @@ const Admin = () => {
             label: 'System Governance',
             items: [
                 { id: 'users', icon: <Shield className="h-4 w-4" />, label: 'User Control', roles: ['admin'] },
+                { id: 'messages', icon: <Mail className="h-4 w-4" />, label: 'Messages', roles: ['admin', 'editor'] },
                 { id: 'feedback', icon: <Activity className="h-4 w-4" />, label: 'Feedback Inbox', roles: ['admin'] },
                 { id: 'security', icon: <Lock className="h-4 w-4" />, label: 'Access Security', roles: ['admin', 'editor', 'guest'] },
             ],
@@ -202,11 +204,12 @@ const Admin = () => {
                     {/* Footer Actions */}
                     <div className="pt-8 border-t border-slate-50 space-y-4">
                         <div className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                            <img
-                                src={`https://ui-avatars.com/api/?name=${user.username}&background=059669&color=fff&bold=true`}
-                                className="h-10 w-10 rounded-xl shadow-md"
-                                alt="U"
-                            />
+                            <div
+                                aria-hidden="true"
+                                className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-sm font-bold text-white shadow-md"
+                            >
+                                {user.username.slice(0, 2).toUpperCase()}
+                            </div>
                             <div className="min-w-0">
                                 <p className="font-black text-slate-900 text-[12px] uppercase tracking-tight truncate">{user.username}</p>
                                 <span className={cn("inline-block px-2 py-0.5 rounded-md text-[8px] font-black uppercase tracking-widest mt-1 shadow-sm", ROLE_COLOR[user.role])}>
@@ -356,6 +359,8 @@ const Admin = () => {
                                 <GalleryManager readOnly={false} />
                             ) : activeTab === 'users' ? (
                                 <UserManager />
+                            ) : activeTab === 'messages' ? (
+                                <MessagesManager />
                             ) : activeTab === 'feedback' ? (
                                 <FeedbackManager readOnly={false} />
                             ) : activeTab === 'footer' ? (

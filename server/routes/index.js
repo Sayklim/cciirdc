@@ -22,6 +22,7 @@ api.use('/auth', require('./auth'));
 api.use('/users', require('./users'));
 api.use('/content', require('./content'));
 api.use('/feedback', require('./feedback'));
+api.use('/contact', require('./contact'));
 
 api.use('/news', crudRouter({
     table: 'news', label: 'News', idPrefix: 'NEWS', schema: V.newsSchema, normalize: V.normalizeNews, getById: true,

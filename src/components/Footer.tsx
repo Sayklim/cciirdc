@@ -1,3 +1,4 @@
+import { pickLang } from '../lib/utils';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, ArrowUpRight } from 'lucide-react';
@@ -18,12 +19,12 @@ const Footer = () => {
         footerService.getFooterContent().then(setContent);
     }, []);
 
-    const description = content ? (isAmharic ? content.descriptionAm : content.description) : t('footer.desc');
+    const description = content ? (pickLang(isAmharic, content.descriptionAm, content.description)) : t('footer.desc');
     const phone = content?.phone || '+251 11-XXX-XXXX';
     const email = content?.email || 'info@cciirdc.gov.et';
-    const locationText = content ? (isAmharic ? content.locationAm : content.location) : t('footer.location');
-    const locationSub = content ? (isAmharic ? content.locationSubAm : content.locationSub) : t('footer.location_sub');
-    const rights = content ? (isAmharic ? content.rightsAm : content.rights) : t('footer.rights');
+    const locationText = content ? (pickLang(isAmharic, content.locationAm, content.location)) : t('footer.location');
+    const locationSub = content ? (pickLang(isAmharic, content.locationSubAm, content.locationSub)) : t('footer.location_sub');
+    const rights = content ? (pickLang(isAmharic, content.rightsAm, content.rights)) : t('footer.rights');
 
     const socialLinks = [
         { Icon: Facebook,  url: content?.facebook  || '#', label: 'Facebook' },
@@ -67,12 +68,12 @@ const Footer = () => {
                                 {isAmharic ? (content?.companyNameAm || 'የኬሚካል እና ኮንስትራክሽን ግብዓቶች') : (content?.companyName || 'CCIIRDC')}
                             </h2>
                             <p className={cn(
-                                'text-emerald-400 text-[11px] mt-1 font-semibold',
+                                'text-emerald-400 text-xs mt-1 font-semibold',
                                 isAmharic ? 'Amharic-font text-[13px] leading-[1.3]' : 'uppercase tracking-widest'
                             )}>
                                 {isAmharic ? (content?.taglineAm || 'ኢንዱስትሪ ምርምርና ልማት ማዕከል') : (content?.tagline || 'Research & Development Center')}
                             </p>
-                                <p className="text-[10px] text-white/30 mt-0.5 uppercase tracking-widest font-mono">
+                                <p className="text-xs text-white/30 mt-0.5 uppercase tracking-widest font-mono">
                                     {isAmharic ? (content?.parentOrgAm || 'የኢንዱስትሪ ሚኒስቴር') : (content?.parentOrg || 'Ministry of Industry')} • {isAmharic ? (content?.countryAm || 'ኢትዮጵያ') : (content?.country || 'Ethiopia')}
                                 </p>
                             </div>
@@ -91,7 +92,7 @@ const Footer = () => {
                                 <span
                                     key={i}
                                     className={cn(
-                                        'px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/50 text-[11px]',
+                                        'px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/50 text-xs',
                                         isAmharic ? 'Amharic-font text-[12px]' : 'font-mono uppercase tracking-wide'
                                     )}
                                 >
@@ -136,7 +137,7 @@ const Footer = () => {
                                 'text-[12px] text-amber-400 uppercase tracking-[0.15em] font-bold mb-8 font-mono',
                                 isAmharic && 'Amharic-font text-[14px] tracking-normal leading-[1.4]'
                             )}>
-                                {content ? (isAmharic ? content.externalLinksHeadAm : content.externalLinksHead) : (isAmharic ? 'ውጫዊ አገናኞች' : 'External Links')}
+                                {content ? (pickLang(isAmharic, content.externalLinksHeadAm, content.externalLinksHead)) : (isAmharic ? 'ውጫዊ አገናኞች' : 'External Links')}
                             </h3>
                             <ul className="space-y-4">
                                 {(content?.externalLinks || []).map((link, i: number) => (
@@ -153,7 +154,7 @@ const Footer = () => {
                                             <div className="h-7 w-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-amber-500/50 group-hover:bg-amber-500/10 transition-all">
                                                 <ArrowUpRight className="h-3.5 w-3.5 text-amber-500/70 group-hover:text-amber-400" />
                                             </div>
-                                            {isAmharic ? link.titleAm : link.title}
+                                            {pickLang(isAmharic, link.titleAm, link.title)}
                                         </a>
                                     </li>
                                 ))}
@@ -176,7 +177,7 @@ const Footer = () => {
                                 </div>
                                 <div>
                                     <p className={cn('text-white text-[14px] font-semibold', isAmharic && 'Amharic-font text-[15px]')}>{locationText}</p>
-                                    <p className="text-slate-400 text-[11px] mt-1 uppercase tracking-widest font-semibold">{locationSub}</p>
+                                    <p className="text-slate-400 text-xs mt-1 uppercase tracking-widest font-semibold">{locationSub}</p>
                                 </div>
                             </div>
 
@@ -210,7 +211,7 @@ const Footer = () => {
                         {isAmharic ? 'የኬሚካል እና ኮንስትራክሽን ግብዓቶች ኢንዱስትሪ ምርምርና ልማት ማዕከል' : 'CCIIRDC'}.{' '}
                         {rights}
                     </p>
-                    <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-slate-600">
+                    <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-slate-600">
                         <span>developed by</span>
                         <a 
                             href="https://www.linkedin.com/in/milkyas-yosef-59343311b/" 

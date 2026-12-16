@@ -13,9 +13,9 @@ const securityHeaders = helmet({
         directives: {
             defaultSrc: ["'self'"],
             scriptSrc: ["'self'"],
-            // Tailwind/framer-motion emit inline style attributes; Google Fonts stylesheet until self-hosted (T-024)
-            styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-            fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+            // Tailwind/framer-motion emit inline style attributes. Fonts are self-hosted.
+            styleSrc: ["'self'", "'unsafe-inline'"],
+            fontSrc: ["'self'", 'data:'],
             // Admins can enter external image URLs and base64 uploads
             imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
             connectSrc: ["'self'"],
@@ -59,6 +59,10 @@ const feedbackLimiter = rateLimit({
     ...limiterBase, windowMs: 10 * 60 * 1000, limit: 5,
     message: tooMany('Too many submissions. Please try again later.'),
 });
+const contactLimiter = rateLimit({
+    ...limiterBase, windowMs: 10 * 60 * 1000, limit: 5,
+    message: tooMany('Too many messages. Please try again later.'),
+});
 const apiLimiter = rateLimit({
     ...limiterBase, windowMs: 60 * 1000, limit: 300,
     message: tooMany('Too many requests.'),
@@ -85,5 +89,5 @@ function errorMiddleware(err, req, res, next) {
 
 module.exports = {
     securityHeaders, corsMiddleware, loginLimiter, loginIpLimiter,
-    feedbackLimiter, apiLimiter, handleError, errorMiddleware,
+    feedbackLimiter, contactLimiter, apiLimiter, handleError, errorMiddleware,
 };

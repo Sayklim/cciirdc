@@ -78,8 +78,8 @@ const About = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
                         <motion.div initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
                             <div className="badge-green mb-8">
-                                <Sparkles className="h-3 w-3 text-emerald-600" />
-                                <span className={cn('font-mono uppercase tracking-[0.2em] text-[10px]', am && 'Amharic-font text-[11px]')}>
+                                <Sparkles className="h-3 w-3 text-emerald-700" />
+                                <span className={cn('font-mono uppercase tracking-[0.2em] text-xs', am && 'Amharic-font text-xs')}>
                                     {m('heroBadge', 'heroBadgeAm') || (am ? 'ስለ እኛ' : 'Institutional Overview')}
                                 </span>
                             </div>
@@ -104,7 +104,7 @@ const About = () => {
                         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="relative">
                             <div className="relative rounded-[3rem] overflow-hidden shadow-[0_32px_100px_rgba(6,95,70,0.12)] group border border-emerald-100 bg-white">
                                 <img
-                                    src={header?.imageUrl || 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1200'}
+                                    src={header?.imageUrl || '/images/lab.webp'}
                                     className="w-full h-[520px] object-cover transition-transform duration-[2s] group-hover:scale-105"
                                     alt="About CCIIRDC"
                                 />
@@ -113,7 +113,7 @@ const About = () => {
                                         <div className="flex items-end gap-3">
                                             <div className="text-6xl font-black text-white italic leading-none">{header.stats.value}</div>
                                             <div className={cn(
-                                                'font-mono text-[11px] text-emerald-400 uppercase tracking-widest font-bold pb-1',
+                                                'font-mono text-xs text-emerald-400 uppercase tracking-widest font-bold pb-1',
                                                 am && 'Amharic-font'
                                             )}>
                                                 {am ? header.stats.labelAm : header.stats.label}
@@ -134,8 +134,8 @@ const About = () => {
                 <div className="compact-container relative z-10">
                     <motion.div {...fadeUp()} className="mb-20 text-center max-w-3xl mx-auto">
                         <div className="badge-green mx-auto mb-6">
-                            <Sparkles className="h-3 w-3 text-emerald-600" />
-                            <span className={cn('font-mono uppercase tracking-[0.2em] text-[10px]', am && 'Amharic-font text-[11px]')}>
+                            <Sparkles className="h-3 w-3 text-emerald-700" />
+                            <span className={cn('font-mono uppercase tracking-[0.2em] text-xs', am && 'Amharic-font text-xs')}>
                                 {m('frameworkBadge', 'frameworkBadgeAm') || (am ? 'ስትራቴጂካዊ መዋቅር' : 'Strategic Framework')}
                             </span>
                         </div>
@@ -164,7 +164,7 @@ const About = () => {
                                     {item.icon}
                                 </div>
                                 <span className={cn(
-                                    'text-[10px] font-bold text-emerald-600 uppercase tracking-[0.3em] mb-4 block',
+                                    'text-xs font-bold text-emerald-700 uppercase tracking-[0.3em] mb-4 block',
                                     am && 'Amharic-font'
                                 )}>
                                     {am ? item.labelAm : item.label}
@@ -186,8 +186,8 @@ const About = () => {
                             <div className="lg:flex">
                                 <div className="lg:w-1/2 p-12 md:p-16 xl:p-20 flex flex-col justify-center bg-white relative z-10">
                                     <div className="badge-green mb-8 w-fit">
-                                        <TrendingUp className="h-3 w-3 text-emerald-600" />
-                                        <span className={cn('font-mono uppercase tracking-widest text-[10px]', am && 'Amharic-font text-[11px]')}>
+                                        <TrendingUp className="h-3 w-3 text-emerald-700" />
+                                        <span className={cn('font-mono uppercase tracking-widest text-xs', am && 'Amharic-font text-xs')}>
                                             {am ? 'ስትራቴጂካዊ ዕቅድ' : 'Strategic Outlook'}
                                         </span>
                                     </div>
@@ -204,10 +204,10 @@ const About = () => {
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                         {(am ? strategic.pointsAm : strategic.points).map((pt, i) => (
                                             <div key={i} className="flex items-center gap-3 group">
-                                                <div className="h-6 w-6 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-all shrink-0">
+                                                <div className="h-6 w-6 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white transition-all shrink-0">
                                                     <CheckCircle2 className="h-3.5 w-3.5" />
                                                 </div>
-                                                <span className={cn('text-[11px] font-bold uppercase tracking-wider text-slate-700 group-hover:text-emerald-700 transition-colors', am && 'Amharic-font text-[13px]')}>
+                                                <span className={cn('text-xs font-bold uppercase tracking-wider text-slate-700 group-hover:text-emerald-700 transition-colors', am && 'Amharic-font text-[13px]')}>
                                                     {pt}
                                                 </span>
                                             </div>
@@ -216,7 +216,7 @@ const About = () => {
                                 </div>
                                 <div className="lg:w-1/2 relative min-h-[520px] overflow-hidden group">
                                     <img
-                                        src={strategic.imageUrl || 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=90&w=1200'}
+                                        src={strategic.imageUrl || '/images/factory.webp'}
                                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110"
                                         alt="Strategic Vision"
                                     />
@@ -237,8 +237,8 @@ const About = () => {
                 <div className="compact-container relative z-10">
                     <motion.div {...fadeUp()} className="mb-20">
                         <div className="badge-green mb-6">
-                            <Sparkles className="h-3 w-3 text-emerald-600" />
-                            <span className={cn('font-mono uppercase tracking-[0.2em] text-[10px]', am && 'Amharic-font text-[11px]')}>
+                            <Sparkles className="h-3 w-3 text-emerald-700" />
+                            <span className={cn('font-mono uppercase tracking-[0.2em] text-xs', am && 'Amharic-font text-xs')}>
                                 {m('opsBadge', 'opsBadgeAm') || (am ? 'ተቋማዊ ክንውኖች' : 'Institutional Operations')}
                             </span>
                         </div>
@@ -272,7 +272,7 @@ const About = () => {
                                         {am ? sector.descAm : sector.desc}
                                     </p>
                                     <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
-                                        <span className="font-mono text-[9px] font-bold text-emerald-600 uppercase tracking-widest">Service Specialty</span>
+                                        <span className="font-mono text-xs font-bold text-emerald-700 uppercase tracking-widest">Service Specialty</span>
                                         <div className="h-2 w-2 rounded-full bg-emerald-400" />
                                     </div>
                                 </motion.div>
@@ -285,7 +285,7 @@ const About = () => {
                         <div>
                             <div className="flex items-center gap-4 mb-12">
                                 <div className="h-px flex-grow bg-slate-100" />
-                                <h3 className={cn('font-mono text-[11px] font-black text-slate-400 uppercase tracking-[0.4em]', am && 'Amharic-font')}>Leadership Team</h3>
+                                <h3 className={cn('font-mono text-xs font-black text-slate-500 uppercase tracking-[0.4em]', am && 'Amharic-font')}>Leadership Team</h3>
                                 <div className="h-px flex-grow bg-slate-100" />
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
@@ -317,7 +317,7 @@ const About = () => {
                                             </h3>
                                             <div className="flex items-center gap-2">
                                                 <div className="h-px w-6 bg-emerald-500" />
-                                                <p className={cn('text-[11px] font-bold text-emerald-400 uppercase tracking-widest', am && 'Amharic-font')}>
+                                                <p className={cn('text-xs font-bold text-emerald-400 uppercase tracking-widest', am && 'Amharic-font')}>
                                                     {am ? leader.roleAm : leader.role}
                                                 </p>
                                             </div>

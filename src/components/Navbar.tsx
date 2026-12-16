@@ -75,7 +75,7 @@ const Navbar = () => {
                         >
                             <img
                                 src={brand?.logoUrl || "/logo.png"}
-                                alt="Logo"
+                                alt=""
                                 className="h-full w-full object-contain"
                             />
                             <div className="absolute inset-0 bg-gradient-to-br from-emerald-600/5 to-transparent" />
@@ -121,8 +121,8 @@ const Navbar = () => {
                                         </span>
                                     </div>
                                     <span className={cn(
-                                        'font-mono uppercase tracking-[0.18em] text-slate-400 leading-none transition-all duration-500',
-                                        scrolled ? 'text-[8px]' : 'text-[8px] lg:text-[9px]'
+                                        'font-mono uppercase tracking-[0.12em] text-slate-600 leading-none transition-all duration-500',
+                                        scrolled ? 'text-[10px]' : 'text-[10px] lg:text-[11px]'
                                     )}>
                                         {brand?.tagline || 'Research & Development Center'}
                                     </span>
@@ -132,13 +132,14 @@ const Navbar = () => {
                     </Link>
 
                     {/* ── Desktop Nav ── */}
-                    <nav className="hidden lg:flex items-center gap-1">
+                    <nav aria-label={t('a11y.menu')} className="hidden lg:flex items-center gap-1">
                         {navLinks.map((link) => {
                             const isActive = location.pathname === link.path;
                             return (
                                 <Link
                                     key={link.path}
                                     to={link.path}
+                                    aria-current={isActive ? 'page' : undefined}
                                     className={cn(
                                         'relative px-3 py-2 rounded-xl text-[13px] font-medium transition-all duration-200',
                                         isAmharic && 'Amharic-font text-[14.5px] font-semibold',
@@ -167,10 +168,11 @@ const Navbar = () => {
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             onClick={toggleLanguage}
-                            className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100 hover:bg-emerald-100 transition-colors tracking-widest uppercase"
+                            aria-label={`${t('a11y.language')}: ${i18n.language === 'en' ? 'አማርኛ' : 'English'}`}
+                            className="flex items-center gap-2 px-3.5 py-2 min-h-11 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors tracking-widest uppercase"
                         >
-                            <Globe className="h-3.5 w-3.5" />
-                            {i18n.language === 'en' ? 'አማ' : 'EN'}
+                            <Globe className="h-4 w-4" aria-hidden="true" />
+                            <span lang={i18n.language === 'en' ? 'am' : 'en'}>{i18n.language === 'en' ? 'አማ' : 'EN'}</span>
                         </motion.button>
 
                         {user && (
@@ -188,20 +190,25 @@ const Navbar = () => {
                     <div className="lg:hidden flex items-center gap-2">
                         <button
                             onClick={toggleLanguage}
-                            className="p-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 text-[11px] font-bold uppercase"
+                            aria-label={`${t('a11y.language')}: ${i18n.language === 'en' ? 'አማርኛ' : 'English'}`}
+                            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold uppercase"
                         >
-                            <Globe className="h-4 w-4" />
+                            <Globe className="h-4 w-4" aria-hidden="true" />
+                            <span lang={i18n.language === 'en' ? 'am' : 'en'}>{i18n.language === 'en' ? 'አማ' : 'EN'}</span>
                         </button>
                         <button
                             onClick={() => setIsOpen(!isOpen)}
+                            aria-label={isOpen ? t('a11y.closeMenu') : t('a11y.openMenu')}
+                            aria-expanded={isOpen}
+                            aria-controls="mobile-menu"
                             className={cn(
-                                'p-2.5 rounded-xl border transition-all duration-200',
+                                'inline-flex min-h-11 min-w-11 items-center justify-center p-2.5 rounded-xl border transition-all duration-200',
                                 isOpen
                                     ? 'bg-emerald-700 text-white border-emerald-700'
                                     : 'bg-slate-50 text-slate-700 border-slate-100'
                             )}
                         >
-                            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                            {isOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
                         </button>
                     </div>
                 </div>
@@ -211,6 +218,7 @@ const Navbar = () => {
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
+                        id="mobile-menu"
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
@@ -229,6 +237,7 @@ const Navbar = () => {
                                     >
                                         <Link
                                             to={link.path}
+                                            aria-current={isActive ? 'page' : undefined}
                                             onClick={() => setIsOpen(false)}
                                             className={cn(
                                                 'flex items-center justify-between px-5 py-4 rounded-2xl text-[15px] font-semibold transition-all',

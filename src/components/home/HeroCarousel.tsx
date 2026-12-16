@@ -1,10 +1,11 @@
+import { pickLang } from '../../lib/utils';
 import type { LucideIcon } from 'lucide-react';
 import type { HomeContent } from '../../services/homeService';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, FlaskConical, Microscope, BookOpen, TrendingUp } from 'lucide-react';
+import { ArrowRight, FlaskConical, Microscope, BookOpen, TrendingUp, Play, Pause } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { HeroSkeleton } from '../common/Skeleton';
@@ -17,15 +18,16 @@ function cn(...inputs: ClassValue[]) {
 const HeroCarousel = ({ content }: { content: HomeContent | null }) => {
     const { t, i18n } = useTranslation();
     const [currentSlide, setCurrentSlide] = useState(0);
+    const [paused, setPaused] = useState(false); // WCAG 2.2.2: moving content must be pausable
     const isAmharic = i18n.language === 'am';
 
     useEffect(() => {
-        if (!content?.heroSlides?.length) return;
+        if (!content?.heroSlides?.length || paused) return;
         const timer = setInterval(() => {
             setCurrentSlide(prev => (prev + 1) % content.heroSlides.length);
         }, 7000);
         return () => clearInterval(timer);
-    }, [content]);
+    }, [content, paused]);
 
     if (!content?.heroSlides?.length) return <HeroSkeleton />;
 
@@ -107,7 +109,7 @@ const HeroCarousel = ({ content }: { content: HomeContent | null }) => {
                     >
                         <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                         <span className={cn(
-                            'text-emerald-300 text-[11px] font-semibold',
+                            'text-emerald-300 text-xs font-semibold',
                             isAmharic ? 'Amharic-font text-[13px]' : 'uppercase tracking-widest font-mono'
                         )}>
                             {isAmharic ? 'የኢንዱስትሪ ሚኒስቴር' : 'Ministry of Industry — Ethiopia'}
@@ -130,7 +132,7 @@ const HeroCarousel = ({ content }: { content: HomeContent | null }) => {
                                         : 'text-5xl md:text-6xl lg:text-[80px] tracking-tight'
                                 )}
                             >
-                                {isAmharic ? slides[currentSlide].titleAm : slides[currentSlide].title}
+                                {pickLang(isAmharic, slides[currentSlide].titleAm, slides[currentSlide].title)}
                             </motion.h1>
                         </AnimatePresence>
                     </div>
@@ -150,7 +152,7 @@ const HeroCarousel = ({ content }: { content: HomeContent | null }) => {
                                     : 'text-lg md:text-xl lg:text-2xl'
                             )}
                         >
-                            {isAmharic ? slides[currentSlide].subtitleAm : slides[currentSlide].subtitle}
+                            {pickLang(isAmharic, slides[currentSlide].subtitleAm, slides[currentSlide].subtitle)}
                         </motion.p>
                     </AnimatePresence>
 
@@ -213,19 +215,33 @@ const HeroCarousel = ({ content }: { content: HomeContent | null }) => {
 
             {/* ── Slide indicators ── */}
             <div className="absolute bottom-10 left-0 right-0 z-10">
-                <div className="flex items-center justify-center gap-3">
+                <div className="flex items-center justify-center gap-1">
                     {slides.map((_, i: number) => (
                         <button
                             key={i}
+                            type="button"
                             onClick={() => setCurrentSlide(i)}
-                            className={cn(
-                                'h-1 rounded-full transition-all duration-500',
+                            aria-label={`${t('a11y.goToSlide')} ${i + 1}`}
+                            aria-current={currentSlide === i ? 'true' : undefined}
+                            className="group flex h-6 items-center px-1"
+                        >
+                            <span className={cn(
+                                'block h-1.5 rounded-full transition-all duration-500',
                                 currentSlide === i
-                                    ? 'w-10 bg-gradient-to-r from-emerald-400 to-teal-400'
-                                    : 'w-4 bg-white/20 hover:bg-white/40'
-                            )}
-                        />
+                                    ? 'w-10 bg-emerald-400'
+                                    : 'w-4 bg-slate-500 group-hover:bg-slate-300'
+                            )} />
+                        </button>
                     ))}
+                    <button
+                        type="button"
+                        onClick={() => setPaused((p) => !p)}
+                        aria-label={paused ? t('a11y.play') : t('a11y.pause')}
+                        aria-pressed={paused}
+                        className="ml-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-400 text-white hover:bg-white/10"
+                    >
+                        {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
+                    </button>
                 </div>
             </div>
 
@@ -236,7 +252,7 @@ const HeroCarousel = ({ content }: { content: HomeContent | null }) => {
                 className="absolute bottom-10 right-8 lg:right-16 z-10 hidden md:flex flex-col items-center gap-1"
             >
                 <div className="h-10 w-px bg-gradient-to-b from-white/30 to-transparent" />
-                <span className="text-white/30 text-[9px] font-mono uppercase tracking-widest rotate-90 origin-center mt-2">
+                <span className="text-white/30 text-xs font-mono uppercase tracking-widest rotate-90 origin-center mt-2">
                     Scroll
                 </span>
             </motion.div>

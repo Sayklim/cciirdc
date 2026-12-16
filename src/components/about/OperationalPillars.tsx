@@ -1,3 +1,4 @@
+import { pickLang } from '../../lib/utils';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Compass, Eye, Award } from 'lucide-react';
@@ -28,13 +29,13 @@ const OperationalPillars = ({ content: pillars }: { content: AboutPillar[] }) =>
                                     <div className="h-12 w-12 bg-gray-50 rounded-xl flex items-center justify-center text-blue-600 shadow-sm group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">
                                         {icons[i % icons.length]}
                                     </div>
-                                    <div className="text-[8px] font-black text-gray-300 group-hover:text-blue-500/40 tracking-widest uppercase font-technical">{item.ref}</div>
+                                    <div className="text-xs font-black text-gray-300 group-hover:text-blue-500/40 tracking-widest uppercase font-technical">{item.ref}</div>
                                 </div>
                                 <h2 className={`text-lg font-black mb-3 text-[#111111] group-hover:text-blue-600 tracking-tighter uppercase leading-none ${isAmharic ? 'Amharic-font leading-tight' : ''}`}>
-                                    {isAmharic ? item.titleAm : item.title}
+                                    {pickLang(isAmharic, item.titleAm, item.title)}
                                 </h2>
-                                <p className={`text-gray-500 group-hover:text-gray-600 font-bold text-[11px] leading-relaxed mb-8 ${isAmharic ? 'Amharic-font text-xs' : ''}`}>
-                                    {isAmharic ? item.descAm : item.desc}
+                                <p className={`text-gray-500 group-hover:text-gray-600 font-bold text-xs leading-relaxed mb-8 ${isAmharic ? 'Amharic-font text-xs' : ''}`}>
+                                    {pickLang(isAmharic, item.descAm, item.desc)}
                                 </p>
                                 <div className="mt-auto h-0.5 w-12 bg-blue-600 group-hover:w-full transition-all duration-500"></div>
                             </div>

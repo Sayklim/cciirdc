@@ -1,3 +1,4 @@
+import { pickLang } from '../../lib/utils';
 import type { LucideIcon } from 'lucide-react';
 import type { HomeContent } from '../../services/homeService';
 import { Link } from 'react-router-dom';
@@ -76,7 +77,7 @@ const RDWorksSection = ({ content }: { content: HomeContent | null }) => {
                         className="badge-green mb-6"
                     >
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <span className={cn('font-mono uppercase tracking-widest text-[10px]', isAmharic && 'Amharic-font text-[11px]')}>
+                        <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font text-xs')}>
                             {isAmharic
                                 ? (content?.labels?.rdBadgeAm || 'ኢንዱስትሪ ምርምርና ልማት')
                                 : (content?.labels?.rdBadge   || 'Research & Development')}
@@ -156,16 +157,16 @@ const RDWorksSection = ({ content }: { content: HomeContent | null }) => {
                                     {/* Label + Title */}
                                     <div className="mb-5">
                                         <span className={cn(
-                                            'block text-[11px] font-mono uppercase tracking-widest text-slate-500 mb-2',
+                                            'block text-xs font-mono uppercase tracking-widest text-slate-500 mb-2',
                                             isAmharic && 'Amharic-font'
                                         )}>
-                                            {isAmharic ? work.tagAm : work.tag}
+                                            {pickLang(isAmharic, work.tagAm, work.tag)}
                                         </span>
                                         <h3 className={cn(
                                             'font-bold text-slate-900 text-xl leading-snug',
                                             isAmharic && 'Amharic-font text-2xl'
                                         )}>
-                                            {isAmharic ? work.titleAm : work.title}
+                                            {pickLang(isAmharic, work.titleAm, work.title)}
                                         </h3>
                                     </div>
 
@@ -173,16 +174,16 @@ const RDWorksSection = ({ content }: { content: HomeContent | null }) => {
                                         'text-slate-600 text-[15px] leading-relaxed mb-8 flex-grow',
                                         isAmharic && 'Amharic-font text-[1.05rem] leading-[1.6]'
                                     )}>
-                                        {isAmharic ? work.descriptionAm : work.description}
+                                        {pickLang(isAmharic, work.descriptionAm, work.description)}
                                     </p>
 
                                     <div className="pt-5 border-t border-black/[0.06]">
                                         <Link to="/services">
                                             <button className={cn(
-                                                'flex items-center gap-2 text-[12px] font-semibold text-slate-400 group-hover:text-emerald-700 transition-colors',
+                                                'flex items-center gap-2 text-[12px] font-semibold text-slate-500 group-hover:text-emerald-700 transition-colors',
                                                 isAmharic && 'Amharic-font'
                                             )}>
-                                                {isAmharic ? content.viewProjectTextAm : content.viewProjectText}
+                                                {pickLang(isAmharic, content.viewProjectTextAm, content.viewProjectText)}
                                                 <ExternalLink className="h-4 w-4" />
                                             </button>
                                         </Link>

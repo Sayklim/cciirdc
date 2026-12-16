@@ -1,3 +1,4 @@
+import { pickLang } from '../../lib/utils';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import {
@@ -69,7 +70,7 @@ const SubsectorsSection = ({ content }: Props) => {
                         className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gray-50 border border-gray-100 mb-8"
                     >
                         <span className="h-1.5 w-1.5 bg-[#c5a059] rounded-full" />
-                        <span className="font-technical text-[8px] text-[#003366] uppercase tracking-widest">OPERATIONAL_DOMAINS</span>
+                        <span className="font-technical text-xs text-[#003366] uppercase tracking-widest">OPERATIONAL_DOMAINS</span>
                     </motion.div>
                     
                     <h2 className={cn(
@@ -114,7 +115,7 @@ const SubsectorsSection = ({ content }: Props) => {
                                             "text-2xl font-black text-[#0a0a0a] leading-tight uppercase tracking-tight group-hover:text-[#003366] transition-colors duration-500",
                                             isAmharic && "Amharic-font"
                                         )}>
-                                            {isAmharic ? sector.titleAm : sector.title}
+                                            {pickLang(isAmharic, sector.titleAm, sector.title)}
                                         </h3>
                                     </div>
 
@@ -122,7 +123,7 @@ const SubsectorsSection = ({ content }: Props) => {
                                         "text-sm text-gray-500 font-medium leading-relaxed mb-12 flex-grow",
                                         isAmharic && "Amharic-font text-base"
                                     )}>
-                                        {isAmharic ? sector.descAm : sector.desc}
+                                        {pickLang(isAmharic, sector.descAm, sector.desc)}
                                     </p>
 
                                     <div className="mt-auto flex items-center justify-between pt-8 border-t border-gray-50">

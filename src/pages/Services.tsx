@@ -1,3 +1,4 @@
+import { pickLang } from '../lib/utils';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -6,7 +7,6 @@ import {
     Shield,
     Database,
     Binary,
-    Send,
     Activity,
     Settings,
     Zap,
@@ -16,6 +16,7 @@ import {
     ArrowUpRight
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import MessageForm from '../components/forms/MessageForm';
 import { serviceService, type ServiceContent } from '../services/serviceService';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -67,7 +68,7 @@ const Services = () => {
                             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                         >
                             <div className="badge-green mb-10">
-                                <span className={cn('font-mono uppercase tracking-widest text-[10px]', isAmharic && 'Amharic-font text-[11px]')}>
+                                <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font text-xs')}>
                                     {isAmharic ? 'የአገልግሎት ማዕቀፍ' : 'Technical Service Overview'}
                                 </span>
                             </div>
@@ -76,14 +77,14 @@ const Services = () => {
                                 "font-black text-slate-900 leading-tight mb-10",
                                 isAmharic ? "Amharic-font text-4xl md:text-6xl lg:text-7xl leading-[1.2]" : "text-6xl md:text-8xl lg:text-9xl tracking-tighter"
                             )}>
-                                {isReady ? (isAmharic ? content.header.titleAm : content.header.title) : "Institutional Services"}
+                                {isReady ? (pickLang(isAmharic, content.header.titleAm, content.header.title)) : "Institutional Services"}
                             </h1>
 
                             <p className={cn(
                                 "text-xl md:text-2xl text-slate-600 font-medium leading-relaxed mb-12 max-w-xl border-l-4 border-emerald-600 pl-10",
                                 isAmharic && "Amharic-font"
                             )}>
-                                {isReady ? (isAmharic ? content.header.subtitleAm : content.header.subtitle) : "Explore our range of specialized industrial solutions."}
+                                {isReady ? (pickLang(isAmharic, content.header.subtitleAm, content.header.subtitle)) : "Explore our range of specialized industrial solutions."}
                             </p>
 
                             <motion.button
@@ -115,13 +116,13 @@ const Services = () => {
                                     )}>
                                         {stat.icon}
                                     </div>
-                                    <div className={cn("font-mono text-[9px] text-slate-400 uppercase tracking-[0.3em] mb-4 font-black", isAmharic && "Amharic-font")}>
+                                    <div className={cn("font-mono text-xs text-slate-500 uppercase tracking-[0.3em] mb-4 font-black", isAmharic && "Amharic-font")}>
                                         {stat.label}
                                     </div>
                                     <div className="text-2xl font-black text-slate-900 tracking-tight mb-1 uppercase">
                                         {stat.val}
                                     </div>
-                                    <div className="text-[10px] font-bold text-emerald-600 tracking-widest uppercase">
+                                    <div className="text-xs font-bold text-emerald-700 tracking-widest uppercase">
                                         {stat.sub}
                                     </div>
                                 </motion.div>
@@ -136,7 +137,7 @@ const Services = () => {
                 <div className="compact-container relative z-10">
                     <header className="mb-24 text-center max-w-2xl mx-auto">
                         <div className="badge-green mx-auto mb-6">
-                            <span className={cn('font-mono uppercase tracking-widest text-[10px]', isAmharic && 'Amharic-font text-[11px]')}>
+                            <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font text-xs')}>
                                 {isAmharic ? "አገልግሎቶች" : "Our Services"}
                             </span>
                         </div>
@@ -180,7 +181,7 @@ const Services = () => {
                                     </div>
                                     <div className="absolute bottom-6 left-6 z-20">
                                         <span className={cn(
-                                            "inline-block px-4 py-1.5 rounded-xl bg-emerald-700 text-white font-mono text-[9px] uppercase tracking-widest font-bold shadow-lg",
+                                            "inline-block px-4 py-1.5 rounded-xl bg-emerald-700 text-white font-mono text-xs uppercase tracking-widest font-bold shadow-lg",
                                             isAmharic && "Amharic-font"
                                         )}>
                                             {service.category}
@@ -199,18 +200,18 @@ const Services = () => {
                                         "font-black text-slate-900 leading-tight group-hover:text-emerald-700 transition-colors mb-6",
                                         isAmharic ? "Amharic-font text-2xl" : "text-3xl tracking-tight"
                                     )}>
-                                        {isAmharic ? service.titleAm : service.title}
+                                        {pickLang(isAmharic, service.titleAm, service.title)}
                                     </h3>
 
                                     <p className={cn(
                                         "text-[15px] text-slate-500 font-medium leading-relaxed mb-8 line-clamp-3",
                                         isAmharic && "Amharic-font text-lg leading-relaxed"
                                     )}>
-                                        {isAmharic ? service.descriptionAm : service.description}
+                                        {pickLang(isAmharic, service.descriptionAm, service.description)}
                                     </p>
 
                                     <div className="mt-auto pt-6 border-t border-slate-50 flex items-center justify-between">
-                                        <span className={cn("font-mono text-[10px] text-emerald-600 font-black uppercase tracking-widest", isAmharic && "Amharic-font")}>
+                                        <span className={cn("font-mono text-xs text-emerald-700 font-black uppercase tracking-widest", isAmharic && "Amharic-font")}>
                                             {service.tag}
                                         </span>
                                     </div>
@@ -237,8 +238,8 @@ const Services = () => {
                         <div className="lg:flex">
                             <div className="lg:w-1/2 p-12 md:p-20 flex flex-col justify-center bg-white">
                                 <div className="badge-green mb-10 w-fit">
-                                    <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                                    <span className={cn('font-mono uppercase tracking-widest text-[10px]', isAmharic && 'Amharic-font text-[11px]')}>
+                                    <ShieldCheck className="h-4 w-4 text-emerald-700" />
+                                    <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font text-xs')}>
                                         {isAmharic ? 'የጥያቄ ፕሮቶኮል' : 'Technical Inquiry'}
                                     </span>
                                 </div>
@@ -255,18 +256,18 @@ const Services = () => {
                                 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                                     <div className="flex items-center gap-5 group">
-                                        <div className="h-12 w-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 border border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-md">
+                                        <div className="h-12 w-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-700 border border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-md">
                                             <Shield className="h-5 w-5" />
                                         </div>
-                                        <span className={cn("font-mono text-[10px] text-slate-800 font-black uppercase tracking-widest", isAmharic && "Amharic-font")}>
+                                        <span className={cn("font-mono text-xs text-slate-800 font-black uppercase tracking-widest", isAmharic && "Amharic-font")}>
                                             {isAmharic ? 'ደህንነቱ የተጠበቀ' : 'SECURE CHANNEL'}
                                         </span>
                                     </div>
                                     <div className="flex items-center gap-5 group">
-                                        <div className="h-12 w-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 border border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-md">
+                                        <div className="h-12 w-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-700 border border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-md">
                                             <Database className="h-5 w-5" />
                                         </div>
-                                        <span className={cn("font-mono text-[10px] text-slate-800 font-black uppercase tracking-widest", isAmharic && "Amharic-font")}>
+                                        <span className={cn("font-mono text-xs text-slate-800 font-black uppercase tracking-widest", isAmharic && "Amharic-font")}>
                                             {isAmharic ? 'መረጃ ጥበቃ' : 'DATA PROTECTION'}
                                         </span>
                                     </div>
@@ -274,44 +275,24 @@ const Services = () => {
                             </div>
 
                             <div className="lg:w-1/2 p-12 md:p-20 bg-slate-50/50 border-l border-slate-100">
-                                <form className="space-y-8">
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                        <div className="space-y-2">
-                                            <input type="text" className="w-full bg-white border border-slate-200 rounded-2xl px-6 py-4 text-[14px] font-bold focus:outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-50 transition-all shadow-sm" placeholder={isAmharic ? "የተቋም ስም" : "Institutional Name"} />
-                                        </div>
-                                        <div className="space-y-2">
-                                            <input type="text" className="w-full bg-white border border-slate-200 rounded-2xl px-6 py-4 text-[14px] font-bold focus:outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-50 transition-all shadow-sm" placeholder={isAmharic ? "የስራ መደብ" : "Job Title / Rank"} />
-                                        </div>
-                                    </div>
-                                    <div className="space-y-2">
-                                        <div className="relative">
-                                            {isReady ? (
-                                                <select className="w-full bg-white border border-slate-200 rounded-2xl px-6 py-4 text-[14px] font-bold focus:outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-50 transition-all appearance-none cursor-pointer shadow-sm">
-                                                    {content.items.map(item => (
-                                                        <option key={item.id} value={item.id}>
-                                                            {isAmharic ? item.titleAm : item.title}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                            ) : (
-                                                <div className="h-14 w-full bg-white border border-slate-200 animate-pulse rounded-2xl" />
-                                            )}
-                                            <ChevronRight className="absolute right-6 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 pointer-events-none rotate-90" />
-                                        </div>
-                                    </div>
-                                    <div className="space-y-2">
-                                        <textarea rows={4} className="w-full bg-white border border-slate-200 rounded-2xl px-6 py-4 text-[14px] font-medium focus:outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-50 transition-all resize-none shadow-sm" placeholder={isAmharic ? "ቴክኒካዊ ፍላጎትዎን እዚህ ይግለጹ..." : "Summarize technical requirements..."} />
-                                    </div>
-                                    <motion.button
-                                        type="button"
-                                        whileHover={{ scale: 1.02, y: -2 }}
-                                        whileTap={{ scale: 0.98 }}
-                                        className="w-full btn-primary justify-center py-5 text-[14px] shadow-xl"
-                                    >
-                                        <span>{t('pages.services.send_requisition', 'Send Inquiry Protocol')}</span>
-                                        <Send className="h-5 w-5" />
-                                    </motion.button>
-                                </form>
+                                {isReady ? (
+                                    <MessageForm
+                                        kind="service_request"
+                                        withOrganization
+                                        serviceOptions={content.items.map(item => ({ value: item.id, label: isAmharic ? item.titleAm || item.title : item.title }))}
+                                        labels={{
+                                            name: isAmharic ? 'ሙሉ ስም' : 'Full name',
+                                            email: isAmharic ? 'ኢሜይል' : 'Email',
+                                            organization: isAmharic ? 'የተቋም ስም' : 'Institutional name',
+                                            jobTitle: isAmharic ? 'የስራ መደብ' : 'Job title',
+                                            service: isAmharic ? 'አገልግሎት' : 'Service',
+                                            message: isAmharic ? 'ጥያቄዎ' : 'Your inquiry',
+                                            submit: t('pages.services.send_requisition', 'Send Inquiry'),
+                                        }}
+                                    />
+                                ) : (
+                                    <div className="h-14 w-full bg-white border border-slate-200 animate-pulse rounded-2xl" />
+                                )}
                             </div>
                         </div>
                     </motion.div>

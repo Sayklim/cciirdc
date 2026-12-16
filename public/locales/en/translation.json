@@ -184,5 +184,34 @@
         },
         "status_encrypted": "Verified Institution",
         "status_ssl": "Government Official"
+    },
+    "meta": {
+        "description": "Chemical and Construction Inputs Industry Research and Development Center (CCIIRDC) is dedicated to advancing chemical and construction inputs research and technological excellence in Ethiopia."
+    },
+    "notFound": {
+        "title": "Page not found",
+        "text": "The page you are looking for does not exist or has moved.",
+        "home": "Back to home"
+    },
+    "a11y": {
+        "skip": "Skip to main content",
+        "menu": "Menu",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "language": "Switch language",
+        "switchTo": "Switch to",
+        "logoAlt": "CCIIRDC logo",
+        "pause": "Pause slideshow",
+        "play": "Play slideshow",
+        "goToSlide": "Go to slide"
+    },
+    "form": {
+        "required": "This field is required",
+        "invalidEmail": "Enter a valid email address",
+        "messageTooShort": "Please write at least 10 characters",
+        "success": "Thank you. Your message has been sent.",
+        "error": "Your message could not be sent. Please try again later.",
+        "rateLimited": "Too many messages were sent. Please try again later.",
+        "sending": "Sending…"
     }
 }

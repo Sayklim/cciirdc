@@ -38,3 +38,12 @@ Needs separate authorization: live-site checks (TLS, headers, exposed paths such
 | F-026 | Bundle weight (raw file sizes, not gzip): `vendor-charts` 363KB, `index` 226KB, `Admin` 197KB, CSS 160KB. Charts and Admin are not preloaded on the home page, which is good | Medium | `server/dist/assets` | C (sizes) / P (impact) | |
 | F-027 | `GET /api/content/:key` is public for every key except `users_list`; any sensitive key added later would be exposed by default (deny-list instead of allow-list) | Low | `index.js:328-353` | C | A01 |
 | F-028 | Database dump files contain a real bcrypt hash of the admin account and are stored in the project tree (extends F-003) | High | `cciirdc_dump.sql` (users INSERT) | C | A02 |
+
+## Added/updated during implementation
+| ID | Title | Status |
+|---|---|---|
+| F-029 | The "Technical Inquiry" form on the Services page submitted nothing (no handler, button type=button, no email field) | Fixed in Stage 3 (sends to the same inbox as the contact form) |
+| F-001, F-002, F-004, F-005, F-006, F-007, F-009, F-027 | See doc 27 | Fixed in code (Stage 1); production secret/password rotation is the institution's action |
+| F-014, F-015, F-017, F-019, F-025 | See doc 28 | Fixed (Stage 2) |
+| F-016, F-020, F-022, F-023 | See doc 29 | Fixed or substantially fixed (Stage 3); manual assistive-technology testing still required |
+| F-021 | SEO baseline | Partly: titles, descriptions, `lang`, favicon, 404 page done; sitemap/robots/prerender are Stage 4 |
