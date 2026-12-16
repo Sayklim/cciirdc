@@ -62,7 +62,7 @@ const UserManager = () => {
             toast.success("Saved successfully");
         } catch (error) {
             console.error("Failed to save user", error);
-            toast.error("Failed to save user");
+            toast.error(error instanceof Error ? error.message : "Failed to save user");
         } finally {
             setIsSaving(false);
         }
@@ -79,7 +79,7 @@ const UserManager = () => {
             toast.success("Deleted successfully");
         } catch (error) {
             console.error("Failed to delete user", error);
-            toast.error("Failed to delete user");
+            toast.error(error instanceof Error ? error.message : "Failed to delete user");
         }
     };
 

@@ -42,7 +42,7 @@ class UserService {
             const response = await fetch(`${API_BASE_URL}/auth/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username, passwordHash: rawPassword })
+                body: JSON.stringify({ username, password: rawPassword })
             });
 
             if (response.ok) {
@@ -86,10 +86,10 @@ class UserService {
         return getAuthHeader();
     }
 
-    // ---- User directory CRUD (Proxy to backend in real app) ----
+    // ---- User directory (admin only; backed by the `users` table via /api/users) ----
 
     async getUsers(): Promise<User[]> {
-        const response = await fetch(`${API_BASE_URL}/content/users_list`, {
+        const response = await fetch(`${API_BASE_URL}/users`, {
             headers: this.getAuthHeader()
         });
         if (response.ok) return await response.json();
@@ -97,65 +97,49 @@ class UserService {
     }
 
     async addUser(user: Omit<User, 'id'>, password?: string): Promise<User> {
-        const id = `USR-${Date.now()}`;
-        const newUser: User = { ...user, id };
-        const users = await this.getUsers();
-        users.push(newUser);
-        await fetch(`${API_BASE_URL}/content/users_list`, {
+        const response = await fetch(`${API_BASE_URL}/users`, {
             method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...this.getAuthHeader()
-            },
-            body: JSON.stringify(users)
+            headers: { 'Content-Type': 'application/json', ...this.getAuthHeader() },
+            body: JSON.stringify({ username: user.username, email: user.email, role: user.role, password })
         });
-
-        if (password) {
-            await this.setPassword(id, password);
-        }
-
-        return newUser;
+        if (!response.ok) throw new Error(await this.errorMessage(response, 'Failed to create user'));
+        return await response.json();
     }
 
     async updateUser(updatedUser: User): Promise<void> {
-        const users = await this.getUsers();
-        const index = users.findIndex(u => u.id === updatedUser.id);
-        if (index !== -1) {
-            users[index] = updatedUser;
-            await fetch(`${API_BASE_URL}/content/users_list`, {
-                method: 'POST',
-                headers: { 
-                    'Content-Type': 'application/json',
-                    ...this.getAuthHeader()
-                },
-                body: JSON.stringify(users)
-            });
-        }
+        const response = await fetch(`${API_BASE_URL}/users/${encodeURIComponent(updatedUser.id)}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', ...this.getAuthHeader() },
+            body: JSON.stringify({ username: updatedUser.username, email: updatedUser.email, role: updatedUser.role })
+        });
+        if (!response.ok) throw new Error(await this.errorMessage(response, 'Failed to update user'));
     }
 
     async deleteUser(id: string): Promise<void> {
-        const users = await this.getUsers();
-        const filtered = users.filter(u => u.id !== id);
-        await fetch(`${API_BASE_URL}/content/users_list`, {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...this.getAuthHeader()
-            },
-            body: JSON.stringify(filtered)
+        const response = await fetch(`${API_BASE_URL}/users/${encodeURIComponent(id)}`, {
+            method: 'DELETE',
+            headers: this.getAuthHeader()
         });
+        if (!response.ok) throw new Error(await this.errorMessage(response, 'Failed to delete user'));
     }
 
     async setPassword(userId: string, rawPassword: string): Promise<void> {
-        // Now sending raw password - backend handles hashing via bcrypt
-        await fetch(`${API_BASE_URL}/auth/set_password`, {
+        // The raw password is sent over HTTPS; the backend hashes it with bcrypt.
+        const response = await fetch(`${API_BASE_URL}/auth/set_password`, {
             method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...this.getAuthHeader()
-            },
+            headers: { 'Content-Type': 'application/json', ...this.getAuthHeader() },
             body: JSON.stringify({ userId, hash: rawPassword })
         });
+        if (!response.ok) throw new Error(await this.errorMessage(response, 'Failed to update password'));
+    }
+
+    private async errorMessage(response: Response, fallback: string): Promise<string> {
+        try {
+            const data = await response.json();
+            return data?.message || fallback;
+        } catch {
+            return fallback;
+        }
     }
 }
 

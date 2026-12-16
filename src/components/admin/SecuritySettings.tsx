@@ -22,8 +22,8 @@ const SecuritySettings = () => {
             return;
         }
 
-        if (newPassword.length < 6) {
-            toast.error("Password must be at least 6 characters");
+        if (newPassword.length < 10) {
+            toast.error("Password must be at least 10 characters");
             return;
         }
 
@@ -35,7 +35,7 @@ const SecuritySettings = () => {
             setNewPassword('');
             setConfirmPassword('');
         } catch (error) {
-            toast.error("Failed to update security key");
+            toast.error(error instanceof Error ? error.message : "Failed to update security key");
             console.error(error);
         } finally {
             setIsLoading(false);

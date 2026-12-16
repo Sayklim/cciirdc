@@ -1,0 +1,48 @@
+// Central, validated configuration. The server refuses to start with unsafe settings.
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env'), quiet: true });
+
+const isProduction = process.env.NODE_ENV === 'production';
+const MIN_SECRET_LENGTH = 32;
+
+function fatal(message) {
+    // Never print secret values, only what is wrong.
+    console.error(`[config] FATAL: ${message}`);
+    process.exit(1);
+}
+
+const jwtSecret = process.env.JWT_SECRET;
+if (!jwtSecret) {
+    fatal('JWT_SECRET is not set. Generate one with: node -e "console.log(require(\'crypto\').randomBytes(48).toString(\'hex\'))"');
+}
+if (jwtSecret.length < MIN_SECRET_LENGTH) {
+    fatal(`JWT_SECRET must be at least ${MIN_SECRET_LENGTH} characters.`);
+}
+
+const splitList = (value) => (value || '').split(',').map((s) => s.trim()).filter(Boolean);
+
+// Browser origins allowed to call the API from another origin.
+// Same-origin requests (production: SPA served by this server) need no entry.
+const corsOrigins = splitList(process.env.CORS_ORIGINS);
+if (!isProduction && corsOrigins.length === 0) {
+    corsOrigins.push('http://localhost:5173', 'http://127.0.0.1:5173');
+}
+
+// Number of reverse proxies in front of Node (Plesk/nginx = usually 1). Needed so
+// rate limiting sees the real client IP. Verify with the hosting administrator.
+const trustProxy = process.env.TRUST_PROXY !== undefined
+    ? (Number.isNaN(Number(process.env.TRUST_PROXY)) ? process.env.TRUST_PROXY : Number(process.env.TRUST_PROXY))
+    : (isProduction ? 1 : false);
+
+module.exports = {
+    isProduction,
+    port: Number(process.env.PORT) || 5000,
+    jwtSecret,
+    jwtExpiresIn: process.env.JWT_EXPIRES_IN || '8h',
+    corsOrigins,
+    trustProxy,
+    cspReportOnly: process.env.CSP_REPORT_ONLY === 'true',
+    jsonLimit: process.env.JSON_LIMIT || '25mb', // lower after media moves out of the database (T-029)
+    bcryptCost: Number(process.env.BCRYPT_COST) || 12,
+    minPasswordLength: 10,
+};

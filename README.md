@@ -1,73 +1,27 @@
-# React + TypeScript + Vite
+# CCIIRDC Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Institutional website of the Chemical and Construction Inputs Industry Research and Development Center (Ethiopia). React + TypeScript (Vite) frontend, Node/Express API, MySQL. Amharic and English.
 
-Currently, two official plugins are available:
+The technical audit and roadmap are in [docs/technical-audit](docs/technical-audit/README.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Local development
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+npm install            # frontend
+cd server && npm install
+cp server/.env.example server/.env   # then fill in values; JWT_SECRET (32+ chars) is required
+cd server && npm start               # API on :5000 (serves server/dist if built)
+npm run dev                          # frontend on :5173 (calls the API on :5000)
 ```
+Database: create the schema from `server/schema.sql` on a LOCAL database. Seed users are not created by the schema; create the first admin by inserting a bcrypt hash you generate yourself.
+
+## Checks
+```
+npm run lint && npx tsc -p tsconfig.app.json --noEmit
+cd server && npm test      # API tests; uses a throwaway local database named cciirdc_test (dropped and recreated)
+```
+`npm run build` writes to `server/dist` (and empties it first); keep a copy of the current production build before running it.
+
+## Security notes
+- The server will not start without a strong `JWT_SECRET`. Rotate it on the host and set a strong admin password after deployment.
+- Do not keep `.env`, SQL dumps or zip archives inside the web root or the repository.
+- Roles: `admin` (everything), `editor` (news/services/gallery/resources and page headers), `guest` (no writes).

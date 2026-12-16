@@ -18,6 +18,7 @@ Start with `00-executive-summary.md`. Findings use shared IDs (`F-nnn`) from `fi
 | 21-22 | Target architecture; roadmap |
 | 23-24 | Backlog CSV; risk register CSV |
 | 25-26 | Deployment and rollback; final recommendations and scenarios |
+| 27 | Stage 0-1 implementation log and deployment checklist |
 
 Evidence labels: **Confirmed** (seen in code or run locally), **Potential** (needs verification), **Unverified** (not visible from source). Secret values are never reproduced; only file/line references are given.
 Limits: no live-site access, no browser/Lighthouse/axe runs, no database access, no official-documentation verification of upgrade targets yet (required before implementation).

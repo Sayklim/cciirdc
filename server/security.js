@@ -1,0 +1,89 @@
+// Security middleware: headers, CORS, rate limiting, error handling.
+const helmet = require('helmet');
+const cors = require('cors');
+const { rateLimit, ipKeyGenerator } = require('express-rate-limit');
+const config = require('./config');
+
+const tooMany = (message) => ({ message });
+
+const securityHeaders = helmet({
+    contentSecurityPolicy: {
+        useDefaults: false,
+        reportOnly: config.cspReportOnly,
+        directives: {
+            defaultSrc: ["'self'"],
+            scriptSrc: ["'self'"],
+            // Tailwind/framer-motion emit inline style attributes; Google Fonts stylesheet until self-hosted (T-024)
+            styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+            fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+            // Admins can enter external image URLs and base64 uploads
+            imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
+            connectSrc: ["'self'"],
+            objectSrc: ["'none'"],
+            baseUri: ["'self'"],
+            formAction: ["'self'"],
+            frameAncestors: ["'none'"],
+            ...(config.isProduction ? { upgradeInsecureRequests: [] } : {}),
+        },
+    },
+    hsts: config.isProduction ? { maxAge: 15552000, includeSubDomains: true } : false,
+    crossOriginEmbedderPolicy: false, // would block cross-origin images
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+});
+
+const corsMiddleware = cors({
+    origin(origin, callback) {
+        // No Origin header = same-origin or non-browser client: allowed (auth still applies).
+        if (!origin || config.corsOrigins.includes(origin)) return callback(null, true);
+        return callback(null, false);
+    },
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    maxAge: 600,
+});
+
+const limiterBase = { standardHeaders: 'draft-7', legacyHeaders: false };
+
+// 10 failed logins / 15 min per IP + username (successful logins are not counted)
+const loginLimiter = rateLimit({
+    ...limiterBase, windowMs: 15 * 60 * 1000, limit: 10, skipSuccessfulRequests: true,
+    keyGenerator: (req) => `${ipKeyGenerator(req.ip)}|${String(req.body?.username || '').toLowerCase().slice(0, 100)}`,
+    message: tooMany('Too many login attempts. Try again later.'),
+});
+// Broader per-IP cap on the login route to stop username-spraying
+const loginIpLimiter = rateLimit({
+    ...limiterBase, windowMs: 15 * 60 * 1000, limit: 50, skipSuccessfulRequests: true,
+    message: tooMany('Too many login attempts. Try again later.'),
+});
+const feedbackLimiter = rateLimit({
+    ...limiterBase, windowMs: 10 * 60 * 1000, limit: 5,
+    message: tooMany('Too many submissions. Please try again later.'),
+});
+const apiLimiter = rateLimit({
+    ...limiterBase, windowMs: 60 * 1000, limit: 300,
+    message: tooMany('Too many requests.'),
+});
+
+// Logs details server-side only; clients get a generic message.
+function handleError(res, error, context = '') {
+    console.error(`[error]${context ? ' ' + context : ''}`, error && error.code ? `${error.code}: ${error.message}` : error);
+    if (error && error.code === 'ER_DUP_ENTRY') return res.status(409).json({ message: 'Record already exists' });
+    return res.status(500).json({ message: 'Internal server error' });
+}
+
+// Final Express error handler (body parse errors, unexpected throws)
+function errorMiddleware(err, req, res, next) { // eslint-disable-line no-unused-vars
+    if (err && (err.type === 'entity.too.large' || err.status === 413)) {
+        return res.status(413).json({ message: 'Request body too large' });
+    }
+    if (err && (err.type === 'entity.parse.failed' || err instanceof SyntaxError)) {
+        return res.status(400).json({ message: 'Malformed JSON body' });
+    }
+    console.error('[unhandled]', err);
+    return res.status(500).json({ message: 'Internal server error' });
+}
+
+module.exports = {
+    securityHeaders, corsMiddleware, loginLimiter, loginIpLimiter,
+    feedbackLimiter, apiLimiter, handleError, errorMiddleware,
+};
