@@ -29,10 +29,11 @@ async function request<T>(method: string, url: string, body?: unknown, options: 
         const response = await fetch(`${API_BASE_URL}${url}`, {
             method,
             headers: {
-                ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+                // For FormData the browser sets the multipart Content-Type (with boundary) itself
+                ...(body !== undefined && !(body instanceof FormData) ? { 'Content-Type': 'application/json' } : {}),
                 ...getAuthHeader(),
             },
-            body: body !== undefined ? JSON.stringify(body) : undefined,
+            body: body === undefined ? undefined : body instanceof FormData ? body : JSON.stringify(body),
             cache: options.cache,
             signal: controller.signal,
         });
@@ -63,6 +64,8 @@ export const api = {
     post: <T = unknown>(url: string, body: unknown, options?: RequestOptions) => request<T>('POST', url, body, options),
     put: <T = unknown>(url: string, body: unknown, options?: RequestOptions) => request<T>('PUT', url, body, options),
     delete: <T = unknown>(url: string, options?: RequestOptions) => request<T>('DELETE', url, undefined, options),
+    /** multipart/form-data POST (file uploads); longer timeout for slow connections. */
+    upload: <T = unknown>(url: string, form: FormData, options?: RequestOptions) => request<T>('POST', url, form, { timeoutMs: 120_000, ...options }),
 };
 
 /** GET that resolves to null instead of throwing (for optional content with built-in defaults). */

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link } from '../common/LocalizedLink';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { type NewsItem } from '../../data/newsData';
 import { CardSkeleton } from '../common/Skeleton';
@@ -160,7 +160,7 @@ const IntelligenceFeed = ({ newsItems: initialItems, title, titleAm }: Intellige
                                 <div className="sci-card h-[220px] flex overflow-hidden">
                                     {/* Thumbnail */}
                                     <div className="w-36 h-full relative shrink-0 overflow-hidden bg-slate-100">
-                                        <img
+                                        <img loading="lazy" decoding="async"
                                             src={item.image}
                                             alt={item.title}
                                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"

@@ -45,8 +45,8 @@ export const galleryService = {
     getGalleryContent: async (): Promise<GalleryContent> => {
         try {
             const [headerData, rawItemsData] = await Promise.all([
-                getOrNull<GalleryContent['header']>('/content/gallery_header', { cache: 'no-store' }),
-                getOrNull<BackendRow[]>('/gallery', { cache: 'no-store' }),
+                getOrNull<GalleryContent['header']>('/content/gallery_header'),
+                getOrNull<BackendRow[]>('/gallery'),
             ]);
 
             let header = {

@@ -1,7 +1,7 @@
 import { pickLang } from '../lib/utils';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/common/LocalizedLink';
 import { Search, ArrowRight, Rocket, Calendar, Sparkles, Binary } from 'lucide-react';
 import { newsService, type NewsContent } from '../services/newsService';
 import { useTranslation } from 'react-i18next';
@@ -20,7 +20,7 @@ const News = () => {
 
     useEffect(() => {
         const fetchContent = async () => {
-            const data = await newsService.getNewsContent();
+            const data = await newsService.getNewsContent({ summary: true });
             setContent(data);
         };
         fetchContent();
@@ -112,7 +112,7 @@ const News = () => {
                                 <Link to={`/news/${featuredNews.id}`} className="block group">
                                     <div className="sci-card p-0 rounded-[3.5rem] overflow-hidden flex flex-col lg:flex-row min-h-[550px] border-emerald-100 bg-white shadow-xl hover:shadow-2xl transition-all duration-700">
                                         <div className="lg:w-3/5 relative h-[400px] lg:h-auto overflow-hidden bg-slate-900">
-                                            <img
+                                            <img loading="lazy" decoding="async"
                                                 src={featuredNews.image}
                                                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-105 opacity-70 group-hover:opacity-90"
                                                 alt={featuredNews.title}
@@ -190,7 +190,7 @@ const News = () => {
                                 <Link to={`/news/${item.id}`} className="block h-full">
                                     <div className="sci-card p-0 overflow-hidden flex flex-col h-full bg-white border-emerald-50 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3">
                                         <div className="h-64 relative overflow-hidden bg-slate-100">
-                                            <img
+                                            <img loading="lazy" decoding="async"
                                                 src={item.image}
                                                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110"
                                                 alt={item.title}

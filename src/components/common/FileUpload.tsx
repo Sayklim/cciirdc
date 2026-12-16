@@ -1,11 +1,7 @@
-import { useState, useRef } from 'react';
-import { Upload, X, File, FileText, FileArchive, FileCode } from 'lucide-react';
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
-
-function cn(...inputs: ClassValue[]) {
-    return twMerge(clsx(inputs));
-}
+import { useRef, useState } from 'react';
+import { Upload, X, FileText, Loader2 } from 'lucide-react';
+import { cn } from '../../lib/utils';
+import { uploadFile, MAX_DOCUMENT_BYTES } from '../../lib/upload';
 
 interface FileUploadProps {
     value?: string;
@@ -14,128 +10,87 @@ interface FileUploadProps {
     className?: string;
 }
 
+const formatSize = (bytes: number) =>
+    bytes > 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${(bytes / 1024).toFixed(1)} KB`;
+
+/** Uploads a document to the server; the saved value is its URL, not the file contents. */
 const FileUpload = ({ value, onChange, label, className }: FileUploadProps) => {
     const [isDragging, setIsDragging] = useState(false);
     const [fileName, setFileName] = useState<string | null>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState('');
+    const inputRef = useRef<HTMLInputElement>(null);
 
-    const getFileIcon = (name: string) => {
-        const ext = name.split('.').pop()?.toLowerCase();
-        if (['pdf', 'doc', 'docx'].includes(ext || '')) return <FileText className="h-6 w-6" />;
-        if (['zip', 'rar', '7z'].includes(ext || '')) return <FileArchive className="h-6 w-6" />;
-        if (['json', 'csv', 'xml'].includes(ext || '')) return <FileCode className="h-6 w-6" />;
-        return <File className="h-6 w-6" />;
-    };
-
-    const handleFile = (file: File) => {
-        // Limit size to 5MB (localStorage is tricky with large strings, 5MB is already a lot for base64)
-        if (file.size > 5 * 1024 * 1024) {
-            alert('File size exceeds 5MB limit.');
+    const handleFile = async (file: File) => {
+        setError('');
+        if (file.size > MAX_DOCUMENT_BYTES) {
+            setError('This file is larger than 20 MB. Choose a smaller file.');
             return;
         }
-
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            const result = e.target?.result as string;
+        setBusy(true);
+        try {
+            const uploaded = await uploadFile(file);
             setFileName(file.name);
-            const sizeStr = file.size > 1024 * 1024
-                ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
-                : `${(file.size / 1024).toFixed(1)} KB`;
-            onChange(result, file.name, sizeStr);
-        };
-        reader.readAsDataURL(file);
+            onChange(uploaded.url, file.name, formatSize(file.size));
+        } catch (e) {
+            setError(e instanceof Error ? e.message : 'Upload failed. Try again.');
+        } finally {
+            setBusy(false);
+            if (inputRef.current) inputRef.current.value = '';
+        }
     };
 
-    const handleDrop = (e: React.DragEvent) => {
-        e.preventDefault();
-        setIsDragging(false);
-        const file = e.dataTransfer.files[0];
-        if (file) handleFile(file);
-    };
-
-    const handleClear = (e: React.MouseEvent) => {
-        e.stopPropagation();
+    const clear = () => {
         setFileName(null);
+        setError('');
         onChange('', '', '');
-        if (fileInputRef.current) fileInputRef.current.value = '';
     };
 
     return (
-        <div className={cn("space-y-3", className)}>
-            {label && (
-                <label className="text-[10px] font-black text-slate-400 tracking-widest uppercase font-technical">
-                    {label}
-                </label>
-            )}
+        <div className={cn('space-y-3', className)}>
+            {label && <p className="text-sm font-semibold text-slate-700">{label}</p>}
 
             <div
-                onClick={() => fileInputRef.current?.click()}
                 onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
                 onDragLeave={() => setIsDragging(false)}
-                onDrop={handleDrop}
+                onDrop={(e) => { e.preventDefault(); setIsDragging(false); const f = e.dataTransfer.files[0]; if (f) handleFile(f); }}
                 className={cn(
-                    "relative group cursor-pointer transition-all duration-500",
-                    "h-48 rounded-[2rem] border-2 border-dashed flex flex-col items-center justify-center overflow-hidden",
-                    value ? "border-blue-500/50 bg-blue-50/5" : "border-slate-200 hover:border-blue-500 bg-slate-50/50",
-                    isDragging && "border-blue-500 bg-blue-50/50 scale-[0.98]"
+                    'relative flex min-h-40 flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed p-6 text-center transition-colors',
+                    value ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-300 bg-slate-50',
+                    isDragging && 'border-emerald-500 bg-emerald-50'
                 )}
             >
                 <input
+                    ref={inputRef}
+                    id={`file-${label ?? 'upload'}`}
                     type="file"
-                    ref={fileInputRef}
-                    onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) handleFile(file);
-                    }}
-                    className="hidden"
+                    accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,image/png,image/jpeg,image/webp,image/gif"
+                    className="sr-only"
+                    onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); }}
                 />
-
-                {value ? (
-                    <div className="flex flex-col items-center space-y-4">
-                        <div className="h-16 w-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center shadow-xl shadow-blue-500/20">
-                            {getFileIcon(fileName || 'document.pdf')}
+                {busy ? (
+                    <p role="status" className="flex items-center gap-2 text-slate-700"><Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> Uploading…</p>
+                ) : value ? (
+                    <>
+                        <FileText className="h-8 w-8 text-emerald-700" aria-hidden="true" />
+                        <p className="max-w-full truncate text-sm font-semibold text-slate-900">{fileName || value.split('/').pop()}</p>
+                        <div className="flex gap-2">
+                            <button type="button" onClick={() => inputRef.current?.click()} className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold hover:bg-slate-50">Replace file</button>
+                            <button type="button" onClick={clear} className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-red-300 bg-white px-4 text-sm font-semibold text-red-700 hover:bg-red-50">
+                                <X className="h-4 w-4" aria-hidden="true" /> Remove
+                            </button>
                         </div>
-                        <div className="text-center">
-                            <p className="text-[10px] font-black text-slate-900 tracking-widest uppercase truncate max-w-[200px]">
-                                {fileName || 'SECURE_DOCUMENT.BIN'}
-                            </p>
-                            <p className="text-[8px] font-bold text-slate-400 uppercase tracking-widest mt-1">
-                                DATASET ENCRYPTED & READY
-                            </p>
-                        </div>
-                        <button
-                            onClick={handleClear}
-                            className="absolute top-4 right-4 h-10 w-10 bg-white shadow-lg rounded-xl flex items-center justify-center text-red-500 hover:bg-red-50 transition-colors"
-                        >
-                            <X className="h-4 w-4" />
-                        </button>
-                    </div>
+                    </>
                 ) : (
-                    <div className="text-center space-y-4 px-6">
-                        <div className={cn(
-                            "h-14 w-14 rounded-2xl flex items-center justify-center mx-auto transition-all duration-500 shadow-inner ring-1 ring-slate-100",
-                            isDragging ? "bg-blue-600 text-white scale-110 shadow-blue-500/20" : "bg-white text-slate-400 group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-blue-500/20"
-                        )}>
-                            <Upload className="h-6 w-6" />
-                        </div>
-                        <div className="space-y-1">
-                            <p className="text-[10px] font-black text-slate-900 tracking-widest uppercase">
-                                {isDragging ? "Drop to deploy" : "Deploy document asset"}
-                            </p>
-                            <p className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">
-                                PDF, DOCX, ZIP (Max 5MB)
-                            </p>
-                        </div>
-                    </div>
+                    <>
+                        <Upload className="h-8 w-8 text-slate-500" aria-hidden="true" />
+                        <p className="text-sm text-slate-700">Drag a file here, or</p>
+                        <button type="button" onClick={() => inputRef.current?.click()} className="min-h-11 rounded-xl bg-emerald-700 px-5 text-sm font-semibold text-white hover:bg-emerald-800">Choose a file</button>
+                        <p className="text-xs text-slate-600">PDF, Word, Excel, PowerPoint, ZIP or image. Maximum 20 MB.</p>
+                    </>
                 )}
             </div>
-
-            <div className="flex items-center px-4 py-2.5 bg-slate-50 rounded-xl border border-slate-100/50">
-                <div className="h-1.5 w-1.5 rounded-full bg-blue-500 animate-pulse mr-3" />
-                <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest leading-none">
-                    Vault Status: Online / AES-256 Storage
-                </p>
-            </div>
+            {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
         </div>
     );
 };

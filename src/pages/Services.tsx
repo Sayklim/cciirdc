@@ -1,7 +1,7 @@
 import { pickLang } from '../lib/utils';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/common/LocalizedLink';
 import {
     Cpu,
     Shield,
@@ -32,7 +32,7 @@ const Services = () => {
 
     useEffect(() => {
         const fetchContent = async () => {
-            const data = await serviceService.getServiceContent();
+            const data = await serviceService.getServiceContent({ summary: true });
             setContent(data);
         };
         fetchContent();
@@ -164,7 +164,7 @@ const Services = () => {
                                 
                                 <div className="h-72 relative overflow-hidden bg-slate-100">
                                     {service.imageUrl ? (
-                                        <img src={service.imageUrl} className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" alt="" />
+                                        <img loading="lazy" decoding="async" src={service.imageUrl} className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" alt="" />
                                     ) : (
                                         <div className="w-full h-full flex items-center justify-center text-emerald-100 group-hover:text-emerald-200 transition-colors duration-1000">
                                             <div className="scale-[4] transform group-hover:rotate-12 transition-transform duration-1000">

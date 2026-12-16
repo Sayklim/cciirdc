@@ -31,8 +31,8 @@ export const resourceService = {
     getResourceContent: async (): Promise<ResourceContent> => {
         try {
             const [headerData, rawItemsData] = await Promise.all([
-                getOrNull<ResourceContent['header']>('/content/resources_header', { cache: 'no-store' }),
-                getOrNull<BackendRow[]>('/resources', { cache: 'no-store' }),
+                getOrNull<ResourceContent['header']>('/content/resources_header'),
+                getOrNull<BackendRow[]>('/resources'),
             ]);
 
             let header = {

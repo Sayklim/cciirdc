@@ -1,11 +1,7 @@
-import { useState, useRef } from 'react';
-import { Upload, X, Image as ImageIcon, CheckCircle2 } from 'lucide-react';
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
-
-function cn(...inputs: ClassValue[]) {
-    return twMerge(clsx(inputs));
-}
+import { useRef, useState } from 'react';
+import { Upload, X, Loader2 } from 'lucide-react';
+import { cn } from '../../lib/utils';
+import { uploadFile, IMAGE_TYPES, MAX_IMAGE_BYTES } from '../../lib/upload';
 
 interface ImageUploadProps {
     value?: string;
@@ -14,122 +10,74 @@ interface ImageUploadProps {
     className?: string;
 }
 
+/** Uploads an image to the server; the saved value is its URL (never the image data itself). */
 const ImageUpload = ({ value, onChange, label, className }: ImageUploadProps) => {
     const [isDragging, setIsDragging] = useState(false);
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState('');
+    const inputRef = useRef<HTMLInputElement>(null);
     const preview = value || null; // the parent owns the value
-    const fileInputRef = useRef<HTMLInputElement>(null);
 
-    const handleFile = (file: File) => {
-        if (!file.type.startsWith('image/')) {
-            alert('Please upload an image file');
+    const handleFile = async (file: File) => {
+        setError('');
+        if (!IMAGE_TYPES.includes(file.type)) {
+            setError('Choose a PNG, JPEG, WebP or GIF image.');
             return;
         }
-
-        // Limit size to 2MB (localStorage limits)
-        if (file.size > 2 * 1024 * 1024) {
-            alert('Image size exceeds 2MB limit. Please choose a smaller file.');
+        if (file.size > MAX_IMAGE_BYTES) {
+            setError('This image is larger than 5 MB. Choose a smaller image.');
             return;
         }
-
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            const result = e.target?.result as string;
-            onChange(result);
-        };
-        reader.readAsDataURL(file);
-    };
-
-    const handleDrop = (e: React.DragEvent) => {
-        e.preventDefault();
-        setIsDragging(false);
-        const file = e.dataTransfer.files[0];
-        if (file) handleFile(file);
-    };
-
-    const handleClear = (e: React.MouseEvent) => {
-        e.stopPropagation();
-        onChange('');
-        if (fileInputRef.current) fileInputRef.current.value = '';
+        setBusy(true);
+        try {
+            onChange((await uploadFile(file)).url);
+        } catch (e) {
+            setError(e instanceof Error ? e.message : 'Upload failed. Try again.');
+        } finally {
+            setBusy(false);
+            if (inputRef.current) inputRef.current.value = '';
+        }
     };
 
     return (
-        <div className={cn("space-y-3", className)}>
-            {label && (
-                <label className="text-[10px] font-black text-slate-400 tracking-widest uppercase font-technical">
-                    {label}
-                </label>
-            )}
+        <div className={cn('space-y-3', className)}>
+            {label && <p className="text-sm font-semibold text-slate-700">{label}</p>}
 
             <div
-                onClick={() => fileInputRef.current?.click()}
                 onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
                 onDragLeave={() => setIsDragging(false)}
-                onDrop={handleDrop}
+                onDrop={(e) => { e.preventDefault(); setIsDragging(false); const f = e.dataTransfer.files[0]; if (f) handleFile(f); }}
                 className={cn(
-                    "relative group cursor-pointer transition-all duration-500",
-                    "h-48 rounded-[2rem] border-2 border-dashed flex flex-col items-center justify-center overflow-hidden",
-                    preview ? "border-blue-500/50" : "border-slate-200 hover:border-blue-500 bg-slate-50/50",
-                    isDragging && "border-blue-500 bg-blue-50/50 scale-[0.98]"
+                    'relative flex min-h-48 flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border-2 border-dashed text-center transition-colors',
+                    preview ? 'border-emerald-300' : 'border-slate-300 bg-slate-50',
+                    isDragging && 'border-emerald-500 bg-emerald-50'
                 )}
             >
-                <input
-                    type="file"
-                    ref={fileInputRef}
-                    onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) handleFile(file);
-                    }}
-                    accept="image/*"
-                    className="hidden"
-                />
+                <input ref={inputRef} type="file" accept={IMAGE_TYPES.join(',')} className="sr-only"
+                    aria-label={label ? `${label}: choose an image` : 'Choose an image'}
+                    onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
 
-                {preview ? (
-                    <>
-                        <img src={preview} alt="Preview" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                        <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
-                            <div className="flex space-x-3">
-                                <div className="h-10 w-10 bg-white rounded-xl flex items-center justify-center text-slate-900 shadow-xl">
-                                    <ImageIcon className="h-4 w-4" />
-                                </div>
-                                <button
-                                    onClick={handleClear}
-                                    className="h-10 w-10 bg-red-500 rounded-xl flex items-center justify-center text-white shadow-xl hover:bg-red-600 transition-colors"
-                                >
-                                    <X className="h-4 w-4" />
-                                </button>
-                            </div>
-                        </div>
-                        <div className="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full flex items-center space-x-2 shadow-lg scale-90">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-green-500" />
-                            <span className="text-[9px] font-black text-slate-900 tracking-widest uppercase">IMAGE READY</span>
-                        </div>
-                    </>
-                ) : (
-                    <div className="text-center space-y-4 px-6">
-                        <div className={cn(
-                            "h-14 w-14 rounded-2xl flex items-center justify-center mx-auto transition-all duration-500 shadow-inner ring-1 ring-slate-100",
-                            isDragging ? "bg-blue-600 text-white scale-110 shadow-blue-500/20" : "bg-white text-slate-400 group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-blue-500/20"
-                        )}>
-                            <Upload className="h-6 w-6" />
-                        </div>
-                        <div className="space-y-1">
-                            <p className="text-[10px] font-black text-slate-900 tracking-widest uppercase">
-                                {isDragging ? "Drop to upload" : "Upload institutional image"}
-                            </p>
-                            <p className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">
-                                Drag & drop or click to browse
-                            </p>
-                        </div>
+                {preview && <img src={preview} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
+
+                {busy ? (
+                    <p role="status" className="relative z-10 flex items-center gap-2 rounded-xl bg-white/90 px-4 py-2 text-slate-800"><Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> Uploading…</p>
+                ) : preview ? (
+                    <div className="relative z-10 mt-auto flex w-full justify-center gap-2 bg-white/90 p-3">
+                        <button type="button" onClick={() => inputRef.current?.click()} className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold hover:bg-slate-50">Replace image</button>
+                        <button type="button" onClick={() => onChange('')} className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-red-300 bg-white px-4 text-sm font-semibold text-red-700 hover:bg-red-50">
+                            <X className="h-4 w-4" aria-hidden="true" /> Remove
+                        </button>
                     </div>
+                ) : (
+                    <>
+                        <Upload className="h-8 w-8 text-slate-500" aria-hidden="true" />
+                        <p className="text-sm text-slate-700">Drag an image here, or</p>
+                        <button type="button" onClick={() => inputRef.current?.click()} className="min-h-11 rounded-xl bg-emerald-700 px-5 text-sm font-semibold text-white hover:bg-emerald-800">Choose an image</button>
+                        <p className="text-xs text-slate-600">PNG, JPEG, WebP or GIF. Maximum 5 MB.</p>
+                    </>
                 )}
             </div>
-
-            <div className="flex items-center px-4 py-2.5 bg-slate-50 rounded-xl border border-slate-100/50">
-                <div className="h-1.5 w-1.5 rounded-full bg-blue-500 animate-pulse mr-3" />
-                <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest leading-none">
-                    Institutional Storage (Max 2MB per image)
-                </p>
-            </div>
+            {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
         </div>
     );
 };

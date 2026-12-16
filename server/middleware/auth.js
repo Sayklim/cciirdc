@@ -21,6 +21,7 @@ const authenticateToken = async (req, res, next) => {
         const [rows] = await pool.query('SELECT id, username, role FROM users WHERE id = ?', [payload.id]);
         if (rows.length === 0) return res.status(403).json({ message: 'Invalid or expired token' });
         req.user = { id: rows[0].id, username: rows[0].username, role: rows[0].role };
+        res.set('Cache-Control', 'private, no-store'); // authenticated responses are never cached
         next();
     } catch (error) {
         handleError(res, error, 'auth');

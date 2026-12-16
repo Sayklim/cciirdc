@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Link } from './common/LocalizedLink';
+import { stripLang, localize, isPrivatePath } from '../lib/localePath';
 import { Menu, X, Globe, LayoutDashboard, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { clsx, type ClassValue } from 'clsx';
@@ -21,6 +23,8 @@ const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
     const [brand, setBrand] = useState<BrandContent | null>(null);
     const location = useLocation();
+    const navigate = useNavigate();
+    const currentPath = stripLang(location.pathname); // path without the language prefix
     const isOpen = openPath === location.pathname;
     const setIsOpen = (open: boolean) => setOpenPath(open ? location.pathname : null);
 
@@ -37,6 +41,8 @@ const Navbar = () => {
     const toggleLanguage = () => {
         const newLang = i18n.language === 'en' ? 'am' : 'en';
         i18n.changeLanguage(newLang);
+        // Public pages have one URL per language, so switching language switches URL
+        if (!isPrivatePath(location.pathname)) navigate(localize(currentPath, newLang) + location.search + location.hash);
     };
 
     const navLinks = [
@@ -134,7 +140,7 @@ const Navbar = () => {
                     {/* ── Desktop Nav ── */}
                     <nav aria-label={t('a11y.menu')} className="hidden lg:flex items-center gap-1">
                         {navLinks.map((link) => {
-                            const isActive = location.pathname === link.path;
+                            const isActive = currentPath === link.path;
                             return (
                                 <Link
                                     key={link.path}
@@ -227,7 +233,7 @@ const Navbar = () => {
                     >
                         <div className="px-4 py-4 space-y-1">
                             {navLinks.map((link, idx) => {
-                                const isActive = location.pathname === link.path;
+                                const isActive = currentPath === link.path;
                                 return (
                                     <motion.div
                                         key={link.path}

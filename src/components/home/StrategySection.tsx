@@ -1,7 +1,7 @@
 import { pickLang } from '../../lib/utils';
 import type { LucideIcon } from 'lucide-react';
 import type { HomeContent } from '../../services/homeService';
-import { Link } from 'react-router-dom';
+import { Link } from '../common/LocalizedLink';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, FlaskConical, Cpu, Leaf } from 'lucide-react';
@@ -172,7 +172,7 @@ const StrategySection = ({ content }: { content: HomeContent['strategy'] | undef
                         className="relative"
                     >
                         <div className="relative rounded-[2.5rem] overflow-hidden shadow-[0_24px_80px_rgba(6,95,70,0.15)] border border-emerald-100">
-                            <img
+                            <img decoding="async"
                                 src={content.imageUrl}
                                 alt="Strategy"
                                 className="w-full object-cover"

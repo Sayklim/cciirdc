@@ -18,30 +18,34 @@ api.get('/health', async (req, res) => {
 });
 
 api.use(apiLimiter);
+// Public GET responses may be stored by the browser but must be revalidated (ETag) before reuse,
+// so admin edits show immediately while unchanged content costs only a tiny 304.
+api.use((req, res, next) => { if (req.method === 'GET') res.set('Cache-Control', 'no-cache'); next(); });
 api.use('/auth', require('./auth'));
 api.use('/users', require('./users'));
 api.use('/content', require('./content'));
 api.use('/feedback', require('./feedback'));
 api.use('/contact', require('./contact'));
+api.use('/uploads', require('./uploads'));
 
 api.use('/news', crudRouter({
-    table: 'news', label: 'News', idPrefix: 'NEWS', schema: V.newsSchema, normalize: V.normalizeNews, getById: true,
+    table: 'news', label: 'News', idPrefix: 'NEWS', schema: V.newsSchema, normalize: V.normalizeNews, getById: true, dated: true, heavy: ['content', 'content_am'],
     columns: [['title', 'title'], ['title_am', 'titleAm'], ['description', 'description'], ['description_am', 'descriptionAm'],
         ['content', 'content'], ['content_am', 'contentAm'], ['author', 'author'], ['author_am', 'authorAm'],
         ['date', 'date'], ['category', 'category'], ['tag', 'tag'], ['image_url', 'imageUrl']],
 }));
 api.use('/services', crudRouter({
-    table: 'services', label: 'Service', idPrefix: 'SVC', schema: V.serviceSchema, normalize: V.normalizeService, getById: true,
+    table: 'services', label: 'Service', idPrefix: 'SVC', schema: V.serviceSchema, normalize: V.normalizeService, getById: true, heavy: ['details', 'details_am'],
     columns: [['title', 'title'], ['title_am', 'titleAm'], ['description', 'description'], ['description_am', 'descriptionAm'],
         ['category', 'category'], ['tag', 'tag'], ['image_url', 'imageUrl'], ['details', 'details'], ['details_am', 'detailsAm']],
 }));
 api.use('/gallery', crudRouter({
-    table: 'gallery', label: 'Gallery item', idPrefix: 'GAL', schema: V.gallerySchema, normalize: V.normalizeGallery,
+    table: 'gallery', label: 'Gallery item', idPrefix: 'GAL', schema: V.gallerySchema, normalize: V.normalizeGallery, dated: true,
     columns: [['title', 'title'], ['title_am', 'titleAm'], ['description', 'description'], ['description_am', 'descriptionAm'],
         ['date', 'date'], ['category', 'category'], ['location', 'location'], ['location_am', 'locationAm'], ['image_url', 'imageUrl']],
 }));
 api.use('/resources', crudRouter({
-    table: 'resources', label: 'Resource', idPrefix: 'RES', schema: V.resourceSchema,
+    table: 'resources', label: 'Resource', idPrefix: 'RES', schema: V.resourceSchema, dated: true,
     columns: [['title', 'title'], ['title_am', 'title_am'], ['type', 'type'], ['size', 'size'], ['date', 'date'], ['url', 'url']],
 }));
 

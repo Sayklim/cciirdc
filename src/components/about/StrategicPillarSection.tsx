@@ -195,7 +195,7 @@ const StrategicPillarSection = ({ content, pillars = [] }: Props) => {
                             </div>
 
                             <div className="lg:w-1/2 relative min-h-[500px] overflow-hidden group">
-                                <img
+                                <img loading="lazy" decoding="async"
                                     src={content.imageUrl || "/images/factory.webp"}
                                     className="absolute inset-0 w-full h-full object-cover transition-all duration-1000 group-hover:scale-105"
                                     alt="Strategic Vision"

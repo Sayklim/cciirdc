@@ -1,5 +1,5 @@
 import { pickLang } from '../../lib/utils';
-import { Link } from 'react-router-dom';
+import { Link } from '../common/LocalizedLink';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, CheckCircle2, TrendingUp } from 'lucide-react';
@@ -70,7 +70,7 @@ const EthiopiaTamritSection = ({ content }: EthiopiaTamritProps) => {
                         className="lg:w-1/2 relative group"
                     >
                         <div className="relative rounded-[2.5rem] overflow-hidden shadow-[0_24px_80px_rgba(6,95,70,0.12)]">
-                            <img
+                            <img decoding="async"
                                 src={content.imageUrl || '/images/factory.webp'}
                                 alt="Ethiopia Industry"
                                 className="w-full h-[560px] object-cover transition-transform duration-1000 group-hover:scale-105"

@@ -58,7 +58,7 @@ const Footer = () => {
                     <div className="lg:col-span-4 space-y-8">
                         <div className="flex items-start gap-4">
                             <div className="h-14 w-14 bg-white/10 rounded-2xl flex items-center justify-center p-2 border border-white/10 shrink-0">
-                                <img src="/logo.png" alt="CCIIRDC" className="w-full h-full object-contain" />
+                                <img loading="lazy" decoding="async" src="/logo.png" alt="CCIIRDC" className="w-full h-full object-contain" />
                             </div>
                             <div>
                                 <h2 className={cn(

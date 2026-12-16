@@ -20,7 +20,7 @@ const Home = () => {
         const fetchData = async () => {
             try {
                 const [news, content] = await Promise.all([
-                    newsService.getAllNews(),
+                    newsService.getAllNews({ summary: true }),
                     homeService.getHomeContent()
                 ]);
                 setAllNews(news);

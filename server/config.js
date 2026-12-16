@@ -34,8 +34,19 @@ const trustProxy = process.env.TRUST_PROXY !== undefined
     ? (Number.isNaN(Number(process.env.TRUST_PROXY)) ? process.env.TRUST_PROXY : Number(process.env.TRUST_PROXY))
     : (isProduction ? 1 : false);
 
+// Public origin used in sitemap, canonical and social-preview URLs. Set SITE_URL per environment.
+const siteUrl = (process.env.SITE_URL || 'https://cciirc.gov.et').replace(/\/+$/, '');
+
+// Uploaded images/documents live here, OUTSIDE the deployed build so redeploys never erase them.
+// Point UPLOAD_DIR at a persistent folder on the host (it must be writable by the Node user).
+const uploadDir = path.resolve(process.env.UPLOAD_DIR || path.join(__dirname, 'uploads'));
+
 module.exports = {
     isProduction,
+    siteUrl,
+    uploadDir,
+    maxImageBytes: 5 * 1024 * 1024,
+    maxDocumentBytes: 20 * 1024 * 1024,
     port: Number(process.env.PORT) || 5000,
     jwtSecret,
     jwtExpiresIn: process.env.JWT_EXPIRES_IN || '8h',

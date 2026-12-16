@@ -48,3 +48,6 @@ Haftamu Feedback/
 *.pdf
 cciirdc_executive_presentation.html
 !docs/**
+
+# Uploaded files (set UPLOAD_DIR to a persistent folder in production)
+server/uploads/

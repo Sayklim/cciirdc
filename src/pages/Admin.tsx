@@ -55,7 +55,7 @@ const Admin = () => {
             try {
                 const [users, newsRes, resourceRes, feedbackRes] = await Promise.all([
                     userService.getUsers(),
-                    newsService.getAllNews(),
+                    newsService.getAllNews({ summary: true }),
                     resourceService.getResourceContent(),
                     feedbackService.getAllFeedback()
                 ]);

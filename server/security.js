@@ -63,6 +63,10 @@ const contactLimiter = rateLimit({
     ...limiterBase, windowMs: 10 * 60 * 1000, limit: 5,
     message: tooMany('Too many messages. Please try again later.'),
 });
+const uploadLimiter = rateLimit({
+    ...limiterBase, windowMs: 10 * 60 * 1000, limit: 60,
+    message: tooMany('Too many uploads. Please try again later.'),
+});
 const apiLimiter = rateLimit({
     ...limiterBase, windowMs: 60 * 1000, limit: 300,
     message: tooMany('Too many requests.'),
@@ -77,6 +81,7 @@ function handleError(res, error, context = '') {
 
 // Final Express error handler (body parse errors, unexpected throws)
 function errorMiddleware(err, req, res, next) {
+    if (err && (err.status === 404 || err.statusCode === 404)) return res.status(404).json({ message: 'Not found' });
     if (err && (err.type === 'entity.too.large' || err.status === 413)) {
         return res.status(413).json({ message: 'Request body too large' });
     }
@@ -89,5 +94,5 @@ function errorMiddleware(err, req, res, next) {
 
 module.exports = {
     securityHeaders, corsMiddleware, loginLimiter, loginIpLimiter,
-    feedbackLimiter, contactLimiter, apiLimiter, handleError, errorMiddleware,
+    feedbackLimiter, contactLimiter, uploadLimiter, apiLimiter, handleError, errorMiddleware,
 };

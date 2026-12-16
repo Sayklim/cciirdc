@@ -3,7 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { HomeContent } from '../../services/homeService';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link } from '../common/LocalizedLink';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, FlaskConical, Microscope, BookOpen, TrendingUp, Play, Pause } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';

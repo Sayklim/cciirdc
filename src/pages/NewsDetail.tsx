@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/common/LocalizedLink';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Calendar, Tag, Share2, ArrowRight, Shield, Clock, ChevronRight, FlaskConical, Sparkles } from 'lucide-react';
 import { newsService } from '../services/newsService';
@@ -26,7 +27,7 @@ const NewsDetail = () => {
                 const found = await newsService.getNewsById(id);
                 setItem(found || null);
                 if (found) {
-                    const all = await newsService.getAllNews();
+                    const all = await newsService.getAllNews({ summary: true });
                     setRelatedNews(all.filter(n => n.id !== found.id).slice(0, 2));
                 }
             }
@@ -222,7 +223,7 @@ const NewsDetail = () => {
                                         <Link key={rel.id} to={`/news/${rel.id}`} className="group block h-full">
                                             <div className="sci-card p-0 overflow-hidden bg-white border-emerald-50 hover:shadow-2xl transition-all duration-700 h-full flex flex-col">
                                                 <div className="h-48 overflow-hidden relative bg-emerald-950">
-                                                    <img
+                                                    <img loading="lazy" decoding="async"
                                                         src={rel.image}
                                                         alt={rel.title}
                                                         className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110 opacity-70 group-hover:opacity-100"

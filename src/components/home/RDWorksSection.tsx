@@ -1,7 +1,7 @@
 import { pickLang } from '../../lib/utils';
 import type { LucideIcon } from 'lucide-react';
 import type { HomeContent } from '../../services/homeService';
-import { Link } from 'react-router-dom';
+import { Link } from '../common/LocalizedLink';
 import { motion, type Variants } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ExternalLink, Cpu, FlaskConical, Microscope, Cog, Scissors, Waves } from 'lucide-react';

@@ -215,7 +215,7 @@ const About = () => {
                                     </div>
                                 </div>
                                 <div className="lg:w-1/2 relative min-h-[520px] overflow-hidden group">
-                                    <img
+                                    <img loading="lazy" decoding="async"
                                         src={strategic.imageUrl || '/images/factory.webp'}
                                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110"
                                         alt="Strategic Vision"

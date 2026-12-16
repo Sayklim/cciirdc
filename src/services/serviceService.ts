@@ -50,11 +50,12 @@ const mapBackendToServiceItem = (item: BackendRow): ServiceItemWithMedia => {
  * Service to handle institutional services data with MySQL backend.
  */
 export const serviceService = {
-    getServiceContent: async (): Promise<ServiceContent> => {
+    getServiceContent: async (options: { summary?: boolean } = {}): Promise<ServiceContent> => {
+        const list = options.summary ? '/services?summary=1' : '/services';
         try {
             const [headerData, rawItemsData] = await Promise.all([
-                getOrNull<ServiceContent['header']>('/content/services_header', { cache: 'no-store' }),
-                getOrNull<BackendRow[]>('/services', { cache: 'no-store' }),
+                getOrNull<ServiceContent['header']>('/content/services_header'),
+                getOrNull<BackendRow[]>(list),
             ]);
 
             let header = {

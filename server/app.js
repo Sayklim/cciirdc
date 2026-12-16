@@ -2,13 +2,15 @@
 const config = require('./config'); // validates environment first; exits on unsafe configuration
 const express = require('express');
 const path = require('path');
-const fs = require('fs');
+const compression = require('compression');
 const { securityHeaders, corsMiddleware, errorMiddleware } = require('./security');
+const seo = require('./seo');
 
 const app = express();
 app.disable('x-powered-by');
 if (config.trustProxy !== false) app.set('trust proxy', config.trustProxy);
 
+app.use(compression()); // gzip/deflate for text responses (HTML, JS, CSS, JSON)
 app.use(securityHeaders);
 app.use(corsMiddleware);
 app.use(express.json({ limit: config.jsonLimit }));
@@ -20,9 +22,20 @@ app.use((req, res, next) => {
     next();
 });
 
-// Serve the built frontend. Hashed assets are cacheable for a long time; index.html is not.
+// Uploaded images/documents: random immutable names, so they can be cached for a year.
+// The sandbox CSP and nosniff keep uploaded files from ever being executed as pages.
+app.use('/uploads', express.static(config.uploadDir, {
+    index: false, dotfiles: 'deny', fallthrough: false, maxAge: '365d', immutable: true,
+    setHeaders(res) {
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
+    },
+}));
+
+// Serve the built frontend. Hashed assets are cacheable for a long time; HTML is served by seo.pageHandler.
 const distPath = path.resolve(__dirname, 'dist');
 app.use(express.static(distPath, {
+    index: false,
     setHeaders(res, filePath) {
         if (filePath.includes(`${path.sep}assets${path.sep}`)) {
             res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
@@ -32,15 +45,16 @@ app.use(express.static(distPath, {
     },
 }));
 
+app.get('/robots.txt', seo.robots);
+app.get('/sitemap.xml', seo.sitemap);
+
 app.use('/api', require('./routes'));
 
-// SPA fallback for client-side routes (not for API calls or real static-file requests)
+// Client-side routes: the app shell with page-specific head data (not for real static-file requests)
 const STATIC_FILE = /\.(js|mjs|css|map|png|jpe?g|gif|svg|webp|avif|ico|json|txt|xml|woff2?|ttf|otf|pdf|webmanifest)$/i;
 app.use((req, res, next) => {
-    if (req.method !== 'GET' || STATIC_FILE.test(req.path)) return next();
-    const indexPath = path.resolve(distPath, 'index.html');
-    if (fs.existsSync(indexPath)) return res.sendFile(indexPath);
-    res.status(404).send('Frontend not found. Please run "npm run build" first.');
+    if (!['GET', 'HEAD'].includes(req.method) || STATIC_FILE.test(req.path)) return next();
+    return seo.pageHandler(req, res, next);
 });
 
 app.use(errorMiddleware);

@@ -1,5 +1,7 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, Outlet, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { langFromPath, stripLang, localize, isPrivatePath } from './lib/localePath';
 import { MotionConfig } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import Navbar from './components/Navbar';
@@ -54,12 +56,39 @@ const ROUTE_TITLE_KEYS: Record<string, string> = {
 // Sets a per-page title and description (translated) for list pages; detail pages set their own.
 const RouteMeta = () => {
   const { t } = useTranslation();
-  const { pathname } = useLocation();
+  const { pathname: rawPath } = useLocation();
+  const pathname = stripLang(rawPath);
   const key = ROUTE_TITLE_KEYS[pathname];
   const title = pathname === '/'
     ? 'CCIIRDC | Ethiopian Chemical & Construction Research'
     : key ? `${t(key)} | CCIIRDC` : undefined;
   usePageMeta(title, t('meta.description'));
+  return null;
+};
+
+// The URL decides the language of public pages (/en/... = English). A returning visitor who last chose
+// English and lands on an unprefixed page is sent to the English version once, at the start of the visit.
+const LanguageSync = () => {
+  const { i18n } = useTranslation();
+  const { pathname, search, hash } = useLocation();
+  const navigate = useNavigate();
+  const landed = useRef(false);
+
+  useEffect(() => {
+    if (isPrivatePath(pathname)) return;
+    if (!landed.current) {
+      landed.current = true;
+      let stored: string | null = null;
+      try { stored = localStorage.getItem('cciirdc_lang'); } catch { /* storage unavailable */ }
+      if (stored === 'en' && langFromPath(pathname) === 'am') {
+        navigate(localize(pathname, 'en') + search + hash, { replace: true });
+        return;
+      }
+    }
+    const lang = langFromPath(pathname);
+    if (i18n.language !== lang) i18n.changeLanguage(lang);
+  }, [pathname, search, hash, i18n, navigate]);
+
   return null;
 };
 
@@ -99,6 +128,21 @@ const ErrorFallback = ({ error, resetErrorBoundary }: FallbackProps) => (
   </div>
 );
 
+const publicRoutes = (
+  <>
+    <Route index element={<Home />} />
+    <Route path="about" element={<About />} />
+    <Route path="services" element={<Services />} />
+    <Route path="services/:id" element={<ServiceDetail />} />
+    <Route path="news" element={<News />} />
+    <Route path="news/:id" element={<NewsDetail />} />
+    <Route path="gallery" element={<Gallery />} />
+    <Route path="downloads" element={<Downloads />} />
+    <Route path="contact" element={<Contact />} />
+    <Route path="*" element={<NotFound />} />
+  </>
+);
+
 function App() {
   return (
     <Router>
@@ -106,6 +150,7 @@ function App() {
       <AuthProvider>
         <SkipLink />
         <RouteMeta />
+        <LanguageSync />
         <Toaster 
           position="bottom-right" 
           toastOptions={{ 
@@ -135,17 +180,12 @@ function App() {
                 }
               />
 
+              {/* Amharic (default) at the original paths, English under /en */}
               <Route element={<MainLayout />}>
-                <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/services" element={<Services />} />
-                <Route path="/services/:id" element={<ServiceDetail />} />
-                <Route path="/news" element={<News />} />
-                <Route path="/news/:id" element={<NewsDetail />} />
-                <Route path="/gallery" element={<Gallery />} />
-                <Route path="/downloads" element={<Downloads />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="*" element={<NotFound />} />
+                {publicRoutes}
+              </Route>
+              <Route path="/en" element={<MainLayout />}>
+                {publicRoutes}
               </Route>
             </Routes>
           </Suspense>

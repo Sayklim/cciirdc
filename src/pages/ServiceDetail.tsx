@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/common/LocalizedLink';
+import { useLocalizedNavigate } from '../lib/useLocalizedNavigate';
 import { motion } from 'framer-motion';
 import {
     ArrowLeft,
@@ -25,7 +27,7 @@ function cn(...inputs: ClassValue[]) {
 
 const ServiceDetail = () => {
     const { id } = useParams<{ id: string }>();
-    const navigate = useNavigate();
+    const navigate = useLocalizedNavigate();
     const { t, i18n } = useTranslation();
     const isAmharic = i18n.language === 'am';
     const [item, setItem] = useState<ServiceItemWithMedia | null>(null);

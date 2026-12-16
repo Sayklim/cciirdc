@@ -37,7 +37,7 @@ export interface FooterContent {
 export const footerService = {
     getFooterContent: async (): Promise<FooterContent> => {
         try {
-            return (await api.get<FooterContent>('/content/footer_content', { cache: 'no-store' })).data;
+            return (await api.get<FooterContent>('/content/footer_content')).data;
         } catch (error) {
             console.error("Failed to fetch footer content", error);
         }

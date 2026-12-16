@@ -132,7 +132,7 @@ const Gallery = () => {
                                     >
                                         <div className="sci-card p-0 h-full overflow-hidden border-emerald-50 bg-slate-900 transition-all duration-700 shadow-lg hover:shadow-2xl">
                                             <div className="relative h-full overflow-hidden">
-                                                <img
+                                                <img loading="lazy" decoding="async"
                                                     src={item.imageUrl}
                                                     alt={item.title}
                                                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110 opacity-70 group-hover:opacity-100"

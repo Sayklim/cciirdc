@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Command, ArrowRight, Home, Info, Briefcase, Mail, Settings, Newspaper, Terminal } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useLocalizedNavigate } from '../../lib/useLocalizedNavigate';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
@@ -13,7 +13,7 @@ const CommandPalette = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [query, setQuery] = useState('');
     const [selectedIndex, setSelectedIndex] = useState(0);
-    const navigate = useNavigate();
+    const navigate = useLocalizedNavigate();
     const inputRef = useRef<HTMLInputElement>(null);
 
     const items = [

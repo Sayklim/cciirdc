@@ -32,11 +32,12 @@ export const newsService = {
     /**
      * Retrieves the entire news content (header + items).
      */
-    getNewsContent: async (): Promise<NewsContent> => {
+    getNewsContent: async (options: { summary?: boolean } = {}): Promise<NewsContent> => {
+        const list = options.summary ? '/news?summary=1' : '/news';
         try {
             const [headerData, rawItemsData] = await Promise.all([
-                getOrNull<NewsContent['header']>('/content/news_header', { cache: 'no-store' }),
-                getOrNull<BackendRow[]>('/news', { cache: 'no-store' }),
+                getOrNull<NewsContent['header']>('/content/news_header'),
+                getOrNull<BackendRow[]>(list),
             ]);
 
             let header = {
@@ -76,9 +77,9 @@ export const newsService = {
     /**
      * Retrieves all news items from storage.
      */
-    getAllNews: async (): Promise<NewsItem[]> => {
+    getAllNews: async (options: { summary?: boolean } = {}): Promise<NewsItem[]> => {
         try {
-            const raw = (await api.get<BackendRow[]>('/news', { cache: 'no-store' })).data;
+            const raw = (await api.get<BackendRow[]>(options.summary ? '/news?summary=1' : '/news')).data;
             return raw.map(mapBackendToNewsItem);
         } catch (error) {
             console.error("Failed to fetch news", error);
@@ -98,7 +99,7 @@ export const newsService = {
      * Retrieves a subset of news items for previews.
      */
     getRecentNews: async (limit: number = 3): Promise<NewsItem[]> => {
-        const allNews = await newsService.getAllNews();
+        const allNews = await newsService.getAllNews({ summary: true });
         return allNews
             .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
             .slice(0, limit);

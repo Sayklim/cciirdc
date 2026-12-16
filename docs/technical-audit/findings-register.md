@@ -47,3 +47,8 @@ Needs separate authorization: live-site checks (TLS, headers, exposed paths such
 | F-014, F-015, F-017, F-019, F-025 | See doc 28 | Fixed (Stage 2) |
 | F-016, F-020, F-022, F-023 | See doc 29 | Fixed or substantially fixed (Stage 3); manual assistive-technology testing still required |
 | F-021 | SEO baseline | Partly: titles, descriptions, `lang`, favicon, 404 page done; sitemap/robots/prerender are Stage 4 |
+| F-011 | Images/documents as base64 in the database | Mechanism fixed in Stage 4 (uploads + migration tool). **The existing data still has to be migrated by running the tool** |
+| F-018 | Text dates, no indexes | Partly fixed (published_at + index on news/gallery/resources); foreign keys not added |
+| F-021 | SEO baseline | Mostly fixed: robots, sitemap, canonical, hreflang, JSON-LD, real 404; page bodies still browser-rendered |
+| F-022 | Language not in URL | Fixed: `/en` prefix, Amharic URLs unchanged |
+| F-026 | Bundle weight | Partly: compression and lazy images done; JavaScript size/main-thread time still high |

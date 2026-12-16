@@ -22,6 +22,11 @@ server/
   db.js                  mysql2 pool
   schema.sql             table definitions (no seed data)
   create_admin.js        creates or resets an administrator from environment variables
+  seo.js                 robots.txt, sitemap.xml and per-page <head> data (title, canonical, hreflang, JSON-LD)
+  media.js               file-type detection by content (magic bytes); allowed upload formats
+  routes/uploads.js      authenticated uploads (stored in UPLOAD_DIR, served at /uploads)
+  migrations/            forward-only migrations applied at startup (.sql or .js exporting up(pool))
+  tools/migrate_media.js moves base64 images stored in the database to files (dry run by default)
   tests/api.test.js      API tests (node:test + supertest) on a throwaway database
 docs/technical-audit/    audit, roadmap, implementation logs
 ```
@@ -33,6 +38,12 @@ docs/technical-audit/    audit, roadmap, implementation logs
 | Type check / lint / unit tests | `npm run typecheck`, `npm run lint`, `npm test` |
 | API tests | `npm run test:server` (drops and recreates the local database `cciirdc_test`; refuses any other name) |
 | Production build | `npm run build` (writes `server/dist` and empties it first) |
+
+## URLs and languages
+Amharic (default) keeps the original paths (`/about`, `/news/ID`); English is under `/en` (`/en/about`). The URL decides the language of public pages; use `Link`/`useLocalizedNavigate` from `components/common/LocalizedLink` so links keep the language. `/login` and `/admin` are not localized. The server injects the matching `<head>` data and serves a real 404 for unknown pages.
+
+## Images and documents
+Never store file contents in the database. Admin screens upload through `POST /api/uploads` (`lib/upload.ts`) and save the returned URL. Existing base64 content is moved with `node tools/migrate_media.js` (see `docs/technical-audit/30-stage-4-implementation-log.md`).
 
 ## Conventions
 - **Backend:** add a route module under `server/routes/` and mount it in `routes/index.js`. Validate all input with zod in `validators.js`, return `{ message }` errors, never raw database errors (use `handleError`). Simple content tables use `crudRouter`.
