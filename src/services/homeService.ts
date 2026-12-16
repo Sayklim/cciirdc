@@ -1,5 +1,4 @@
-import { API_BASE_URL } from '../lib/apiConfig';
-import { getAuthHeader } from './userService';
+import { api } from '../lib/apiConfig';
 
 export interface HeroSlide {
     id: string;
@@ -227,9 +226,8 @@ export const homeService = {
         };
 
         try {
-            const response = await fetch(`${API_BASE_URL}/content/home_content`);
-            if (response.ok) {
-                const data = await response.json();
+            const data = (await api.get<Partial<HomeContent>>('/content/home_content')).data;
+            {
                 // Merge data with fallback to ensure new properties exist
                 return {
                     ...fallback,
@@ -237,10 +235,9 @@ export const homeService = {
                     strategy: { ...fallback.strategy, ...data.strategy },
                     feedback: { ...fallback.feedback, ...data.feedback },
                     ethiopiaTamrit: { ...fallback.ethiopiaTamrit, ...data.ethiopiaTamrit },
-                    labels: { ...fallback.labels, ...(data.labels || {}) }
+                    labels: { ...fallback.labels, ...(data.labels || {}) } as HomeContent['labels']
                 };
             }
-            return fallback;
         } catch (error) {
             console.error("Failed to fetch home content", error);
             return fallback;
@@ -248,14 +245,7 @@ export const homeService = {
     },
 
     updateHomeContent: async (content: HomeContent): Promise<void> => {
-        await fetch(`${API_BASE_URL}/content/home_content`, {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(content)
-        });
+        await api.post('/content/home_content', content);
     }
 };
 

@@ -8,6 +8,7 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: './src/setupTests.ts',
+    include: ['src/**/*.test.{ts,tsx}'], // server tests use node:test (cd server && npm test)
   },
   build: {
     outDir: 'server/dist',

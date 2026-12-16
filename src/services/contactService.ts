@@ -115,30 +115,18 @@ const defaultContent: ContactContent = {
     }
 };
 
-import { API_BASE_URL } from '../lib/apiConfig';
-import { getAuthHeader } from './userService';
+import { api } from '../lib/apiConfig';
 
 export const contactService = {
     getContactContent: async (): Promise<ContactContent> => {
         try {
-            const response = await fetch(`${API_BASE_URL}/content/contact_content`);
-            if (response.ok) {
-                return await response.json();
-            }
-            throw new Error("Contact content not found");
+            return (await api.get<ContactContent>('/content/contact_content')).data;
         } catch (error) {
             console.error("Failed to fetch contact content", error);
             return defaultContent;
         }
     },
     updateContactContent: async (content: ContactContent): Promise<void> => {
-        await fetch(`${API_BASE_URL}/content/contact_content`, {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(content)
-        });
+        await api.post('/content/contact_content', content);
     }
 };

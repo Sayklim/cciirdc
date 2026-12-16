@@ -1,3 +1,4 @@
+import type { HomeContent } from '../../services/homeService';
 import { motion } from 'framer-motion';
 import { Cpu, Building, GraduationCap, Settings, Globe, Rocket } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -18,14 +19,14 @@ const iconMap = {
     Rocket:       <Rocket       className="h-7 w-7" />,
 };
 
-const PartnerAlliance = ({ content }: { content: any }) => {
+const PartnerAlliance = ({ content }: { content: HomeContent | null }) => {
     const { i18n } = useTranslation();
     const isAmharic = i18n.language === 'am';
 
     if (!content) return <PartnerAllianceSkeleton />;
 
     const partnersRaw = content.partners || [];
-    const partners = partnersRaw.map((p: any) => ({
+    const partners = partnersRaw.map((p) => ({
         ...p,
         name: isAmharic ? p.nameAm : p.name,
         logo: p.logoImage
@@ -79,7 +80,7 @@ const PartnerAlliance = ({ content }: { content: any }) => {
                     {/* Right: Scrolling logos */}
                     <div className="flex-grow overflow-hidden relative group">
                         <div className="flex space-x-8 animate-infinite-scroll py-4">
-                            {Array(6).fill(partners).flat().map((partner: any, i: number) => (
+                            {Array(6).fill(partners).flat().map((partner, i: number) => (
                                 <motion.div
                                     key={i}
                                     whileHover={{ y: -8, scale: 1.05 }}

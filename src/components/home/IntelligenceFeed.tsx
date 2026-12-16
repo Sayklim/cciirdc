@@ -22,41 +22,42 @@ interface IntelligenceFeedProps {
 const IntelligenceFeed = ({ newsItems: initialItems, title, titleAm }: IntelligenceFeedProps) => {
     const { i18n } = useTranslation();
     const isAmharic = i18n.language === 'am';
-    const [isLoading, setIsLoading]   = useState(!initialItems);
-    const [items, setItems]           = useState<NewsItem[]>(initialItems || []);
+    const [fetched, setFetched]  = useState<NewsItem[] | null>(null);
+    const items: NewsItem[]     = initialItems ?? fetched ?? [];
+    const isLoading             = !initialItems && fetched === null;
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isHovered, setIsHovered]   = useState(false);
     const [isTransitioning, setIsTransitioning] = useState(false);
 
     useEffect(() => {
-        if (!initialItems) {
-            newsService.getRecentNews(15).then(r => { setItems(r); setIsLoading(false); });
-        } else {
-            setItems(initialItems);
-            setIsLoading(false);
-        }
+        if (initialItems) return;
+        let active = true;
+        newsService.getRecentNews(15).then(r => { if (active) setFetched(r); });
+        return () => { active = false; };
     }, [initialItems]);
 
     const clonesCount = 4;
     const displayItems = items.length > 0 ? [...items, ...items.slice(0, clonesCount)] : [];
 
-    useEffect(() => {
-        if (isLoading || items.length === 0 || isHovered || isTransitioning) return;
-        const interval = setInterval(() => handleNext(), 5000);
-        return () => clearInterval(interval);
-    }, [isLoading, items.length, isHovered, currentIndex, isTransitioning]);
+    const itemCount = items.length;
 
-    const handleNext = () => {
-        if (isTransitioning) return;
-        const nextIndex = currentIndex + 1;
-        if (nextIndex >= items.length) {
-            setCurrentIndex(nextIndex);
+    // Advance one card; after the cloned tail is reached, wait for the slide animation and jump back to 0.
+    const advanceFrom = (index: number) => {
+        const nextIndex = index + 1;
+        setCurrentIndex(nextIndex);
+        if (nextIndex >= itemCount) {
             setIsTransitioning(true);
             setTimeout(() => { setIsTransitioning(false); setCurrentIndex(0); }, 600);
-        } else {
-            setCurrentIndex(nextIndex);
         }
     };
+    const handleNext = () => { if (!isTransitioning) advanceFrom(currentIndex); };
+
+    useEffect(() => {
+        if (isLoading || itemCount === 0 || isHovered || isTransitioning) return;
+        const interval = setInterval(() => advanceFrom(currentIndex), 5000);
+        return () => clearInterval(interval);
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- advanceFrom only closes over setters and itemCount
+    }, [isLoading, itemCount, isHovered, isTransitioning, currentIndex]);
 
     const handlePrev = () => {
         if (isTransitioning) return;

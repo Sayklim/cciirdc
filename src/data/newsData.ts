@@ -9,6 +9,8 @@ export interface NewsItem {
     content: string;
     contentAm?: string;
     image: string;
+    author?: string;
+    authorAm?: string;
 }
 
 export const newsItems: NewsItem[] = [

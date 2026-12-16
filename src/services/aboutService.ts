@@ -1,5 +1,4 @@
-import { API_BASE_URL } from '../lib/apiConfig';
-import { getAuthHeader } from './userService';
+import { api } from '../lib/apiConfig';
 
 export interface AboutLeader {
     id: string;
@@ -113,9 +112,8 @@ const DEFAULT_META: AboutSectionMeta = {
 export const aboutService = {
     getAboutContent: async (): Promise<AboutContent> => {
         try {
-            const response = await fetch(`${API_BASE_URL}/content/about_content`);
-            if (response.ok) {
-                const data = await response.json();
+            const data = (await api.get<AboutContent>('/content/about_content')).data;
+            {
                 // Ensure arrays and meta exist
                 return {
                     ...data,
@@ -125,7 +123,6 @@ export const aboutService = {
                     sectionMeta: { ...DEFAULT_META, ...(data.sectionMeta ?? {}) }
                 };
             }
-            throw new Error('About content not found');
         } catch (error) {
             console.error('Failed to fetch about content', error);
             return {
@@ -156,13 +153,6 @@ export const aboutService = {
     },
 
     updateAboutContent: async (content: AboutContent): Promise<void> => {
-        await fetch(`${API_BASE_URL}/content/about_content`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(content)
-        });
+        await api.post('/content/about_content', content);
     }
 };

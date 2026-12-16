@@ -17,7 +17,7 @@ export interface BrandContent {
 export const brandService = {
     getBrandContent: async (): Promise<BrandContent> => {
         try {
-            const response = await api.get('/content/brand_content');
+            const response = await api.get<BrandContent>('/content/brand_content');
             return response.data;
         } catch (error) {
             console.error('Failed to fetch brand content', error);

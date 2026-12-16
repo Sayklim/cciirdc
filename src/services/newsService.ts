@@ -1,6 +1,6 @@
 import { type NewsItem } from '../data/newsData';
-import { API_BASE_URL } from '../lib/apiConfig';
-import { getAuthHeader } from './userService';
+import { api, getOrNull } from '../lib/apiConfig';
+import type { BackendRow } from './types';
 
 export interface NewsContent {
     header: {
@@ -12,7 +12,7 @@ export interface NewsContent {
     items: NewsItem[];
 }
 
-const mapBackendToNewsItem = (item: any): NewsItem => ({
+const mapBackendToNewsItem = (item: BackendRow): NewsItem => ({
     id: item.id,
     title: item.title,
     titleAm: item.title_am || item.titleAm,
@@ -34,8 +34,10 @@ export const newsService = {
      */
     getNewsContent: async (): Promise<NewsContent> => {
         try {
-            const headerResponse = await fetch(`${API_BASE_URL}/content/news_header`, { cache: 'no-store' });
-            const itemsResponse = await fetch(`${API_BASE_URL}/news`, { cache: 'no-store' });
+            const [headerData, rawItemsData] = await Promise.all([
+                getOrNull<NewsContent['header']>('/content/news_header', { cache: 'no-store' }),
+                getOrNull<BackendRow[]>('/news', { cache: 'no-store' }),
+            ]);
 
             let header = {
                 title: "News & Intelligence",
@@ -44,11 +46,9 @@ export const newsService = {
                 subtitleAm: "የቅርብ ጊዜ የተቋማዊ ለውጦች፣ የጥናትና ምርምር ውጤቶች እና ስልታዊ የሆኑ የጨርቃጨርቅ መረጃዎችን ከማዕከሉ ያግኙ።",
             };
 
-            if (headerResponse.ok) {
-                header = await headerResponse.json();
-            }
+            if (headerData) header = headerData;
 
-            const rawItems = itemsResponse.ok ? await itemsResponse.json() : [];
+            const rawItems = rawItemsData ?? [];
             const items = rawItems.map(mapBackendToNewsItem);
 
             return { header, items };
@@ -70,14 +70,7 @@ export const newsService = {
      * Updates the news header content.
      */
     updateNewsHeader: async (header: NewsContent['header']): Promise<void> => {
-        await fetch(`${API_BASE_URL}/content/news_header`, {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(header)
-        });
+        await api.post('/content/news_header', header);
     },
 
     /**
@@ -85,8 +78,7 @@ export const newsService = {
      */
     getAllNews: async (): Promise<NewsItem[]> => {
         try {
-            const response = await fetch(`${API_BASE_URL}/news`, { cache: 'no-store' });
-            const raw = response.ok ? await response.json() : [];
+            const raw = (await api.get<BackendRow[]>('/news', { cache: 'no-store' })).data;
             return raw.map(mapBackendToNewsItem);
         } catch (error) {
             console.error("Failed to fetch news", error);
@@ -98,10 +90,8 @@ export const newsService = {
      * Retrieves a single news item by ID.
      */
     getNewsById: async (id: string): Promise<NewsItem | undefined> => {
-        const response = await fetch(`${API_BASE_URL}/news/${id}`);
-        if (!response.ok) return undefined;
-        const raw = await response.json();
-        return mapBackendToNewsItem(raw);
+        const raw = await getOrNull<BackendRow>(`/news/${encodeURIComponent(id)}`);
+        return raw ? mapBackendToNewsItem(raw) : undefined;
     },
 
     /**
@@ -126,19 +116,12 @@ export const newsService = {
             descriptionAm: item.excerptAm || '',
             content: item.content || '',
             contentAm: item.contentAm || '',
-            author: (item as any).author || '',
-            authorAm: (item as any).authorAm || '',
+            author: item.author || '',
+            authorAm: item.authorAm || '',
             imageUrl: item.image || '',
             tag: item.category || ''
         };
-        await fetch(`${API_BASE_URL}/news`, {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(payload)
-        });
+        await api.post('/news', payload);
     },
 
     /**
@@ -153,29 +136,19 @@ export const newsService = {
             descriptionAm: updatedItem.excerptAm || '',
             content: updatedItem.content || '',
             contentAm: updatedItem.contentAm || '',
-            author: (updatedItem as any).author || '',
-            authorAm: (updatedItem as any).authorAm || '',
+            author: updatedItem.author || '',
+            authorAm: updatedItem.authorAm || '',
             imageUrl: updatedItem.image || '',
             tag: updatedItem.category || ''
         };
-        await fetch(`${API_BASE_URL}/news/${updatedItem.id}`, {
-            method: 'PUT',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(payload)
-        });
+        await api.put(`/news/${updatedItem.id}`, payload);
     },
 
     /**
      * Deletes a news item by ID.
      */
     deleteNews: async (id: string): Promise<void> => {
-        await fetch(`${API_BASE_URL}/news/${id}`, {
-            method: 'DELETE',
-            headers: getAuthHeader()
-        });
+        await api.delete(`/news/${id}`);
     }
 };
 

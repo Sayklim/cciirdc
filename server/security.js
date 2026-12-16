@@ -72,7 +72,7 @@ function handleError(res, error, context = '') {
 }
 
 // Final Express error handler (body parse errors, unexpected throws)
-function errorMiddleware(err, req, res, next) { // eslint-disable-line no-unused-vars
+function errorMiddleware(err, req, res, next) {
     if (err && (err.type === 'entity.too.large' || err.status === 413)) {
         return res.status(413).json({ message: 'Request body too large' });
     }

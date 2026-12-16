@@ -46,7 +46,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
         }
     };
 
-    const updateHeader = (field: string, value: any) => {
+    const updateHeader = (field: string, value: string | number) => {
         if (!content) return;
         setContent({
             ...content,
@@ -54,7 +54,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
         });
     };
 
-    const updateFeedback = (field: string, value: any) => {
+    const updateFeedback = (field: string, value: string | number) => {
         if (!content) return;
         setContent({
             ...content,
@@ -224,7 +224,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                 ].map((tab) => (
                     <button
                         key={tab.id}
-                        onClick={() => setActiveSection(tab.id as any)}
+                        onClick={() => setActiveSection(tab.id as typeof activeSection)}
                         className={`px-5 py-2 rounded-2xl text-[10px] font-black tracking-widest transition-all uppercase ${activeSection === tab.id ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'bg-gray-100 text-gray-400 hover:text-gray-600'}`}
                     >
                         {tab.label}

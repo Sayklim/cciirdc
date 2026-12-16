@@ -234,7 +234,7 @@ const UserManager = () => {
                                         value={passwordInput}
                                         onChange={(e) => setPasswordInput(e.target.value)}
                                         className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-[#111111] focus:ring-1 focus:ring-blue-600/30 focus:border-blue-600/30 outline-none transition-all placeholder:text-gray-300"
-                                        placeholder={editingUser ? 'Leave blank to keep current' : 'Minimum 8 characters'}
+                                        placeholder={editingUser ? 'Leave blank to keep current' : 'Minimum 10 characters'}
                                     />
                                 </div>
 

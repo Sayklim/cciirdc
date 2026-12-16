@@ -34,7 +34,7 @@ const FeedbackManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             await feedbackService.deleteFeedback(id);
             toast.success("Feedback deleted");
             setFeedbacks(feedbacks.filter(f => f.id !== id));
-        } catch (error) {
+        } catch {
             toast.error("Delete failed");
         } finally {
             setIsDeleting(null);

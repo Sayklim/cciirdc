@@ -1,3 +1,5 @@
+import type { LucideIcon } from 'lucide-react';
+import type { HomeContent } from '../../services/homeService';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +12,7 @@ function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));
 }
 
-const StrategySection = ({ content }: { content: any }) => {
+const StrategySection = ({ content }: { content: HomeContent['strategy'] | undefined }) => {
     const { i18n } = useTranslation();
     const isAmharic = i18n.language === 'am';
 
@@ -30,13 +32,13 @@ const StrategySection = ({ content }: { content: any }) => {
         );
     }
 
-    const iconMap: any = {
+    const iconMap: Record<string, LucideIcon> = {
         FlaskConical, Cpu, Leaf, ArrowRight
     };
 
     const featureCards = [
         {
-            icon: iconMap[content.aiIconType] || FlaskConical,
+            icon: iconMap[content.aiIconType ?? ''] || FlaskConical,
             labelKey:   { en: content.aiModuleLabel,    am: content.aiModuleLabelAm },
             titleKey:   { en: content.aiTitle,          am: content.aiTitleAm },
             descKey:    { en: content.aiDesc,           am: content.aiDescAm },
@@ -46,7 +48,7 @@ const StrategySection = ({ content }: { content: any }) => {
             hoverBorder:'hover:border-emerald-200',
         },
         {
-            icon: iconMap[content.dataIconType] || Cpu,
+            icon: iconMap[content.dataIconType ?? ''] || Cpu,
             labelKey:   { en: content.dataFabricLabel,  am: content.dataFabricLabelAm },
             titleKey:   { en: content.dataTitle,         am: content.dataTitleAm },
             descKey:    { en: content.dataDesc,          am: content.dataDescAm },

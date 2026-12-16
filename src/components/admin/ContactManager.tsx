@@ -35,17 +35,17 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
         }
     };
 
-    const updateField = (section: keyof ContactContent, field: string, value: any) => {
+    const updateField = (section: keyof ContactContent, field: string, value: string) => {
         if (!content) return;
         setContent({
             ...content,
-            [section]: { ...(content[section] as any), [field]: value }
+            [section]: { ...(content[section] as unknown as Record<string, unknown>), [field]: value }
         });
     };
 
-    const updateNestedField = (section: keyof ContactContent, subSection: string, field: string, value: any) => {
+    const updateNestedField = (section: keyof ContactContent, subSection: string, field: string, value: string) => {
         if (!content) return;
-        const currentSection = content[section] as any;
+        const currentSection = content[section] as unknown as Record<string, Record<string, unknown>>;
         setContent({
             ...content,
             [section]: {
@@ -114,7 +114,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                 ].map((tab) => (
                     <button
                         key={tab.id}
-                        onClick={() => setActiveSection(tab.id as any)}
+                        onClick={() => setActiveSection(tab.id as typeof activeSection)}
                         className={`flex items-center p-8 rounded-2xl border transition-all ${activeSection === tab.id ? 'bg-white border-blue-600 shadow-xl' : 'bg-gray-50 border-transparent hover:border-gray-200'}`}
                     >
                         <div className={`h-12 w-12 rounded-2xl flex items-center justify-center mr-6 transition-all ${activeSection === tab.id ? 'bg-blue-600 text-white shadow-xl shadow-blue-600/20' : 'bg-white text-gray-400 border border-gray-100 shadow-sm'}`}>
@@ -315,7 +315,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             <label className="text-[10px] font-black text-gray-400 tracking-[0.3em] uppercase ml-1">{labelKey}</label>
                                             <input
                                                 type="text"
-                                                value={(content.form.labels as any)[isAmharic ? `${labelKey}Am` : labelKey]}
+                                                value={(content.form.labels as Record<string, string>)[isAmharic ? `${labelKey}Am` : labelKey]}
                                                 onChange={(e) => updateNestedField('form', 'labels', isAmharic ? `${labelKey}Am` : labelKey, e.target.value)}
                                                 className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3.5 text-sm font-bold text-gray-700 outline-none focus:ring-1 focus:ring-blue-600/20 transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                             />
@@ -333,7 +333,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             <label className="text-[10px] font-black text-gray-400 tracking-[0.3em] uppercase ml-1">{pk}</label>
                                             <input
                                                 type="text"
-                                                value={(content.form.placeholders as any)[isAmharic ? `${pk}Am` : pk]}
+                                                value={(content.form.placeholders as Record<string, string>)[isAmharic ? `${pk}Am` : pk]}
                                                 onChange={(e) => updateNestedField('form', 'placeholders', isAmharic ? `${pk}Am` : pk, e.target.value)}
                                                 className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3.5 text-sm font-bold text-gray-500 italic outline-none focus:ring-1 focus:ring-indigo-600/20 transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                             />

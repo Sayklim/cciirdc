@@ -1,3 +1,5 @@
+import type { LucideIcon } from 'lucide-react';
+import type { HomeContent } from '../../services/homeService';
 import { Link } from 'react-router-dom';
 import { motion, type Variants } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +12,7 @@ function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));
 }
 
-const ICON_MAP: Record<string, any> = {
+const ICON_MAP: Record<string, LucideIcon> = {
     'General':   Microscope,
     'AI':        Cpu,
     'Biology':   FlaskConical,
@@ -29,7 +31,7 @@ const CARD_ACCENTS = [
     { bg: 'bg-violet-50',  border: 'border-violet-100 hover:border-violet-300',   iconBg: 'bg-violet-100',  iconColor: 'text-violet-700',  num: 'text-violet-100' },
 ];
 
-const RDWorksSection = ({ content }: { content: any }) => {
+const RDWorksSection = ({ content }: { content: HomeContent | null }) => {
     const { i18n } = useTranslation();
     const isAmharic = i18n.language === 'am';
 
@@ -121,7 +123,7 @@ const RDWorksSection = ({ content }: { content: any }) => {
                     viewport={{ once: true }}
                     className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"
                 >
-                    {rdWorks.map((work: any, idx: number) => {
+                    {rdWorks.map((work, idx: number) => {
                         const Icon   = ICON_MAP[work.tag] || Microscope;
                         const accent = CARD_ACCENTS[idx % CARD_ACCENTS.length];
                         return (

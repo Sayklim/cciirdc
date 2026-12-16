@@ -1,6 +1,6 @@
 import { type ServiceItem } from '../data/serviceData';
-import { API_BASE_URL } from '../lib/apiConfig';
-import { getAuthHeader } from './userService';
+import { api, getOrNull } from '../lib/apiConfig';
+import type { BackendRow } from './types';
 
 export type { ServiceItem };
 
@@ -18,7 +18,7 @@ export interface ServiceContent {
     items: ServiceItemWithMedia[];
 }
 
-const mapBackendToServiceItem = (item: any): ServiceItemWithMedia => {
+const mapBackendToServiceItem = (item: BackendRow): ServiceItemWithMedia => {
     const mapped: ServiceItemWithMedia = {
         id: item.id,
         title: item.title,
@@ -52,8 +52,10 @@ const mapBackendToServiceItem = (item: any): ServiceItemWithMedia => {
 export const serviceService = {
     getServiceContent: async (): Promise<ServiceContent> => {
         try {
-            const headerRes = await fetch(`${API_BASE_URL}/content/services_header`, { cache: 'no-store' });
-            const itemsRes = await fetch(`${API_BASE_URL}/services`, { cache: 'no-store' });
+            const [headerData, rawItemsData] = await Promise.all([
+                getOrNull<ServiceContent['header']>('/content/services_header', { cache: 'no-store' }),
+                getOrNull<BackendRow[]>('/services', { cache: 'no-store' }),
+            ]);
 
             let header = {
                 title: "Industrial Service Matrix",
@@ -62,11 +64,9 @@ export const serviceService = {
                 subtitleAm: "ብሔራዊ የኬሚካል ውህደት እና የኮንስትራክሽን ማቴሪያል የላቀ ደረጃን የሚያንቀሳቅሱ አጠቃላይ ተቋማዊ መፍትሄዎች።",
             };
 
-            if (headerRes.ok) {
-                header = await headerRes.json();
-            }
+            if (headerData) header = headerData;
 
-            const rawItems = itemsRes.ok ? await itemsRes.json() : [];
+            const rawItems = rawItemsData ?? [];
             const items = rawItems.map(mapBackendToServiceItem);
 
             return { header, items };
@@ -85,21 +85,12 @@ export const serviceService = {
     },
 
     updateServiceHeader: async (header: ServiceContent['header']): Promise<void> => {
-        await fetch(`${API_BASE_URL}/content/services_header`, {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(header)
-        });
+        await api.post('/content/services_header', header);
     },
 
     getServiceById: async (id: string): Promise<ServiceItemWithMedia | undefined> => {
-        const response = await fetch(`${API_BASE_URL}/services/${id}`);
-        if (!response.ok) return undefined;
-        const raw = await response.json();
-        return mapBackendToServiceItem(raw);
+        const raw = await getOrNull<BackendRow>(`/services/${encodeURIComponent(id)}`);
+        return raw ? mapBackendToServiceItem(raw) : undefined;
     },
 
     addService: async (service: Omit<ServiceItemWithMedia, 'id'>): Promise<ServiceItemWithMedia> => {
@@ -112,15 +103,7 @@ export const serviceService = {
             image_url: service.imageUrl,
             details_am: service.detailsAm
         };
-        const response = await fetch(`${API_BASE_URL}/services`, {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(payload)
-        });
-        if (!response.ok) throw new Error("Failed to add service");
+        await api.post('/services', payload);
         return { ...service, id };
     },
 
@@ -132,21 +115,11 @@ export const serviceService = {
             image_url: updates.imageUrl,
             details_am: updates.detailsAm
         };
-        await fetch(`${API_BASE_URL}/services/${id}`, {
-            method: 'PUT',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(payload)
-        });
+        await api.put(`/services/${id}`, payload);
     },
 
     deleteService: async (id: string): Promise<void> => {
-        await fetch(`${API_BASE_URL}/services/${id}`, {
-            method: 'DELETE',
-            headers: getAuthHeader()
-        });
+        await api.delete(`/services/${id}`);
     }
 };
 

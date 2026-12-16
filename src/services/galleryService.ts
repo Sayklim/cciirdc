@@ -1,5 +1,5 @@
-import { API_BASE_URL } from '../lib/apiConfig';
-import { getAuthHeader } from './userService';
+import { api, getOrNull } from '../lib/apiConfig';
+import type { BackendRow } from './types';
 
 export interface GalleryItem {
     id: string;
@@ -25,14 +25,14 @@ export interface GalleryContent {
     items: GalleryItem[];
 }
 
-const mapBackendToGalleryItem = (item: any): GalleryItem => ({
+const mapBackendToGalleryItem = (item: BackendRow): GalleryItem => ({
     id: item.id,
     title: item.title,
     titleAm: item.title_am || item.titleAm,
     description: item.description,
     descriptionAm: item.description_am || item.descriptionAm,
     date: item.date,
-    category: item.category,
+    category: item.category as GalleryItem['category'],
     location: item.location,
     locationAm: item.location_am || item.locationAm,
     imageUrl: item.image_url || item.imageUrl
@@ -44,8 +44,10 @@ const mapBackendToGalleryItem = (item: any): GalleryItem => ({
 export const galleryService = {
     getGalleryContent: async (): Promise<GalleryContent> => {
         try {
-            const headerRes = await fetch(`${API_BASE_URL}/content/gallery_header`, { cache: 'no-store' });
-            const itemsRes = await fetch(`${API_BASE_URL}/gallery`, { cache: 'no-store' });
+            const [headerData, rawItemsData] = await Promise.all([
+                getOrNull<GalleryContent['header']>('/content/gallery_header', { cache: 'no-store' }),
+                getOrNull<BackendRow[]>('/gallery', { cache: 'no-store' }),
+            ]);
 
             let header = {
                 title: "Industrial Visual Archive",
@@ -62,11 +64,9 @@ export const galleryService = {
                 ]
             };
 
-            if (headerRes.ok) {
-                header = await headerRes.json();
-            }
+            if (headerData) header = headerData;
 
-            const rawItems = itemsRes.ok ? await itemsRes.json() : [];
+            const rawItems = rawItemsData ?? [];
             const items = rawItems.map(mapBackendToGalleryItem);
 
             return { header, items };
@@ -86,14 +86,7 @@ export const galleryService = {
     },
 
     updateGalleryHeader: async (header: GalleryContent['header']): Promise<void> => {
-        await fetch(`${API_BASE_URL}/content/gallery_header`, {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(header)
-        });
+        await api.post('/content/gallery_header', header);
     },
 
     addGalleryItem: async (item: GalleryItem): Promise<void> => {
@@ -104,21 +97,11 @@ export const galleryService = {
             location_am: item.locationAm,
             image_url: item.imageUrl
         };
-        await fetch(`${API_BASE_URL}/gallery`, {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(payload)
-        });
+        await api.post('/gallery', payload);
     },
 
     deleteGalleryItem: async (id: string): Promise<void> => {
-        await fetch(`${API_BASE_URL}/gallery/${id}`, {
-            method: 'DELETE',
-            headers: getAuthHeader()
-        });
+        await api.delete(`/gallery/${id}`);
     },
 
     updateGalleryItem: async (id: string, item: Partial<GalleryItem>): Promise<void> => {
@@ -129,14 +112,7 @@ export const galleryService = {
             location_am: item.locationAm,
             image_url: item.imageUrl
         };
-        await fetch(`${API_BASE_URL}/gallery/${id}`, {
-            method: 'PUT',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(payload)
-        });
+        await api.put(`/gallery/${id}`, payload);
     }
 };
 

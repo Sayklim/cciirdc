@@ -1,3 +1,5 @@
+import type { HomeContent } from '../services/homeService';
+import type { NewsItem } from '../data/newsData';
 import { useState, useEffect } from 'react';
 import { newsService } from '../services/newsService';
 import { homeService } from '../services/homeService';
@@ -10,8 +12,8 @@ import PartnerAlliance from '../components/home/PartnerAlliance';
 import FeedbackSection from '../components/home/FeedbackSection';
 
 const Home = () => {
-    const [allNews, setAllNews] = useState<any[] | null>(null);
-    const [homeContent, setHomeContent] = useState<any>(null);
+    const [allNews, setAllNews] = useState<NewsItem[] | null>(null);
+    const [homeContent, setHomeContent] = useState<HomeContent | null>(null);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {

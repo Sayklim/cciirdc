@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import { Upload, X, Image as ImageIcon, CheckCircle2 } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -16,13 +16,8 @@ interface ImageUploadProps {
 
 const ImageUpload = ({ value, onChange, label, className }: ImageUploadProps) => {
     const [isDragging, setIsDragging] = useState(false);
-    const [preview, setPreview] = useState<string | null>(value || null);
+    const preview = value || null; // the parent owns the value
     const fileInputRef = useRef<HTMLInputElement>(null);
-
-    // Sync external value changes (e.g., when editing different items)
-    useEffect(() => {
-        setPreview(value || null);
-    }, [value]);
 
     const handleFile = (file: File) => {
         if (!file.type.startsWith('image/')) {
@@ -39,7 +34,6 @@ const ImageUpload = ({ value, onChange, label, className }: ImageUploadProps) =>
         const reader = new FileReader();
         reader.onload = (e) => {
             const result = e.target?.result as string;
-            setPreview(result);
             onChange(result);
         };
         reader.readAsDataURL(file);
@@ -54,7 +48,6 @@ const ImageUpload = ({ value, onChange, label, className }: ImageUploadProps) =>
 
     const handleClear = (e: React.MouseEvent) => {
         e.stopPropagation();
-        setPreview(null);
         onChange('');
         if (fileInputRef.current) fileInputRef.current.value = '';
     };

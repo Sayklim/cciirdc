@@ -205,7 +205,7 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             {['EN', 'AM'].map(l => (
                                 <button
                                     key={l}
-                                    onClick={() => setActiveLangTab(l as any)}
+                                    onClick={() => setActiveLangTab(l as typeof activeLangTab)}
                                     className={`px-5 py-2 rounded-lg text-[9px] font-black transition-all ${activeLangTab === l ? 'bg-blue-600 text-white shadow-md' : 'text-gray-400 hover:text-gray-600'}`}
                                 >
                                     {l}
@@ -396,7 +396,7 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             {['EN', 'AM'].map(l => (
                                                 <button
                                                     key={l}
-                                                    onClick={() => setActiveLangTab(l as any)}
+                                                    onClick={() => setActiveLangTab(l as typeof activeLangTab)}
                                                     className={`px-6 py-2.5 rounded-xl text-[10px] font-black transition-all ${activeLangTab === l ? 'bg-white text-[#111111] shadow-xl' : 'text-white/40 hover:text-white'}`}
                                                 >
                                                     {l}
@@ -443,7 +443,7 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             <div className="relative">
                                                 <select
                                                     value={formData.category}
-                                                    onChange={(e) => setFormData({ ...formData, category: e.target.value as any })}
+                                                    onChange={(e) => setFormData({ ...formData, category: e.target.value as GalleryItem['category'] })}
                                                     className="w-full bg-gray-50 border border-gray-100 rounded-[1.5rem] px-8 py-5 text-sm font-black text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none transition-all appearance-none font-technical"
                                                 >
                                                     {(content.header.categories || []).map(t => (

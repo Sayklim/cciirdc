@@ -31,7 +31,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
         }
     };
 
-    const handleChange = (field: keyof FooterContent, value: string) => {
+    const handleChange = <K extends keyof FooterContent>(field: K, value: FooterContent[K]) => {
         if (!content) return;
         setContent({ ...content, [field]: value });
     };
@@ -249,7 +249,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 <button
                                     onClick={() => {
                                         const newLinks = [...(content.externalLinks || []), { title: 'New Link', titleAm: 'አዲስ ሊንክ', url: 'https://' }];
-                                        handleChange('externalLinks', newLinks as any);
+                                        handleChange('externalLinks', newLinks);
                                     }}
                                     className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-xl text-[9px] font-black tracking-widest uppercase hover:bg-blue-700 transition-all shadow-md shadow-blue-600/20"
                                 >
@@ -271,7 +271,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                     const newLinks = [...content.externalLinks];
                                                     if (isAm) newLinks[index].titleAm = e.target.value;
                                                     else newLinks[index].title = e.target.value;
-                                                    handleChange('externalLinks', newLinks as any);
+                                                    handleChange('externalLinks', newLinks);
                                                 }}
                                                 className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-xs font-semibold text-[#111111] focus:ring-2 focus:ring-blue-600/20 outline-none transition-all ${isAm ? 'Amharic-font' : ''}`}
                                             />
@@ -284,7 +284,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                 onChange={(e) => {
                                                     const newLinks = [...content.externalLinks];
                                                     newLinks[index].url = e.target.value;
-                                                    handleChange('externalLinks', newLinks as any);
+                                                    handleChange('externalLinks', newLinks);
                                                 }}
                                                 className="w-full bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-xs text-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition-all"
                                             />
@@ -294,7 +294,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         <button
                                             onClick={() => {
                                                 const newLinks = content.externalLinks.filter((_, i) => i !== index);
-                                                handleChange('externalLinks', newLinks as any);
+                                                handleChange('externalLinks', newLinks);
                                             }}
                                             className="h-9 w-9 mt-6 bg-red-50 text-red-400 hover:bg-red-500 hover:text-white rounded-xl flex items-center justify-center transition-all flex-shrink-0"
                                         >
@@ -345,7 +345,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             <button
                                 onClick={() => {
                                     const newPillars = [...(content.footerPillars || []), { en: 'New Pillar', am: 'አዲስ ምድብ' }];
-                                    handleChange('footerPillars', newPillars as any);
+                                    handleChange('footerPillars', newPillars);
                                 }}
                                 className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-xl text-[9px] font-black tracking-widest uppercase hover:bg-blue-700 transition-all shadow-md shadow-blue-600/20"
                             >
@@ -362,7 +362,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             onChange={(e) => {
                                                 const newPillars = [...content.footerPillars];
                                                 newPillars[index].en = e.target.value;
-                                                handleChange('footerPillars', newPillars as any);
+                                                handleChange('footerPillars', newPillars);
                                             }}
                                             className="w-full bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-xs font-semibold text-[#111111] outline-none"
                                             placeholder="EN Label"
@@ -373,7 +373,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             onChange={(e) => {
                                                 const newPillars = [...content.footerPillars];
                                                 newPillars[index].am = e.target.value;
-                                                handleChange('footerPillars', newPillars as any);
+                                                handleChange('footerPillars', newPillars);
                                             }}
                                             className="w-full bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-xs font-semibold text-[#111111] Amharic-font outline-none"
                                             placeholder="AM Label"
@@ -382,7 +382,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     <button
                                         onClick={() => {
                                             const newPillars = content.footerPillars.filter((_, i) => i !== index);
-                                            handleChange('footerPillars', newPillars as any);
+                                            handleChange('footerPillars', newPillars);
                                         }}
                                         className="h-9 w-9 bg-red-50 text-red-400 hover:bg-red-500 hover:text-white rounded-xl flex items-center justify-center transition-all flex-shrink-0"
                                     >

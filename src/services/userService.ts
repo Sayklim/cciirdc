@@ -19,7 +19,8 @@ export interface AuthSession {
 
 
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
-const SESSION_KEY = 'etidi_session';
+const SESSION_KEY = 'cciirdc_session';
+const LEGACY_SESSION_KEY = 'etidi_session'; // pre-rename key; removed on first load so old tokens are not left behind
 
 export function getAuthHeader(): { Authorization: string } {
     const raw = localStorage.getItem(SESSION_KEY);
@@ -64,9 +65,11 @@ class UserService {
 
     logout() {
         localStorage.removeItem(this.SESSION_KEY);
+        localStorage.removeItem(LEGACY_SESSION_KEY);
     }
 
     getCurrentUser(): User | null {
+        localStorage.removeItem(LEGACY_SESSION_KEY);
         const raw = localStorage.getItem(this.SESSION_KEY);
         if (!raw) return null;
         try {

@@ -34,6 +34,8 @@ const CommandPalette = () => {
         const handleKeyDown = (e: KeyboardEvent) => {
             if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
                 e.preventDefault();
+                setQuery('');
+                setSelectedIndex(0);
                 setIsOpen(prev => !prev);
             }
             if (e.key === 'Escape') setIsOpen(false);
@@ -45,9 +47,8 @@ const CommandPalette = () => {
 
     useEffect(() => {
         if (isOpen) {
-            setQuery('');
-            setSelectedIndex(0);
-            setTimeout(() => inputRef.current?.focus(), 100);
+            const timer = setTimeout(() => inputRef.current?.focus(), 100);
+            return () => clearTimeout(timer);
         }
     }, [isOpen]);
 

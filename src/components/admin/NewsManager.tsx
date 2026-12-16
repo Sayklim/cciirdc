@@ -189,7 +189,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 {['EN', 'AM'].map(l => (
                                     <button
                                         key={l}
-                                        onClick={() => setActiveLangTab(l as any)}
+                                        onClick={() => setActiveLangTab(l as typeof activeLangTab)}
                                         className={`px-5 py-2 rounded-lg text-[9px] font-black transition-all ${activeLangTab === l ? 'bg-blue-600 text-white' : 'text-gray-400 hover:text-gray-600'}`}
                                     >
                                         {l}
@@ -284,7 +284,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         {['EN', 'AM'].map(l => (
                                             <button
                                                 key={l}
-                                                onClick={() => setActiveLangTab(l as any)}
+                                                onClick={() => setActiveLangTab(l as typeof activeLangTab)}
                                                 className={`px-4 py-1.5 rounded-lg text-[10px] font-black transition-all ${activeLangTab === l ? 'bg-blue-600 text-white shadow-md' : 'text-gray-400 hover:text-[#111111]'}`}
                                             >
                                                 {l}

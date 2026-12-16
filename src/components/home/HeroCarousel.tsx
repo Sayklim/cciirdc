@@ -1,3 +1,5 @@
+import type { LucideIcon } from 'lucide-react';
+import type { HomeContent } from '../../services/homeService';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -12,7 +14,7 @@ function cn(...inputs: ClassValue[]) {
 }
 
 
-const HeroCarousel = ({ content }: { content: any }) => {
+const HeroCarousel = ({ content }: { content: HomeContent | null }) => {
     const { t, i18n } = useTranslation();
     const [currentSlide, setCurrentSlide] = useState(0);
     const isAmharic = i18n.language === 'am';
@@ -35,7 +37,7 @@ const HeroCarousel = ({ content }: { content: any }) => {
         { en: 'Quality Standards',       am: 'የጥራት ደረጃዎች',       iconType: 'TrendingUp'   },
     ];
 
-    const iconMap: any = {
+    const iconMap: Record<string, LucideIcon> = {
         FlaskConical, Microscope, BookOpen, TrendingUp, ArrowRight
     };
 
@@ -187,7 +189,7 @@ const HeroCarousel = ({ content }: { content: any }) => {
                         transition={{ delay: 0.5, duration: 0.8 }}
                         className="flex flex-wrap justify-center gap-3"
                     >
-                        {heroPillars.map((p: any, i: number) => {
+                        {heroPillars.map((p, i: number) => {
                             const Icon = iconMap[p.iconType] || iconMap.FlaskConical;
                             return (
                                 <motion.div
@@ -212,7 +214,7 @@ const HeroCarousel = ({ content }: { content: any }) => {
             {/* ── Slide indicators ── */}
             <div className="absolute bottom-10 left-0 right-0 z-10">
                 <div className="flex items-center justify-center gap-3">
-                    {slides.map((_: any, i: number) => (
+                    {slides.map((_, i: number) => (
                         <button
                             key={i}
                             onClick={() => setCurrentSlide(i)}

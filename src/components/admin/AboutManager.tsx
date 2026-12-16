@@ -53,7 +53,7 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
         setContent({ ...content, sectionMeta: { ...content.sectionMeta, [field]: value } });
     };
 
-    const updateHeader = (field: string, value: any) => {
+    const updateHeader = (field: string, value: unknown) => {
         if (!content) return;
         setContent({ ...content, header: { ...content.header, [field]: value } });
     };
@@ -66,7 +66,7 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
         });
     };
 
-    const updateStrategic = (field: string, value: any) => {
+    const updateStrategic = (field: string, value: unknown) => {
         if (!content) return;
         setContent({ ...content, strategicPillar: { ...content.strategicPillar, [field]: value } });
     };
@@ -165,7 +165,7 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                 {TABS.map((tab) => (
                     <button
                         key={tab.id}
-                        onClick={() => setActiveSection(tab.id as any)}
+                        onClick={() => setActiveSection(tab.id as typeof activeSection)}
                         className={`px-5 py-2 rounded-2xl text-[10px] font-black tracking-widest transition-all uppercase ${activeSection === tab.id ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'bg-gray-100 text-gray-400 hover:text-gray-600'}`}
                     >
                         {tab.label}

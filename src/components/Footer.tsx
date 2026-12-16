@@ -139,7 +139,7 @@ const Footer = () => {
                                 {content ? (isAmharic ? content.externalLinksHeadAm : content.externalLinksHead) : (isAmharic ? 'ውጫዊ አገናኞች' : 'External Links')}
                             </h3>
                             <ul className="space-y-4">
-                                {(content?.externalLinks || []).map((link: any, i: number) => (
+                                {(content?.externalLinks || []).map((link, i: number) => (
                                     <li key={`ext-${i}`}>
                                         <a
                                             href={link.url}

@@ -1,3 +1,4 @@
+import type { HomeContent } from '../../services/homeService';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -11,7 +12,7 @@ function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));
 }
 
-const FeedbackSection = ({ content }: { content: any }) => {
+const FeedbackSection = ({ content }: { content: HomeContent['feedback'] | undefined }) => {
     const { i18n } = useTranslation();
     const isAmharic = i18n.language === 'am';
 

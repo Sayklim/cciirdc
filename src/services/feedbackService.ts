@@ -1,5 +1,4 @@
-import { API_BASE_URL } from '../lib/apiConfig';
-import { getAuthHeader } from './userService';
+import { api } from '../lib/apiConfig';
 
 export interface Feedback {
     id: string;
@@ -12,25 +11,16 @@ export interface Feedback {
 
 export const feedbackService = {
     getAllFeedback: async (): Promise<Feedback[]> => {
-        const response = await fetch(`${API_BASE_URL}/feedback`, {
-            headers: getAuthHeader()
-        });
-        if (!response.ok) return [];
-        return await response.json();
+        try {
+            return (await api.get<Feedback[]>('/feedback')).data;
+        } catch {
+            return [];
+        }
     },
     submitFeedback: async (feedback: Feedback): Promise<void> => {
-        const response = await fetch(`${API_BASE_URL}/feedback`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(feedback)
-        });
-        if (!response.ok) throw new Error('Failed to submit feedback');
+        await api.post('/feedback', feedback);
     },
     deleteFeedback: async (id: string): Promise<void> => {
-        const response = await fetch(`${API_BASE_URL}/feedback/${id}`, {
-            method: 'DELETE',
-            headers: getAuthHeader()
-        });
-        if (!response.ok) throw new Error('Failed to delete feedback');
+        await api.delete(`/feedback/${id}`);
     }
 };

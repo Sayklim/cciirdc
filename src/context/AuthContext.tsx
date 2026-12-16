@@ -12,15 +12,9 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-    const [user, setUser] = useState<User | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
-
-    // On mount: validate any existing session
-    useEffect(() => {
-        const existingUser = userService.getCurrentUser();
-        setUser(existingUser);
-        setIsLoading(false);
-    }, []);
+    // Read (and validate expiry of) any stored session synchronously on first render
+    const [user, setUser] = useState<User | null>(() => userService.getCurrentUser());
+    const isLoading = false;
 
     // Auto-check for session expiry every minute
     useEffect(() => {

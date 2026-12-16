@@ -11,7 +11,7 @@ function cn(...inputs: ClassValue[]) {
 }
 
 interface EthiopiaTamritProps {
-    content: {
+    content: undefined | {
         title: string; titleAm: string;
         subtitle: string; subtitleAm: string;
         description: string; descriptionAm: string;

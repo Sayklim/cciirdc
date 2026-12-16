@@ -78,7 +78,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             if (editingItem) {
                 await serviceService.updateService(editingItem.id, formData);
             } else {
-                await serviceService.addService(formData as any);
+                await serviceService.addService(formData as Omit<ServiceItemWithMedia, 'id'>);
             }
             const updatedContent = await serviceService.getServiceContent();
             setContent(updatedContent);
@@ -175,7 +175,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 {['EN', 'AM'].map(l => (
                                     <button
                                         key={l}
-                                        onClick={() => setActiveLangTab(l as any)}
+                                        onClick={() => setActiveLangTab(l as typeof activeLangTab)}
                                         className={`px-6 py-2 rounded-lg text-[10px] font-black transition-all ${activeLangTab === l ? 'bg-[#111111] text-white' : 'text-slate-400 hover:text-slate-600'}`}
                                     >
                                         {l}
@@ -297,7 +297,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             {['EN', 'AM'].map(l => (
                                                 <button
                                                     key={l}
-                                                    onClick={() => setActiveLangTab(l as any)}
+                                                    onClick={() => setActiveLangTab(l as typeof activeLangTab)}
                                                     className={`px-8 py-3 rounded-xl text-[10px] font-black transition-all ${activeLangTab === l ? 'bg-[#c5a059] text-[#0a0a0a] shadow-xl' : 'text-white/30 hover:text-white/60'}`}
                                                 >
                                                     {l}

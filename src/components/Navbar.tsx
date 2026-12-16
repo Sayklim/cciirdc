@@ -16,10 +16,13 @@ const Navbar = () => {
     const { t, i18n } = useTranslation();
     const isAmharic = i18n.language === 'am';
     const { user } = useAuth();
-    const [isOpen, setIsOpen] = useState(false);
+    // The mobile menu is open only for the page it was opened on, so navigating closes it
+    const [openPath, setOpenPath] = useState<string | null>(null);
     const [scrolled, setScrolled] = useState(false);
     const [brand, setBrand] = useState<BrandContent | null>(null);
     const location = useLocation();
+    const isOpen = openPath === location.pathname;
+    const setIsOpen = (open: boolean) => setOpenPath(open ? location.pathname : null);
 
     useEffect(() => {
         brandService.getBrandContent().then(setBrand);
@@ -30,8 +33,6 @@ const Navbar = () => {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
-
-    useEffect(() => { setIsOpen(false); }, [location.pathname]);
 
     const toggleLanguage = () => {
         const newLang = i18n.language === 'en' ? 'am' : 'en';

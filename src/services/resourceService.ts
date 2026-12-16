@@ -1,6 +1,6 @@
 import { type ResourceItem } from '../data/resourceData';
-import { API_BASE_URL } from '../lib/apiConfig';
-import { getAuthHeader } from './userService';
+import { api, getOrNull } from '../lib/apiConfig';
+import type { BackendRow } from './types';
 
 export type { ResourceItem };
 
@@ -14,7 +14,7 @@ export interface ResourceContent {
     items: ResourceItem[];
 }
 
-const mapBackendToResource = (item: any): ResourceItem => ({
+const mapBackendToResource = (item: BackendRow): ResourceItem => ({
     id: item.id,
     title: item.title,
     titleAm: item.title_am || item.titleAm,
@@ -30,8 +30,10 @@ const mapBackendToResource = (item: any): ResourceItem => ({
 export const resourceService = {
     getResourceContent: async (): Promise<ResourceContent> => {
         try {
-            const headerRes = await fetch(`${API_BASE_URL}/content/resources_header`, { cache: 'no-store' });
-            const itemsRes = await fetch(`${API_BASE_URL}/resources`, { cache: 'no-store' });
+            const [headerData, rawItemsData] = await Promise.all([
+                getOrNull<ResourceContent['header']>('/content/resources_header', { cache: 'no-store' }),
+                getOrNull<BackendRow[]>('/resources', { cache: 'no-store' }),
+            ]);
 
             let header = {
                 title: "Industrial Knowledge Archive",
@@ -40,11 +42,9 @@ export const resourceService = {
                 subtitleAm: "የኬሚካል ደህንነት ደረጃዎችን፣ የኮንስትራክሽን ማቴሪያል መለኪያዎችን እና የዘርፉን የፖሊሲ ሰነዶች ከማዕከላዊ ማከማቻው ያግኙ።",
             };
 
-            if (headerRes.ok) {
-                header = await headerRes.json();
-            }
+            if (headerData) header = headerData;
 
-            const rawItems = itemsRes.ok ? await itemsRes.json() : [];
+            const rawItems = rawItemsData ?? [];
             const items = rawItems.map(mapBackendToResource);
 
             return { header, items };
@@ -63,14 +63,7 @@ export const resourceService = {
     },
 
     updateResourceHeader: async (header: ResourceContent['header']): Promise<void> => {
-        await fetch(`${API_BASE_URL}/content/resources_header`, {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(header)
-        });
+        await api.post('/content/resources_header', header);
     },
 
     addResource: async (resource: Omit<ResourceItem, 'id'>): Promise<ResourceItem> => {
@@ -80,15 +73,7 @@ export const resourceService = {
             id,
             title_am: resource.titleAm
         };
-        const response = await fetch(`${API_BASE_URL}/resources`, {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(payload)
-        });
-        if (!response.ok) throw new Error("Failed to add resource");
+        await api.post('/resources', payload);
         return { ...resource, id };
     },
 
@@ -97,21 +82,11 @@ export const resourceService = {
             ...updates,
             title_am: updates.titleAm
         };
-        await fetch(`${API_BASE_URL}/resources/${id}`, {
-            method: 'PUT',
-            headers: { 
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(payload)
-        });
+        await api.put(`/resources/${id}`, payload);
     },
 
     deleteResource: async (id: string): Promise<void> => {
-        await fetch(`${API_BASE_URL}/resources/${id}`, {
-            method: 'DELETE',
-            headers: getAuthHeader()
-        });
+        await api.delete(`/resources/${id}`);
     }
 };
 

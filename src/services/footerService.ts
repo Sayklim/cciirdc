@@ -1,5 +1,4 @@
-import { API_BASE_URL } from '../lib/apiConfig';
-import { getAuthHeader } from './userService';
+import { api } from '../lib/apiConfig';
 
 export interface ExternalLink {
     title: string;
@@ -38,10 +37,7 @@ export interface FooterContent {
 export const footerService = {
     getFooterContent: async (): Promise<FooterContent> => {
         try {
-            const response = await fetch(`${API_BASE_URL}/content/footer_content`, { cache: 'no-store' });
-            if (response.ok) {
-                return await response.json();
-            }
+            return (await api.get<FooterContent>('/content/footer_content', { cache: 'no-store' })).data;
         } catch (error) {
             console.error("Failed to fetch footer content", error);
         }
@@ -85,13 +81,6 @@ export const footerService = {
     },
 
     updateFooterContent: async (content: FooterContent): Promise<void> => {
-        await fetch(`${API_BASE_URL}/content/footer_content`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                ...getAuthHeader()
-            },
-            body: JSON.stringify(content)
-        });
+        await api.post('/content/footer_content', content);
     }
 };
