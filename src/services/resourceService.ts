@@ -1,6 +1,6 @@
 import { type ResourceItem } from '../data/resourceData';
 import { api, getOrNull } from '../lib/apiConfig';
-import type { BackendRow } from './types';
+import { listUrl, type BackendRow, type ContentStatus, type ListOptions } from './types';
 
 export type { ResourceItem };
 
@@ -21,18 +21,19 @@ const mapBackendToResource = (item: BackendRow): ResourceItem => ({
     type: item.type,
     size: item.size,
     date: item.date,
-    url: item.url
+    url: item.url,
+    status: item.status as ContentStatus | undefined
 });
 
 /**
  * Service to handle institutional document and software resource data with MySQL backend.
  */
 export const resourceService = {
-    getResourceContent: async (): Promise<ResourceContent> => {
+    getResourceContent: async (options: ListOptions = {}): Promise<ResourceContent> => {
         try {
             const [headerData, rawItemsData] = await Promise.all([
                 getOrNull<ResourceContent['header']>('/content/resources_header'),
-                getOrNull<BackendRow[]>('/resources'),
+                getOrNull<BackendRow[]>(listUrl('/resources', options)),
             ]);
 
             let header = {

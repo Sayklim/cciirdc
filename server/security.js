@@ -55,6 +55,11 @@ const loginIpLimiter = rateLimit({
     ...limiterBase, windowMs: 15 * 60 * 1000, limit: 50, skipSuccessfulRequests: true,
     message: tooMany('Too many login attempts. Try again later.'),
 });
+// 10 wrong codes / 15 min per IP (successful requests are not counted)
+const mfaLimiter = rateLimit({
+    ...limiterBase, windowMs: 15 * 60 * 1000, limit: 10, skipSuccessfulRequests: true,
+    message: tooMany('Too many attempts. Try again later.'),
+});
 const feedbackLimiter = rateLimit({
     ...limiterBase, windowMs: 10 * 60 * 1000, limit: 5,
     message: tooMany('Too many submissions. Please try again later.'),
@@ -93,6 +98,6 @@ function errorMiddleware(err, req, res, next) {
 }
 
 module.exports = {
-    securityHeaders, corsMiddleware, loginLimiter, loginIpLimiter,
+    securityHeaders, corsMiddleware, loginLimiter, loginIpLimiter, mfaLimiter,
     feedbackLimiter, contactLimiter, uploadLimiter, apiLimiter, handleError, errorMiddleware,
 };

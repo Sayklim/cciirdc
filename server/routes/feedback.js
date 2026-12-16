@@ -3,6 +3,7 @@ const pool = require('../db');
 const V = require('../validators');
 const { authenticateToken, authorizeRoles } = require('../middleware/auth');
 const { feedbackLimiter, handleError } = require('../security');
+const { audit } = require('../audit');
 const { badRequest, notFound, n } = require('./http');
 
 const router = express.Router();
@@ -31,6 +32,7 @@ router.delete('/:id', authenticateToken, authorizeRoles('admin'), async (req, re
     try {
         const [result] = await pool.query('DELETE FROM feedback WHERE id = ?', [req.params.id]);
         if (result.affectedRows === 0) return notFound(res, 'Feedback');
+        await audit(req, 'feedback.delete', 'feedback', req.params.id);
         res.json({ message: 'Feedback deleted' });
     } catch (error) { handleError(res, error, 'feedback delete'); }
 });

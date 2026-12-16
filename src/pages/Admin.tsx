@@ -18,6 +18,10 @@ import GalleryManager from '../components/admin/GalleryManager';
 import UserManager from '../components/admin/UserManager';
 import FeedbackManager from '../components/admin/FeedbackManager';
 import MessagesManager from '../components/admin/MessagesManager';
+import WorkflowManager from '../components/admin/WorkflowManager';
+import MediaLibrary from '../components/admin/MediaLibrary';
+import AuditLog from '../components/admin/AuditLog';
+import Alert from '../components/ui/Alert';
 import SecuritySettings from '../components/admin/SecuritySettings';
 import FooterManager from '../components/admin/FooterManager';
 import { useAuth } from '../context/AuthContext';
@@ -39,9 +43,11 @@ const ROLE_COLOR: Record<string, string> = {
 };
 
 const Admin = () => {
-    const { user, logout } = useAuth();
+    const { user, logout, mfaEnrollmentRequired } = useAuth();
     const navigate = useNavigate();
-    const [activeTab, setActiveTab] = useState('overview');
+    const [chosenTab, setActiveTab] = useState('overview');
+    // Until an administrator has set up two-factor authentication (when required), only that screen is available
+    const activeTab = mfaEnrollmentRequired ? 'security' : chosenTab;
 
     const handleLogout = () => {
         logout();
@@ -55,8 +61,8 @@ const Admin = () => {
             try {
                 const [users, newsRes, resourceRes, feedbackRes] = await Promise.all([
                     userService.getUsers(),
-                    newsService.getAllNews({ summary: true }),
-                    resourceService.getResourceContent(),
+                    newsService.getAllNews({ summary: true, admin: true }),
+                    resourceService.getResourceContent({ admin: true }),
                     feedbackService.getAllFeedback()
                 ]);
                 setCounts({
@@ -119,12 +125,15 @@ const Admin = () => {
                 { id: 'services', icon: <Settings className="h-4 w-4" />, label: 'Service Matrix', roles: ['admin', 'editor', 'guest'] },
                 { id: 'gallery', icon: <Camera className="h-4 w-4" />, label: 'Visual Archive', roles: ['admin', 'editor', 'guest'] },
                 { id: 'footer', icon: <Globe className="h-4 w-4" />, label: 'Global Footer', roles: ['admin', 'guest'] },
+                { id: 'workflow', icon: <Activity className="h-4 w-4" />, label: 'Review & Trash', roles: ['admin', 'editor'] },
+                { id: 'media', icon: <Camera className="h-4 w-4" />, label: 'Media Library', roles: ['admin', 'editor'] },
             ],
         },
         {
             label: 'System Governance',
             items: [
                 { id: 'users', icon: <Shield className="h-4 w-4" />, label: 'User Control', roles: ['admin'] },
+                { id: 'audit', icon: <Lock className="h-4 w-4" />, label: 'Activity Log', roles: ['admin'] },
                 { id: 'messages', icon: <Mail className="h-4 w-4" />, label: 'Messages', roles: ['admin', 'editor'] },
                 { id: 'feedback', icon: <Activity className="h-4 w-4" />, label: 'Feedback Inbox', roles: ['admin'] },
                 { id: 'security', icon: <Lock className="h-4 w-4" />, label: 'Access Security', roles: ['admin', 'editor', 'guest'] },
@@ -266,6 +275,7 @@ const Admin = () => {
                             exit={{ opacity: 0, y: -15 }}
                             transition={{ duration: 0.3 }}
                         >
+                            {mfaEnrollmentRequired && <Alert tone="error" className="mb-6">Administrators must turn on two-factor authentication before they can continue.</Alert>}
                             {activeTab === 'overview' ? (
                                 <div className="space-y-12">
                                     {/* Quick Stats */}
@@ -359,6 +369,12 @@ const Admin = () => {
                                 <GalleryManager readOnly={false} />
                             ) : activeTab === 'users' ? (
                                 <UserManager />
+                            ) : activeTab === 'workflow' ? (
+                                <WorkflowManager />
+                            ) : activeTab === 'media' ? (
+                                <MediaLibrary />
+                            ) : activeTab === 'audit' ? (
+                                <AuditLog />
                             ) : activeTab === 'messages' ? (
                                 <MessagesManager />
                             ) : activeTab === 'feedback' ? (

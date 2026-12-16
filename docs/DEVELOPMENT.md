@@ -23,6 +23,9 @@ server/
   schema.sql             table definitions (no seed data)
   create_admin.js        creates or resets an administrator from environment variables
   seo.js                 robots.txt, sitemap.xml and per-page <head> data (title, canonical, hreflang, JSON-LD)
+  permissions.js         who may do what (one table); the server and the admin UI both use it
+  audit.js / revisions.js  activity log and per-item version history
+  mfa.js                 TOTP two-factor authentication, recovery codes, secret encryption
   media.js               file-type detection by content (magic bytes); allowed upload formats
   routes/uploads.js      authenticated uploads (stored in UPLOAD_DIR, served at /uploads)
   migrations/            forward-only migrations applied at startup (.sql or .js exporting up(pool))
@@ -50,7 +53,9 @@ Never store file contents in the database. Admin screens upload through `POST /a
 - **Content keys:** a new `site_content` key must be added to `CONTENT_KEYS` with the roles allowed to write it.
 - **Frontend:** call the API only through `api` / `getOrNull`; keep `any` out (lint enforces it); keep AM and EN translation keys identical.
 - **Security:** never commit `.env`, dumps or archives; `JWT_SECRET` must be 32+ characters; every new write route needs a role check and a test in `server/tests/api.test.js`.
-- **Roles:** `admin` all; `editor` news/services/gallery/resources and the four `*_header` content keys; `guest` read only.
+- **Roles and permissions:** see `server/permissions.js` (doc 31 has the table). Check permissions with `requirePermission('...')`, never with ad-hoc role lists, and add the permission to the table first.
+- **Content workflow:** items are `draft` -> `in_review` -> `published`; only published, non-deleted items are public (`?scope=admin` / `?scope=trash` are staff views). Every write goes through `routes/crud.js`, which records a version and an audit entry. Admin forms include `ContentWorkflowPanel`.
+- **Every sensitive action must call `audit(req, 'area.action', entity, id)`.**
 
 ## Environment
 See `server/.env.example`. Required: DB settings and `JWT_SECRET`. Set `NODE_ENV=production` on the host (enables HSTS and upgrade-insecure-requests).

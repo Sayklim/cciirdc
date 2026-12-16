@@ -40,6 +40,11 @@ async function migrateMedia(pool, { apply = false, uploadDir, log = () => {} } =
             if (crypto.createHash('sha256').update(back).digest('hex') !== hash) {
                 throw new Error(`verification failed for ${name}`);
             }
+            // List it in the media library (best effort: the table exists after migration 003)
+            try {
+                await pool.query('INSERT IGNORE INTO media (id, url, original_name, mime, kind, size, uploaded_by) VALUES (?, ?, ?, ?, ?, ?, ?)',
+                    [`MED-${hash.slice(0, 32)}`, `/uploads/${name}`, name, info.mime, info.kind, buf.length, 'migration']);
+            } catch { /* media table not available yet */ }
         }
         stats.replaced++;
         return `/uploads/${name}`;

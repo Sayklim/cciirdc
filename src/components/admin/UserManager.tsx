@@ -7,6 +7,7 @@ import {
     UserPlus, Users, Key, Mail
 } from 'lucide-react';
 import { userService, type User, type UserRole } from '../../services/userService';
+import { securityService } from '../../services/securityService';
 
 const UserManager = () => {
     const [users, setUsers] = useState<User[]>([]);
@@ -66,6 +67,15 @@ const UserManager = () => {
         } finally {
             setIsSaving(false);
         }
+    };
+
+    const resetMfa = async (u: User) => {
+        if (!confirm(`Turn off two-factor authentication for ${u.username} and sign them out? They will set it up again.`)) return;
+        try {
+            await securityService.resetUserMfa(u.id);
+            setUsers(await userService.getUsers());
+            toast.success('Two-factor authentication reset');
+        } catch (error) { toast.error(error instanceof Error ? error.message : 'Could not reset'); }
     };
 
     const handleDelete = async (id: string) => {
@@ -146,6 +156,10 @@ const UserManager = () => {
                                     }`}>
                                     <Shield className="h-3 w-3 mr-2" /> {user.role}
                                 </div>
+                                <p className="mt-2 flex items-center gap-2 text-xs text-slate-700">
+                                    <span className={`rounded-full border px-2 py-0.5 font-semibold ${user.mfaEnabled ? 'border-emerald-300 bg-emerald-100 text-emerald-900' : 'border-slate-300 bg-slate-100 text-slate-800'}`}>{user.mfaEnabled ? 'Two-factor on' : 'Two-factor off'}</span>
+                                    {user.mfaEnabled && <button type="button" onClick={() => resetMfa(user)} className="min-h-8 font-semibold text-emerald-800 underline">Reset</button>}
+                                </p>
                             </div>
                             <div className="flex items-center text-[12px] font-bold text-gray-500 pt-6 border-t border-gray-50 uppercase tracking-widest italic opacity-80">
                                 <Mail className="h-3.5 w-3.5 mr-3 text-gray-300" /> {user.email}

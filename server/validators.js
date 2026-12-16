@@ -13,9 +13,10 @@ const pick = (o, ...keys) => {
 };
 
 const idField = z.string().regex(ID_RE, 'Invalid id').optional();
+const statusField = z.enum(['draft', 'in_review', 'published']).optional();
 
 const newsSchema = z.object({
-    id: idField,
+    id: idField, status: statusField,
     title: str(500).min(1),
     titleAm: optStr(500), description: optStr(5000), descriptionAm: optStr(5000),
     content: optStr(2_000_000), contentAm: optStr(2_000_000),
@@ -24,7 +25,7 @@ const newsSchema = z.object({
 });
 
 const serviceSchema = z.object({
-    id: idField,
+    id: idField, status: statusField,
     title: str(500).min(1),
     titleAm: optStr(500), description: optStr(5000), descriptionAm: optStr(5000),
     category: optStr(100), tag: optStr(50), imageUrl: optStr(IMAGE_MAX),
@@ -32,7 +33,7 @@ const serviceSchema = z.object({
 });
 
 const gallerySchema = z.object({
-    id: idField,
+    id: idField, status: statusField,
     title: str(500).min(1),
     titleAm: optStr(500), description: optStr(5000), descriptionAm: optStr(5000),
     date: optStr(50), category: optStr(50),
@@ -40,7 +41,7 @@ const gallerySchema = z.object({
 });
 
 const resourceSchema = z.object({
-    id: idField,
+    id: idField, status: statusField,
     title: str(500).min(1),
     title_am: optStr(500), type: optStr(50), size: optStr(20), date: optStr(50),
     url: optStr(IMAGE_MAX),
@@ -58,6 +59,8 @@ const contactSchema = z.object({
     organization: optStr(255), jobTitle: optStr(255), subject: optStr(255),
     message: z.string().trim().min(5).max(5000),
 });
+
+const mediaSchema = z.object({ altEn: optStr(500), altAm: optStr(500) });
 
 const loginSchema = z.object({
     username: str(100).min(1),
@@ -127,6 +130,6 @@ const CONTENT_KEYS = {
 module.exports = {
     validate, checkPassword, newId, CONTENT_KEYS,
     newsSchema, serviceSchema, gallerySchema, resourceSchema, feedbackSchema,
-    loginSchema, contactSchema, userCreateSchema, userUpdateSchema,
+    loginSchema, mediaSchema, contactSchema, userCreateSchema, userUpdateSchema,
     normalizeNews, normalizeService, normalizeGallery,
 };

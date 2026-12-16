@@ -6,6 +6,7 @@ export interface ResourceItem {
     size: string;
     date: string;
     url: string;
+    status?: import('../services/types').ContentStatus;
 }
 
 export const initialResources: ResourceItem[] = [

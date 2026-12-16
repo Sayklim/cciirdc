@@ -1,6 +1,6 @@
 import { type NewsItem } from '../data/newsData';
 import { api, getOrNull } from '../lib/apiConfig';
-import type { BackendRow } from './types';
+import { listUrl, type BackendRow, type ContentStatus, type ListOptions } from './types';
 
 export interface NewsContent {
     header: {
@@ -22,7 +22,8 @@ const mapBackendToNewsItem = (item: BackendRow): NewsItem => ({
     excerptAm: item.description_am || item.excerptAm,
     content: item.content,
     contentAm: item.content_am || item.contentAm,
-    image: item.image_url || item.image || item.imageUrl
+    image: item.image_url || item.image || item.imageUrl,
+    status: item.status as ContentStatus | undefined
 });
 
 /**
@@ -32,8 +33,8 @@ export const newsService = {
     /**
      * Retrieves the entire news content (header + items).
      */
-    getNewsContent: async (options: { summary?: boolean } = {}): Promise<NewsContent> => {
-        const list = options.summary ? '/news?summary=1' : '/news';
+    getNewsContent: async (options: ListOptions = {}): Promise<NewsContent> => {
+        const list = listUrl('/news', options);
         try {
             const [headerData, rawItemsData] = await Promise.all([
                 getOrNull<NewsContent['header']>('/content/news_header'),
@@ -77,9 +78,9 @@ export const newsService = {
     /**
      * Retrieves all news items from storage.
      */
-    getAllNews: async (options: { summary?: boolean } = {}): Promise<NewsItem[]> => {
+    getAllNews: async (options: ListOptions = {}): Promise<NewsItem[]> => {
         try {
-            const raw = (await api.get<BackendRow[]>(options.summary ? '/news?summary=1' : '/news')).data;
+            const raw = (await api.get<BackendRow[]>(listUrl('/news', options))).data;
             return raw.map(mapBackendToNewsItem);
         } catch (error) {
             console.error("Failed to fetch news", error);

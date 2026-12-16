@@ -4,6 +4,7 @@ const pool = require('../db');
 const V = require('../validators');
 const { authenticateToken, authorizeRoles } = require('../middleware/auth');
 const { contactLimiter, handleError } = require('../security');
+const { audit } = require('../audit');
 const { badRequest, notFound, n } = require('./http');
 
 const router = express.Router();
@@ -43,6 +44,7 @@ router.put('/:id/status', ...staff, async (req, res) => {
     try {
         const [result] = await pool.query('UPDATE contact_messages SET status = ? WHERE id = ?', [status, req.params.id]);
         if (result.affectedRows === 0) return notFound(res, 'Message');
+        await audit(req, 'message.status', 'contact_message', req.params.id, status);
         res.json({ message: 'Status updated' });
     } catch (error) { handleError(res, error, 'contact status'); }
 });
@@ -51,6 +53,7 @@ router.delete('/:id', authenticateToken, authorizeRoles('admin'), async (req, re
     try {
         const [result] = await pool.query('DELETE FROM contact_messages WHERE id = ?', [req.params.id]);
         if (result.affectedRows === 0) return notFound(res, 'Message');
+        await audit(req, 'message.delete', 'contact_message', req.params.id);
         res.json({ message: 'Message deleted' });
     } catch (error) { handleError(res, error, 'contact delete'); }
 });

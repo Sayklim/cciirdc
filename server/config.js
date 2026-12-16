@@ -41,8 +41,21 @@ const siteUrl = (process.env.SITE_URL || 'https://cciirc.gov.et').replace(/\/+$/
 // Point UPLOAD_DIR at a persistent folder on the host (it must be writable by the Node user).
 const uploadDir = path.resolve(process.env.UPLOAD_DIR || path.join(__dirname, 'uploads'));
 
+// Editors normally submit work for review and administrators publish. Set EDITORS_CAN_PUBLISH=true to
+// keep the older behavior where editors publish and change live content directly.
+const editorsCanPublish = process.env.EDITORS_CAN_PUBLISH === 'true';
+
+// Admin two-factor authentication (TOTP). MFA_KEY (32+ chars, keep it stable: it encrypts the stored
+// secrets) switches the feature on; REQUIRE_ADMIN_MFA=true then forces every administrator to enroll.
+const mfaKey = process.env.MFA_KEY && process.env.MFA_KEY.length >= 32 ? process.env.MFA_KEY : null;
+const requireAdminMfa = process.env.REQUIRE_ADMIN_MFA === 'true';
+if (requireAdminMfa && !mfaKey) fatal('REQUIRE_ADMIN_MFA=true needs MFA_KEY (at least 32 characters).');
+
 module.exports = {
     isProduction,
+    editorsCanPublish,
+    mfaKey,
+    requireAdminMfa,
     siteUrl,
     uploadDir,
     maxImageBytes: 5 * 1024 * 1024,

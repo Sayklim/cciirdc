@@ -9,6 +9,7 @@ export interface ServiceItem {
     detailsAm?: string;
     category: string;
     imageUrl?: string;
+    status?: import('../services/types').ContentStatus;
 }
 
 export const initialServices: ServiceItem[] = [

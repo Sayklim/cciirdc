@@ -63,9 +63,9 @@ async function loadDetail(route) {
     const extra = route.kind === 'news' ? ', published_at, created_at' : '';
     let rows;
     try {
-        [rows] = await pool.query(`SELECT title, title_am, description, description_am, image_url${extra} FROM ${table} WHERE id = ?`, [route.id]);
+        [rows] = await pool.query(`SELECT title, title_am, description, description_am, image_url${extra} FROM ${table} WHERE id = ? AND status = 'published' AND deleted_at IS NULL`, [route.id]);
     } catch {
-        // published_at may not exist before migration 002
+        // published_at / status columns may not exist before migrations 002/003
         [rows] = await pool.query(`SELECT title, title_am, description, description_am, image_url, created_at FROM ${table} WHERE id = ?`, [route.id]);
     }
     return rows[0] || null;
@@ -177,9 +177,11 @@ async function sitemap(req, res) {
     try {
         const entries = PAGES.map((p) => ({ base: p, lastmod: null }));
         let news = []; let services = [];
-        try { [news] = await pool.query('SELECT id, COALESCE(published_at, DATE(created_at)) AS d FROM news ORDER BY created_at DESC LIMIT 5000'); }
+        const live = " WHERE status = 'published' AND deleted_at IS NULL";
+        try { [news] = await pool.query(`SELECT id, COALESCE(published_at, DATE(created_at)) AS d FROM news${live} ORDER BY created_at DESC LIMIT 5000`); }
         catch { [news] = await pool.query('SELECT id, DATE(created_at) AS d FROM news ORDER BY created_at DESC LIMIT 5000'); }
-        [services] = await pool.query('SELECT id, DATE(created_at) AS d FROM services ORDER BY created_at DESC LIMIT 5000');
+        try { [services] = await pool.query(`SELECT id, DATE(created_at) AS d FROM services${live} ORDER BY created_at DESC LIMIT 5000`); }
+        catch { [services] = await pool.query('SELECT id, DATE(created_at) AS d FROM services ORDER BY created_at DESC LIMIT 5000'); }
         for (const r of news) entries.push({ base: `/news/${encodeURIComponent(r.id)}`, lastmod: r.d });
         for (const r of services) entries.push({ base: `/services/${encodeURIComponent(r.id)}`, lastmod: r.d });
 

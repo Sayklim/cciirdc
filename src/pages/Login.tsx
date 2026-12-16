@@ -10,29 +10,39 @@ import { useAuth } from '../context/AuthContext';
 
 
 const LoginPage = () => {
-    const { login } = useAuth();
+    const { login, verifyMfa } = useAuth();
     const navigate = useNavigate();
 
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
+    const [mfaToken, setMfaToken] = useState<string | null>(null); // set when a code is needed
+    const [code, setCode] = useState('');
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        setError('');
+        if (mfaToken) {
+            if (!code.trim()) { setError('Enter the code from your authenticator app.'); return; }
+            setIsLoading(true);
+            try {
+                const result = await verifyMfa(mfaToken, code.trim());
+                if (result.status === 'ok') navigate('/admin', { replace: true });
+                else if (result.status === 'failed') setError(result.message);
+            } finally { setIsLoading(false); }
+            return;
+        }
         if (!username || !password) {
             setError('All fields are required.');
             return;
         }
-        setError('');
         setIsLoading(true);
         try {
-            const user = await login(username, password);
-            if (user) {
-                navigate('/admin', { replace: true });
-            } else {
-                setError('Sign-in failed. Check your username and password.');
-            }
+            const result = await login(username, password);
+            if (result.status === 'ok') navigate('/admin', { replace: true });
+            else if (result.status === 'mfa') { setMfaToken(result.mfaToken); setPassword(''); }
+            else setError(result.message);
         } finally {
             setIsLoading(false);
         }
@@ -73,28 +83,49 @@ const LoginPage = () => {
                     </div>
 
                     <form onSubmit={handleSubmit} className="space-y-6">
-                        <TextField
-                            label="Username"
-                            type="text"
-                            autoComplete="username"
-                            required
-                            value={username}
-                            onChange={e => setUsername(e.target.value)}
-                        />
-                        <TextField
-                            label="Password"
-                            type="password"
-                            autoComplete="current-password"
-                            required
-                            value={password}
-                            onChange={e => setPassword(e.target.value)}
-                        />
+                        {mfaToken ? (
+                            <TextField
+                                label="Authentication code"
+                                hint="Open your authenticator app and enter the 6-digit code. Lost your phone? Enter one of your recovery codes."
+                                type="text"
+                                inputMode="numeric"
+                                autoComplete="one-time-code"
+                                autoFocus
+                                required
+                                value={code}
+                                onChange={e => setCode(e.target.value)}
+                            />
+                        ) : (
+                            <>
+                                <TextField
+                                    label="Username"
+                                    type="text"
+                                    autoComplete="username"
+                                    required
+                                    value={username}
+                                    onChange={e => setUsername(e.target.value)}
+                                />
+                                <TextField
+                                    label="Password"
+                                    type="password"
+                                    autoComplete="current-password"
+                                    required
+                                    value={password}
+                                    onChange={e => setPassword(e.target.value)}
+                                />
+                            </>
+                        )}
 
                         {error && <Alert tone="error">{error}</Alert>}
+                        {mfaToken && (
+                            <button type="button" onClick={() => { setMfaToken(null); setCode(''); setError(''); }} className="min-h-11 text-sm font-semibold text-emerald-800 underline">
+                                Back to password
+                            </button>
+                        )}
 
                         <Button type="submit" size="lg" loading={isLoading} className="w-full">
                             {isLoading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
-                            {isLoading ? 'Signing in…' : 'Sign in'}
+                            {isLoading ? 'Signing in…' : mfaToken ? 'Verify and sign in' : 'Sign in'}
                         </Button>
                     </form>
 

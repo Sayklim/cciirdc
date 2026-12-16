@@ -27,6 +27,8 @@ api.use('/content', require('./content'));
 api.use('/feedback', require('./feedback'));
 api.use('/contact', require('./contact'));
 api.use('/uploads', require('./uploads'));
+api.use('/media', require('./media'));
+api.use('/audit', require('./audit'));
 
 api.use('/news', crudRouter({
     table: 'news', label: 'News', idPrefix: 'NEWS', schema: V.newsSchema, normalize: V.normalizeNews, getById: true, dated: true, heavy: ['content', 'content_am'],

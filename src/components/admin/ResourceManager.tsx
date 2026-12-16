@@ -6,6 +6,8 @@ import { Plus, Edit2, Trash2, X, Save, FileText, Database, HardDrive, Shield } f
 import { resourceService, type ResourceContent } from '../../services/resourceService';
 import { type ResourceItem } from '../../data/resourceData';
 import FileUpload from '../common/FileUpload';
+import ContentWorkflowPanel from './ContentWorkflowPanel';
+import StatusBadge from './StatusBadge';
 
 const ResourceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
     const [content, setContent] = useState<ResourceContent | null>(null);
@@ -28,7 +30,7 @@ const ResourceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
     useEffect(() => {
         const fetchContent = async () => {
-            const data = await resourceService.getResourceContent();
+            const data = await resourceService.getResourceContent({ admin: true });
             setContent(data);
         };
         fetchContent();
@@ -68,7 +70,7 @@ const ResourceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             } else {
                 await resourceService.addResource(formData);
             }
-            const data = await resourceService.getResourceContent();
+            const data = await resourceService.getResourceContent({ admin: true });
             setContent(data);
             setIsModalOpen(false);
             toast.success("Saved successfully");
@@ -103,7 +105,7 @@ const ResourceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
     const handleDelete = async (id: string) => {
         try {
             await resourceService.deleteResource(id);
-            const data = await resourceService.getResourceContent();
+            const data = await resourceService.getResourceContent({ admin: true });
             setContent(data);
             setIsDeleting(null);
             toast.success("Deleted successfully");
@@ -245,6 +247,7 @@ const ResourceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                         </div>
                                                         <div>
                                                             <p className="font-black text-[#111111] tracking-tight uppercase group-hover:text-blue-600 transition-colors line-clamp-1 text-base">{res.title}</p>
+                                                            <StatusBadge status={res.status} className="mt-1" />
                                                             <p className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mt-1.5 font-technical">{res.date}</p>
                                                         </div>
                                                     </div>
@@ -318,6 +321,7 @@ const ResourceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 </div>
 
                                 <div className="w-[65%] p-16 overflow-y-auto space-y-10 custom-scrollbar relative">
+                                <ContentWorkflowPanel entity="resources" id={editingItem?.id} status={formData.status} onStatusChange={(status) => setFormData({ ...formData, status })} />
                                     <div className="absolute inset-x-0 h-24 top-0 bg-gradient-to-b from-white to-transparent pointer-events-none z-10"></div>
                                     <div className="flex justify-end relative z-20">
                                         <button onClick={() => setIsModalOpen(false)} className="h-12 w-12 bg-gray-50 border border-gray-100 rounded-2xl flex items-center justify-center text-gray-400 hover:text-[#111111] hover:bg-white transition-all shadow-sm"><X className="h-6 w-6" /></button>

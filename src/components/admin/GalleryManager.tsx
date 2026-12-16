@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Edit2, Trash2, X, Save, Camera, Database, Image as ImageIcon, Shield, Activity, MapPin, Calendar } from 'lucide-react';
 import { galleryService, type GalleryContent, type GalleryItem } from '../../services/galleryService';
 import ImageUpload from '../common/ImageUpload';
+import ContentWorkflowPanel from './ContentWorkflowPanel';
+import StatusBadge from './StatusBadge';
 
 
 const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
@@ -31,7 +33,7 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
     useEffect(() => {
         const fetchContent = async () => {
-            const data = await galleryService.getGalleryContent();
+            const data = await galleryService.getGalleryContent({ admin: true });
             setContent(data);
         };
         fetchContent();
@@ -78,7 +80,7 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                 const newItem = { ...formData, id: `GAL-${Date.now()}` } as GalleryItem;
                 await galleryService.addGalleryItem(newItem);
             }
-            const data = await galleryService.getGalleryContent();
+            const data = await galleryService.getGalleryContent({ admin: true });
             setContent(data);
             setIsModalOpen(false);
             toast.success("Saved successfully");
@@ -147,7 +149,7 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
     const handleDelete = async (id: string) => {
         try {
             await galleryService.deleteGalleryItem(id);
-            const data = await galleryService.getGalleryContent();
+            const data = await galleryService.getGalleryContent({ admin: true });
             setContent(data);
             setIsDeleting(null);
             toast.success("Deleted successfully");
@@ -337,6 +339,7 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                         </div>
                                                         <div>
                                                             <p className="font-black text-[#111111] tracking-tight uppercase group-hover:text-blue-600 transition-colors line-clamp-1 text-base">{item.title}</p>
+                                                            <StatusBadge status={item.status} className="mt-1" />
                                                             <p className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mt-1.5 font-technical">{item.location || 'GLOBAL'}</p>
                                                         </div>
                                                     </div>
@@ -410,6 +413,7 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 </div>
 
                                 <div className="w-[65%] p-16 overflow-y-auto space-y-10 custom-scrollbar relative">
+                                <ContentWorkflowPanel entity="gallery" id={editingItem?.id} status={formData.status} onStatusChange={(status) => setFormData({ ...formData, status })} />
                                     <div className="absolute inset-x-0 h-24 top-0 bg-gradient-to-b from-white to-transparent pointer-events-none z-10"></div>
                                     <div className="flex justify-end relative z-20">
                                         <button onClick={() => setIsModalOpen(false)} className="h-12 w-12 bg-gray-50 border border-gray-100 rounded-2xl flex items-center justify-center text-gray-400 hover:text-[#111111] hover:bg-white transition-all shadow-sm"><X className="h-6 w-6" /></button>

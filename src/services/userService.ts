@@ -8,7 +8,14 @@ export interface User {
     role: UserRole;
     email: string;
     lastActive?: string;
+    mfaEnabled?: boolean;
 }
+
+/** Result of the first sign-in step. */
+export type LoginResult =
+    | { status: 'ok'; user: User; mfaEnrollmentRequired: boolean }
+    | { status: 'mfa'; mfaToken: string }
+    | { status: 'failed'; message: string };
 
 export interface AuthSession {
     user: User;
@@ -38,28 +45,59 @@ class UserService {
 
     // ---- Auth actions ----
 
-    async login(username: string, rawPassword: string): Promise<User | null> {
+    private storeSession(data: { user: User; token: string }) {
+        const session: AuthSession = { user: data.user, token: data.token, expiresAt: Date.now() + SESSION_TTL_MS };
+        localStorage.setItem(this.SESSION_KEY, JSON.stringify(session));
+    }
+
+    /** Replaces the stored token (after a password change the server issues a fresh one). */
+    updateToken(token: string) {
+        const raw = localStorage.getItem(this.SESSION_KEY);
+        if (!raw) return;
+        try {
+            const session: AuthSession = JSON.parse(raw);
+            localStorage.setItem(this.SESSION_KEY, JSON.stringify({ ...session, token }));
+        } catch { /* ignore a corrupt session */ }
+    }
+
+    async login(username: string, rawPassword: string): Promise<LoginResult> {
         try {
             const response = await fetch(`${API_BASE_URL}/auth/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ username, password: rawPassword })
             });
-
-            if (response.ok) {
-                const data = await response.json();
-                const session: AuthSession = {
-                    user: data.user,
-                    token: data.token,
-                    expiresAt: Date.now() + SESSION_TTL_MS,
-                };
-                localStorage.setItem(this.SESSION_KEY, JSON.stringify(session));
-                return data.user;
+            const data = await response.json().catch(() => ({}));
+            if (response.ok && data.mfaRequired) return { status: 'mfa', mfaToken: data.mfaToken };
+            if (response.ok && data.token) {
+                this.storeSession(data);
+                return { status: 'ok', user: data.user, mfaEnrollmentRequired: !!data.mfaEnrollmentRequired };
             }
-            return null;
+            if (response.status === 429) return { status: 'failed', message: 'Too many attempts. Try again in a few minutes.' };
+            return { status: 'failed', message: 'Sign-in failed. Check your username and password.' };
         } catch (error) {
             console.error("Login failed", error);
-            return null;
+            return { status: 'failed', message: 'The server could not be reached. Check your connection.' };
+        }
+    }
+
+    /** Second sign-in step: a code from the authenticator app, or a recovery code. */
+    async verifyMfa(mfaToken: string, code: string): Promise<LoginResult> {
+        try {
+            const response = await fetch(`${API_BASE_URL}/auth/mfa/verify`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mfaToken, code })
+            });
+            const data = await response.json().catch(() => ({}));
+            if (response.ok && data.token) {
+                this.storeSession(data);
+                return { status: 'ok', user: data.user, mfaEnrollmentRequired: false };
+            }
+            if (response.status === 429) return { status: 'failed', message: 'Too many attempts. Try again in a few minutes.' };
+            return { status: 'failed', message: data.message || 'That code is not correct.' };
+        } catch {
+            return { status: 'failed', message: 'The server could not be reached. Check your connection.' };
         }
     }
 
@@ -134,6 +172,8 @@ class UserService {
             body: JSON.stringify({ userId, hash: rawPassword })
         });
         if (!response.ok) throw new Error(await this.errorMessage(response, 'Failed to update password'));
+        const data = await response.json().catch(() => null);
+        if (data?.token) this.updateToken(data.token); // the server ends other sessions and gives this one a fresh token
     }
 
     private async errorMessage(response: Response, fallback: string): Promise<string> {

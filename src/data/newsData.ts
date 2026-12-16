@@ -11,6 +11,7 @@ export interface NewsItem {
     image: string;
     author?: string;
     authorAm?: string;
+    status?: import('../services/types').ContentStatus;
 }
 
 export const newsItems: NewsItem[] = [

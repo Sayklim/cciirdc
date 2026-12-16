@@ -52,3 +52,5 @@ Needs separate authorization: live-site checks (TLS, headers, exposed paths such
 | F-021 | SEO baseline | Mostly fixed: robots, sitemap, canonical, hreflang, JSON-LD, real 404; page bodies still browser-rendered |
 | F-022 | Language not in URL | Fixed: `/en` prefix, Amharic URLs unchanged |
 | F-026 | Bundle weight | Partly: compression and lazy images done; JavaScript size/main-thread time still high |
+| F-008 | Token in localStorage, no revocation | Partly fixed: sessions are revocable (password change, sign out everywhere, user removal, two-factor reset) and administrators can use two-factor authentication. Still stored in the browser (no HttpOnly cookie/refresh token yet) |
+| (doc 15) | CMS had no workflow, history, trash, audit or media library | Fixed in Stage 5 (T-037..T-040); publications, laboratory directory and request tracking await decisions |

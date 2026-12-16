@@ -1,5 +1,5 @@
 import { api, getOrNull } from '../lib/apiConfig';
-import type { BackendRow } from './types';
+import { listUrl, type BackendRow, type ContentStatus, type ListOptions } from './types';
 
 export interface GalleryItem {
     id: string;
@@ -12,6 +12,7 @@ export interface GalleryItem {
     location?: string;
     locationAm?: string;
     imageUrl: string;
+    status?: ContentStatus;
 }
 
 export interface GalleryContent {
@@ -35,18 +36,19 @@ const mapBackendToGalleryItem = (item: BackendRow): GalleryItem => ({
     category: item.category as GalleryItem['category'],
     location: item.location,
     locationAm: item.location_am || item.locationAm,
-    imageUrl: item.image_url || item.imageUrl
+    imageUrl: item.image_url || item.imageUrl,
+    status: item.status as ContentStatus | undefined
 });
 
 /**
  * Service to handle institutional gallery data with MySQL backend.
  */
 export const galleryService = {
-    getGalleryContent: async (): Promise<GalleryContent> => {
+    getGalleryContent: async (options: ListOptions = {}): Promise<GalleryContent> => {
         try {
             const [headerData, rawItemsData] = await Promise.all([
                 getOrNull<GalleryContent['header']>('/content/gallery_header'),
-                getOrNull<BackendRow[]>('/gallery'),
+                getOrNull<BackendRow[]>(listUrl('/gallery', options)),
             ]);
 
             let header = {

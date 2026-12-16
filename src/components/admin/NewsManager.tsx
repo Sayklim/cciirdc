@@ -9,6 +9,8 @@ import {
 import { newsService, type NewsContent } from '../../services/newsService';
 import { type NewsItem } from '../../data/newsData';
 import ImageUpload from '../common/ImageUpload';
+import ContentWorkflowPanel from './ContentWorkflowPanel';
+import StatusBadge from './StatusBadge';
 
 const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
     const [content, setContent] = useState<NewsContent | null>(null);
@@ -34,7 +36,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
     useEffect(() => {
         const fetchContent = async () => {
-            const data = await newsService.getNewsContent();
+            const data = await newsService.getNewsContent({ admin: true });
             setContent(data);
         };
         fetchContent();
@@ -72,7 +74,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             } else {
                 await newsService.addNews(formData as NewsItem);
             }
-            const data = await newsService.getNewsContent();
+            const data = await newsService.getNewsContent({ admin: true });
             setContent(data);
             setIsModalOpen(false);
             toast.success("Saved successfully");
@@ -109,7 +111,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
     const handleDelete = async (id: string) => {
         try {
             await newsService.deleteNews(id);
-            const data = await newsService.getNewsContent();
+            const data = await newsService.getNewsContent({ admin: true });
             setContent(data);
             setIsDeleting(null);
             toast.success("Deleted successfully");
@@ -235,6 +237,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 <div className="flex-grow space-y-3 text-center md:text-left">
                                     <div className="flex flex-wrap justify-center md:justify-start items-center gap-4 text-[9px] font-black tracking-widest text-[#111111] uppercase font-technical">
                                         <span className="text-blue-600 bg-blue-50/50 px-3 py-1 rounded-full">{item.id}</span>
+                                        <StatusBadge status={item.status} />
                                         <span className="text-gray-400">{item.date}</span>
                                         <span className="bg-gray-50 border border-gray-100 px-3 py-1 rounded-full text-gray-500">{item.category}</span>
                                     </div>
@@ -299,6 +302,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                             {/* Modal Body */}
                             <div className="p-6 sm:p-8 overflow-y-auto space-y-8 custom-scrollbar-light bg-white relative grow">
+                                <ContentWorkflowPanel entity="news" id={editingItem?.id} status={formData.status} onStatusChange={(status) => setFormData({ ...formData, status })} />
                                 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
                                     <div className="space-y-3">

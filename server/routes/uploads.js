@@ -6,7 +6,9 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const config = require('../config');
-const { authenticateToken, authorizeRoles } = require('../middleware/auth');
+const pool = require('../db');
+const { authenticateToken, requirePermission } = require('../middleware/auth');
+const { audit } = require('../audit');
 const { uploadLimiter, handleError } = require('../security');
 const { classify } = require('../media');
 
@@ -16,7 +18,7 @@ const upload = multer({
     limits: { fileSize: config.maxDocumentBytes, files: 1, fields: 0 },
 });
 
-router.post('/', authenticateToken, authorizeRoles('admin', 'editor'), uploadLimiter, (req, res) => {
+router.post('/', authenticateToken, requirePermission('media.upload'), uploadLimiter, (req, res) => {
     upload.single('file')(req, res, async (err) => {
         if (err) {
             if (err.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ message: 'File is too large' });
@@ -32,7 +34,13 @@ router.post('/', authenticateToken, authorizeRoles('admin', 'editor'), uploadLim
             await fs.promises.mkdir(config.uploadDir, { recursive: true });
             const name = `${crypto.randomBytes(16).toString('hex')}.${info.type}`;
             await fs.promises.writeFile(path.join(config.uploadDir, name), req.file.buffer, { flag: 'wx' });
-            res.status(201).json({ url: `/uploads/${name}`, type: info.mime, size: req.file.size });
+            const url = `/uploads/${name}`;
+            try {
+                await pool.query('INSERT INTO media (id, url, original_name, mime, kind, size, uploaded_by) VALUES (?, ?, ?, ?, ?, ?, ?)',
+                    [`MED-${crypto.randomUUID()}`.slice(0, 50), url, String(req.file.originalname || '').slice(0, 255), info.mime, info.kind, req.file.size, req.user.username]);
+            } catch (e) { console.error('[media] could not register upload:', e.code || e.message); } // before migration 003
+            await audit(req, 'media.upload', 'media', name, `${info.mime}, ${req.file.size} bytes`);
+            res.status(201).json({ url, type: info.mime, size: req.file.size });
         } catch (error) { handleError(res, error, 'upload'); }
     });
 });

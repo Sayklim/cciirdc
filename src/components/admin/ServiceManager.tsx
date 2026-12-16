@@ -9,6 +9,8 @@ import {
 } from 'lucide-react';
 import { serviceService, type ServiceItemWithMedia, type ServiceContent } from '../../services/serviceService';
 import ImageUploader from '../common/ImageUpload';
+import ContentWorkflowPanel from './ContentWorkflowPanel';
+import StatusBadge from './StatusBadge';
 
 const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
     const [content, setContent] = useState<ServiceContent | null>(null);
@@ -34,7 +36,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
     useEffect(() => {
         const fetchContent = async () => {
-            const data = await serviceService.getServiceContent();
+            const data = await serviceService.getServiceContent({ admin: true });
             setContent(data);
         };
         fetchContent();
@@ -80,7 +82,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             } else {
                 await serviceService.addService(formData as Omit<ServiceItemWithMedia, 'id'>);
             }
-            const updatedContent = await serviceService.getServiceContent();
+            const updatedContent = await serviceService.getServiceContent({ admin: true });
             setContent(updatedContent);
             setIsModalOpen(false);
             toast.success("Saved successfully");
@@ -115,7 +117,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
     const handleDelete = async (id: string) => {
         try {
             await serviceService.deleteService(id);
-            const data = await serviceService.getServiceContent();
+            const data = await serviceService.getServiceContent({ admin: true });
             setContent(data);
             setIsDeleting(null);
             toast.success("Deleted successfully");
@@ -226,6 +228,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             )}
                                         </div>
 
+                                        <div className="mb-2"><StatusBadge status={service.status} /></div>
                                         <div className="flex justify-between items-start mb-4">
                                             <div className="text-[10px] font-black text-blue-500 tracking-[0.4em] uppercase line-clamp-1">{service.category}</div>
                                             <div className="flex space-x-2 -mt-1">
@@ -319,6 +322,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                                 {/* Form Area */}
                                 <div className="w-[68%] p-16 overflow-y-auto space-y-16 custom-scrollbar bg-gray-50/30">
+                                <ContentWorkflowPanel entity="services" id={editingItem?.id} status={formData.status} onStatusChange={(status) => setFormData({ ...formData, status })} />
                                     <div className="flex justify-between items-center pb-8 border-b border-gray-100">
                                         <div className="flex items-center gap-4">
                                             <Layout className="h-5 w-5 text-gray-400" />

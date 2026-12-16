@@ -7,6 +7,7 @@ process.env.NODE_ENV = 'test';
 process.env.JSON_LIMIT = '100kb';
 process.env.BCRYPT_COST = '4'; // fast hashing for tests only
 process.env.SITE_URL = 'https://site.example.test';
+process.env.MFA_KEY = 'test-mfa-key-test-mfa-key-test-mfa-key-1234';
 process.env.UPLOAD_DIR = require('path').join(require('os').tmpdir(), `cciirdc-test-uploads-${process.pid}`);
 
 const { test, before, after, describe } = require('node:test');
@@ -56,7 +57,7 @@ before(async () => {
     await setupDatabase();
     app = require('../index');
     pool = require('../db');
-    assert.deepEqual(await runMigrations(pool), ['001_contact_messages.sql', '002_published_at.js']);
+    assert.deepEqual(await runMigrations(pool), ['001_contact_messages.sql', '002_published_at.js', '003_workflow_audit_media_mfa.js']);
     require('../columns').clearColumnCache();
     assert.deepEqual(await runMigrations(pool), [], 'migrations are applied once');
     await seedUser('USR-A', 'admin1', 'admin');
@@ -152,19 +153,27 @@ describe('authentication', () => {
 });
 
 describe('role enforcement and records', () => {
-    test('editor can create and update news, cannot delete; admin can delete; missing -> 404', async () => {
+    test('editor drafts, admin publishes and trashes; unknown ids -> 404', async () => {
         const ed = await tokenFor('editor1'); const ad = await tokenFor('admin1');
         const c = await request(app).post('/api/news').set(auth(ed)).send({ id: 'N-1', title: 'Title', titleAm: 'አርዕስት' });
         assert.equal(c.status, 201);
+        assert.equal(c.body.status, 'draft', 'editors create drafts');
         const dup = await request(app).post('/api/news').set(auth(ed)).send({ id: 'N-1', title: 'Again' });
         assert.equal(dup.status, 409);
         assert.equal(JSON.stringify(dup.body).includes('ER_'), false);
+        assert.equal((await request(app).get('/api/news/N-1')).status, 404, 'drafts are not public');
         const u = await request(app).put('/api/news/N-1').set(auth(ed)).send({ title: 'Changed', title_am: 'ተቀይሯል' });
         assert.equal(u.status, 200);
+        assert.equal((await request(app).put('/api/news/N-1').set(auth(ed)).send({ title: 'Changed', status: 'published' })).status, 403, 'editors cannot publish');
+        assert.equal((await request(app).put('/api/news/N-1').set(auth(ed)).send({ title: 'Changed', status: 'in_review' })).status, 200);
+        const pub = await request(app).put('/api/news/N-1').set(auth(ad)).send({ title: 'Changed', title_am: 'ተቀይሯል', status: 'published' });
+        assert.equal(pub.status, 200);
         const got = await request(app).get('/api/news/N-1');
         assert.equal(got.body.title, 'Changed'); assert.equal(got.body.title_am, 'ተቀይሯል');
+        assert.equal((await request(app).put('/api/news/N-1').set(auth(ed)).send({ title: 'Sneaky edit' })).status, 403, 'editors cannot change published items');
         assert.equal((await request(app).delete('/api/news/N-1').set(auth(ed))).status, 403);
         assert.equal((await request(app).delete('/api/news/N-1').set(auth(ad))).status, 200);
+        assert.equal((await request(app).get('/api/news/N-1')).status, 404, 'trashed items are not public');
         assert.equal((await request(app).delete('/api/news/N-1').set(auth(ad))).status, 404);
         assert.equal((await request(app).put('/api/news/N-404').set(auth(ad)).send({ title: 'x' })).status, 404);
     });
@@ -475,6 +484,218 @@ describe('robots, sitemap, page heads', () => {
     test('text responses are compressed', { skip: !built && 'frontend not built' }, async () => {
         const r = await request(app).get('/').set('Accept-Encoding', 'gzip');
         assert.equal(r.headers['content-encoding'], 'gzip');
+    });
+});
+
+describe('publishing workflow, trash and version history', () => {
+    const mk = (t, id, extra = {}) => request(app).post('/api/news').set(auth(t)).send({ id, title: `Item ${id}`, description: 'd', ...extra });
+    test('public lists show published items only; staff scopes show drafts and the trash', async () => {
+        const ed = await tokenFor('editor1'); const ad = await tokenFor('admin1');
+        await mk(ed, 'W-DRAFT');
+        await mk(ad, 'W-LIVE', { status: 'published' });
+        await mk(ad, 'W-TRASH', { status: 'published' });
+        await request(app).delete('/api/news/W-TRASH').set(auth(ad));
+        const pub = (await request(app).get('/api/news')).body.map((x) => x.id);
+        assert.ok(pub.includes('W-LIVE') && !pub.includes('W-DRAFT') && !pub.includes('W-TRASH'));
+        const adminView = (await request(app).get('/api/news?scope=admin').set(auth(ed))).body;
+        assert.ok(adminView.some((x) => x.id === 'W-DRAFT' && x.status === 'draft'));
+        assert.ok(!adminView.some((x) => x.id === 'W-TRASH'));
+        assert.equal((await request(app).get('/api/news?scope=admin')).status, 401);
+        assert.equal((await request(app).get('/api/news?scope=trash').set(auth(ed))).status, 403, 'only administrators see the trash');
+        assert.ok((await request(app).get('/api/news?scope=trash').set(auth(ad))).body.some((x) => x.id === 'W-TRASH'));
+        assert.equal((await request(app).get('/api/news/W-DRAFT?scope=admin').set(auth(ed))).status, 200, 'staff can preview a draft');
+    });
+    test('quick status changes follow the same rules', async () => {
+        const ed = await tokenFor('editor1'); const ad = await tokenFor('admin1');
+        await mk(ed, 'Q-1');
+        const put = (t, status) => request(app).put('/api/news/Q-1/status').set(auth(t)).send({ status });
+        assert.equal((await put(ed, 'in_review')).status, 200);
+        assert.equal((await put(ed, 'published')).status, 403);
+        assert.equal((await put(ad, 'bogus')).status, 400);
+        assert.equal((await put(ad, 'published')).status, 200);
+        assert.equal((await request(app).get('/api/news/Q-1')).status, 200);
+        assert.equal((await put(ed, 'draft')).status, 403, 'editors cannot take published items offline');
+        assert.equal((await put(ad, 'draft')).status, 200);
+        assert.equal((await request(app).get('/api/news/Q-1')).status, 404, 'unpublished items leave the public site');
+        const acts = (await request(app).get('/api/news/Q-1/revisions').set(auth(ad))).body.map((r) => r.action);
+        assert.deepEqual(acts, ['unpublish', 'publish', 'submit_review', 'create']);
+        assert.equal((await request(app).put('/api/news/NOPE/status').set(auth(ad)).send({ status: 'draft' })).status, 404);
+    });
+    test('restore from trash returns a draft; purge deletes forever', async () => {
+        const ad = await tokenFor('admin1');
+        assert.equal((await request(app).post('/api/news/W-TRASH/restore').set(auth(ad))).status, 200);
+        const back = (await request(app).get('/api/news?scope=admin').set(auth(ad))).body.find((x) => x.id === 'W-TRASH');
+        assert.equal(back.status, 'draft', 'restored items are not republished automatically');
+        assert.equal((await request(app).delete('/api/news/W-TRASH/purge').set(auth(ad))).status, 404, 'purge works only on trashed items');
+        await request(app).delete('/api/news/W-TRASH').set(auth(ad));
+        assert.equal((await request(app).delete('/api/news/W-TRASH/purge').set(auth(ad))).status, 200);
+        assert.equal((await request(app).get('/api/news?scope=trash').set(auth(ad))).body.some((x) => x.id === 'W-TRASH'), false);
+    });
+    test('every change is kept as a version that an administrator can restore', async () => {
+        const ad = await tokenFor('admin1'); const ed = await tokenFor('editor1');
+        await mk(ad, 'V-1', { title: 'First wording', status: 'published' });
+        await request(app).put('/api/news/V-1').set(auth(ad)).send({ title: 'Second wording', status: 'published' });
+        await request(app).put('/api/news/V-1').set(auth(ad)).send({ title: 'Third wording', status: 'published' });
+        const revs = (await request(app).get('/api/news/V-1/revisions').set(auth(ed))).body;
+        assert.equal(revs.length, 3);
+        assert.deepEqual(revs.map((r) => r.action), ['update', 'update', 'create']);
+        const first = revs[revs.length - 1];
+        const detail = (await request(app).get(`/api/news/V-1/revisions/${first.id}`).set(auth(ed))).body;
+        assert.equal(detail.snapshot.title, 'First wording');
+        assert.equal((await request(app).post(`/api/news/V-1/revisions/${first.id}/restore`).set(auth(ed))).status, 403, 'only administrators restore');
+        assert.equal((await request(app).post(`/api/news/V-1/revisions/${first.id}/restore`).set(auth(ad))).status, 200);
+        assert.equal((await request(app).get('/api/news/V-1')).body.title, 'First wording');
+        assert.equal((await request(app).get('/api/news/V-1/revisions').set(auth(ad))).body[0].action, 'restore_version');
+        assert.equal((await request(app).get('/api/news/V-1/revisions')).status, 401);
+    });
+    test('page content keeps a history too', async () => {
+        const ad = await tokenFor('admin1');
+        await request(app).post('/api/content/about_content').set(auth(ad)).send({ title: 'v1' });
+        await request(app).post('/api/content/about_content').set(auth(ad)).send({ title: 'v2' });
+        const revs = (await request(app).get('/api/content/about_content/revisions').set(auth(ad))).body;
+        assert.ok(revs.length >= 2);
+        assert.equal((await request(app).post(`/api/content/about_content/revisions/${revs[1].id}/restore`).set(auth(ad))).status, 200);
+        assert.deepEqual((await request(app).get('/api/content/about_content')).body, { title: 'v1' });
+    });
+    test('drafts and trashed items are missing from the sitemap and page heads', { skip: !built && 'frontend not built' }, async () => {
+        const sm = (await request(app).get('/sitemap.xml')).text;
+        assert.equal(sm.includes('/news/W-DRAFT'), false);
+        assert.ok(sm.includes('/news/V-1'));
+        assert.equal((await request(app).get('/news/W-DRAFT')).status, 404);
+    });
+});
+
+describe('audit log, permissions, media library', () => {
+    test('actions are recorded with who, what and where; only administrators read it; entries cannot be changed', async () => {
+        const ad = await tokenFor('admin1'); const ed = await tokenFor('editor1');
+        const log = await request(app).get('/api/audit?limit=200').set(auth(ad));
+        assert.equal(log.status, 200);
+        const actions = log.body.map((e) => e.action);
+        for (const a of ['auth.login', 'auth.login_failed', 'news.create', 'news.publish', 'news.delete', 'news.restore', 'news.purge', 'news.restore_version', 'content.update', 'user.create', 'user.password_changed']) {
+            assert.ok(actions.includes(a), `missing audit action ${a}`);
+        }
+        const entry = log.body.find((e) => e.action === 'news.publish');
+        assert.ok(entry.username && entry.role && entry.entityId && entry.ip && entry.createdAt);
+        assert.equal((await request(app).get('/api/audit').set(auth(ed))).status, 403);
+        assert.equal((await request(app).get('/api/audit')).status, 401);
+        assert.equal((await request(app).delete('/api/audit/1').set(auth(ad))).status, 404, 'there is no delete');
+        const filtered = await request(app).get('/api/audit?action=news.&user=admin1').set(auth(ad));
+        assert.ok(filtered.body.length > 0 && filtered.body.every((e) => e.action.startsWith('news.') && e.username === 'admin1'));
+        assert.ok(Number(filtered.headers['x-total-count']) >= filtered.body.length);
+    });
+    test('/auth/me reports what the signed-in user may do', async () => {
+        const ed = (await request(app).get('/api/auth/me').set(auth(await tokenFor('editor1')))).body;
+        assert.equal(ed.permissions['content.publish'], false);
+        assert.equal(ed.permissions['content.create'], true);
+        assert.equal(ed.permissions['audit.read'], false);
+        const ad = (await request(app).get('/api/auth/me').set(auth(await tokenFor('admin1')))).body;
+        assert.equal(ad.permissions['content.publish'], true);
+        assert.equal(ad.permissions['audit.read'], true);
+        assert.equal(ad.mfa.available, true);
+    });
+    test('uploads appear in the media library with alt text; used files cannot be deleted', async () => {
+        const ed = await tokenFor('editor1'); const ad = await tokenFor('admin1');
+        const up = await request(app).post('/api/uploads').set(auth(ed)).attach('file', PNG, 'lab photo.png');
+        const lib = (await request(app).get('/api/media').set(auth(ed))).body;
+        const item = lib.find((m) => m.url === up.body.url);
+        assert.ok(item && item.name === 'lab photo.png' && item.kind === 'image' && item.uploadedBy === 'editor1');
+        assert.equal((await request(app).put(`/api/media/${item.id}`).set(auth(ed)).send({ altEn: 'A laboratory', altAm: 'ላቦራቶሪ' })).status, 200);
+        assert.equal((await request(app).get('/api/media?kind=image').set(auth(ed))).body.find((m) => m.id === item.id).altAm, 'ላቦራቶሪ');
+        assert.equal((await request(app).get('/api/media')).status, 401);
+        assert.equal((await request(app).get('/api/media').set(auth(await tokenFor('guest1')))).status, 403);
+
+        await request(app).post('/api/news').set(auth(ad)).send({ id: 'MEDIA-USE', title: 'Uses the file', imageUrl: up.body.url, status: 'published' });
+        const used = await request(app).delete(`/api/media/${item.id}`).set(auth(ad));
+        assert.equal(used.status, 409);
+        assert.equal(used.body.usedBy[0].id, 'MEDIA-USE');
+        assert.equal((await request(app).delete(`/api/media/${item.id}`).set(auth(ed))).status, 403);
+        await request(app).delete('/api/news/MEDIA-USE').set(auth(ad));
+        await request(app).delete('/api/news/MEDIA-USE/purge').set(auth(ad));
+        assert.equal((await request(app).delete(`/api/media/${item.id}`).set(auth(ad))).status, 200);
+        assert.equal((await request(app).get(up.body.url)).status, 404, 'the file is removed from disk');
+    });
+});
+
+describe('two-factor authentication and sessions', () => {
+    const mfa = require('../mfa');
+    const ensureLoginOk = async (u, p) => (await login(u, p));
+    test('enroll, sign in with a code (once only), recovery codes, admin reset', async () => {
+        await seedUser('USR-M', 'mfauser', 'admin');
+        const t = await tokenFor('mfauser');
+        assert.equal((await request(app).post('/api/auth/mfa/enable').set(auth(t)).send({ code: '123456' })).status, 400, 'setup must come first');
+        const setup = await request(app).post('/api/auth/mfa/setup').set(auth(t));
+        assert.equal(setup.status, 200);
+        assert.match(setup.body.otpauthUri, /^otpauth:\/\/totp\//);
+        const [[stored]] = await pool.query("SELECT mfa_secret FROM users WHERE id='USR-M'");
+        assert.equal(stored.mfa_secret.includes(setup.body.secret), false, 'the secret is stored encrypted');
+
+        const bad = await request(app).post('/api/auth/mfa/enable').set(auth(t)).send({ code: '000000' });
+        assert.equal(bad.status, 400);
+        const step = mfa.currentStep();
+        const enable = await request(app).post('/api/auth/mfa/enable').set(auth(t)).send({ code: mfa.hotp(setup.body.secret, step) });
+        assert.equal(enable.status, 200);
+        assert.equal(enable.body.recoveryCodes.length, 8);
+
+        // password alone no longer signs in
+        const first = await login('mfauser');
+        assert.equal(first.status, 200);
+        assert.equal(first.body.mfaRequired, true);
+        assert.equal(first.body.token, undefined);
+        assert.equal((await request(app).get('/api/users').set(auth(first.body.mfaToken))).status, 403, 'the half-finished sign-in token is not a session');
+
+        // a wrong code fails; the next step's code works once and cannot be replayed
+        assert.equal((await request(app).post('/api/auth/mfa/verify').send({ mfaToken: first.body.mfaToken, code: '000000' })).status, 401);
+        const code = mfa.hotp(setup.body.secret, step + 1);
+        const ok = await request(app).post('/api/auth/mfa/verify').send({ mfaToken: first.body.mfaToken, code });
+        assert.equal(ok.status, 200);
+        assert.equal((await request(app).get('/api/users').set(auth(ok.body.token))).status, 200);
+        const again = await login('mfauser');
+        assert.equal((await request(app).post('/api/auth/mfa/verify').send({ mfaToken: again.body.mfaToken, code })).status, 401, 'a code cannot be used twice');
+
+        // a recovery code works once
+        const rec = enable.body.recoveryCodes[0];
+        const viaRecovery = await request(app).post('/api/auth/mfa/verify').send({ mfaToken: again.body.mfaToken, code: rec });
+        assert.equal(viaRecovery.status, 200);
+        const third = await login('mfauser');
+        assert.equal((await request(app).post('/api/auth/mfa/verify').send({ mfaToken: third.body.mfaToken, code: rec })).status, 401, 'recovery codes are single-use');
+
+        // an administrator can reset a colleague who lost their phone
+        const ad = await tokenFor('admin1');
+        assert.equal((await request(app).post('/api/users/USR-M/mfa/reset').set(auth(ad))).status, 200);
+        assert.equal((await login('mfauser')).body.mfaRequired, undefined);
+        assert.equal((await request(app).post('/api/users/USR-NOPE/mfa/reset').set(auth(ad))).status, 404);
+        assert.equal((await request(app).post('/api/users/USR-M/mfa/reset').set(auth(await tokenFor('editor1')))).status, 403);
+    });
+    test('a password change or "sign out everywhere" ends other sessions', async () => {
+        await seedUser('USR-S', 'sessuser', 'editor');
+        const t1 = await tokenFor('sessuser'); const t2 = await tokenFor('sessuser');
+        assert.equal((await request(app).get('/api/auth/me').set(auth(t1))).status, 200);
+        assert.equal((await request(app).post('/api/auth/logout_all').set(auth(t1))).status, 200);
+        assert.equal((await request(app).get('/api/auth/me').set(auth(t1))).status, 403);
+        assert.equal((await request(app).get('/api/auth/me').set(auth(t2))).status, 403);
+
+        const t3 = await tokenFor('sessuser'); const t4 = await tokenFor('sessuser');
+        const change = await request(app).post('/api/auth/set_password').set(auth(t3)).send({ userId: 'USR-S', hash: 'a-brand-new-long-pass' });
+        assert.equal(change.status, 200);
+        assert.ok(change.body.token, 'the changing session gets a fresh token');
+        assert.equal((await request(app).get('/api/auth/me').set(auth(t4))).status, 403, 'other sessions end');
+        assert.equal((await request(app).get('/api/auth/me').set(auth(t3))).status, 403);
+        assert.equal((await request(app).get('/api/auth/me').set(auth(change.body.token))).status, 200);
+    });
+    test('REQUIRE_ADMIN_MFA needs a key to start', () => {
+        const r = spawnSync(process.execPath, ['-e', "require('./config')"], {
+            cwd: path.join(__dirname, '..'), env: { ...process.env, REQUIRE_ADMIN_MFA: 'true', MFA_KEY: '' }, encoding: 'utf8',
+        });
+        assert.equal(r.status, 1);
+        assert.match(r.stderr, /MFA_KEY/);
+    });
+});
+
+describe('deploying before the migrations have run', () => {
+    test('the site and admin keep working on the old schema', () => {
+        const r = spawnSync(process.execPath, [path.join(__dirname, 'legacy_schema.js')], { encoding: 'utf8', timeout: 120000 });
+        assert.equal(r.status, 0, r.stdout + r.stderr);
+        assert.match(r.stdout, /legacy schema OK/);
     });
 });
 

@@ -1,6 +1,6 @@
 import { type ServiceItem } from '../data/serviceData';
 import { api, getOrNull } from '../lib/apiConfig';
-import type { BackendRow } from './types';
+import { listUrl, type BackendRow, type ContentStatus, type ListOptions } from './types';
 
 export type { ServiceItem };
 
@@ -29,7 +29,8 @@ const mapBackendToServiceItem = (item: BackendRow): ServiceItemWithMedia => {
         tag: item.tag,
         imageUrl: item.image_url || item.imageUrl,
         details: item.details,
-        detailsAm: item.details_am || item.detailsAm
+        detailsAm: item.details_am || item.detailsAm,
+        status: item.status as ContentStatus | undefined
     };
 
     // Enhanced fallback for images if not provided by backend
@@ -50,8 +51,8 @@ const mapBackendToServiceItem = (item: BackendRow): ServiceItemWithMedia => {
  * Service to handle institutional services data with MySQL backend.
  */
 export const serviceService = {
-    getServiceContent: async (options: { summary?: boolean } = {}): Promise<ServiceContent> => {
-        const list = options.summary ? '/services?summary=1' : '/services';
+    getServiceContent: async (options: ListOptions = {}): Promise<ServiceContent> => {
+        const list = listUrl('/services', options);
         try {
             const [headerData, rawItemsData] = await Promise.all([
                 getOrNull<ServiceContent['header']>('/content/services_header'),
