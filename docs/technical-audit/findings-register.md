@@ -56,3 +56,4 @@ Needs separate authorization: live-site checks (TLS, headers, exposed paths such
 | (doc 15) | CMS had no workflow, history, trash, audit or media library | Fixed in Stage 5 (T-037..T-040); publications, laboratory directory and request tracking await decisions |
 | (doc 18) | No monitoring, logs, backups or deployment process | Tooling built and tested locally in Stage 6 (JSON logs, backups with restore check, release package, smoke test, CI templates, runbook); still needs the host-side setup, alert recipients and an off-server backup location |
 | F-013 | Manual zip deploys | Replaced by a checksummed release package and a documented release/rollback procedure; automated deploy awaits SSH/Git access |
+| (doc 16) | Advanced multilingual search | Built in Stage 7 (T-048); needs real-query review by a native speaker. Dashboards and AI assistance assessed, not built (doc 35) |

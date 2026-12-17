@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { FileText, Search, Database, ArrowDownToLine } from 'lucide-react';
 import { resourceService, type ResourceContent } from '../services/resourceService';
 import { useTranslation } from 'react-i18next';
+import { Link } from '../components/common/LocalizedLink';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
@@ -209,6 +210,7 @@ const Downloads = () => {
                         <div className="flex items-center gap-3 text-slate-500 font-mono text-xs font-black uppercase tracking-widest">
                             Institutional Resource Repository
                         </div>
+                        <Link to="/open-data" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-emerald-800 underline">{t('openData.title')} (CSV, JSON)</Link>
                     </div>
                 </div>
             </section>

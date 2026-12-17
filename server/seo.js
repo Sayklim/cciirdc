@@ -9,8 +9,8 @@ const config = require('./config');
 const { logger } = require('./logger');
 
 const distPath = path.resolve(__dirname, 'dist');
-const PAGES = ['/', '/about', '/services', '/news', '/gallery', '/downloads', '/contact'];
-const NAV_KEYS = { '/': 'nav.home', '/about': 'nav.about', '/services': 'nav.services', '/news': 'nav.news', '/gallery': 'nav.gallery', '/downloads': 'nav.downloads', '/contact': 'nav.contact' };
+const PAGES = ['/', '/about', '/services', '/news', '/gallery', '/downloads', '/open-data', '/contact'];
+const NAV_KEYS = { '/': 'nav.home', '/about': 'nav.about', '/services': 'nav.services', '/news': 'nav.news', '/gallery': 'nav.gallery', '/downloads': 'nav.downloads', '/open-data': 'openData.title', '/contact': 'nav.contact' };
 const HOME_TITLE = 'CCIIRDC | Ethiopian Chemical & Construction Research';
 const ORG_NAME = 'Chemical and Construction Inputs Industry Research and Development Center';
 
@@ -30,6 +30,7 @@ function resolveRoute(pathname) {
     if ((m = /^\/news\/([^/]+)$/.exec(p))) return { lang, base: p, kind: 'news', id: decodeURIComponentSafe(m[1]) };
     if ((m = /^\/services\/([^/]+)$/.exec(p))) return { lang, base: p, kind: 'service', id: decodeURIComponentSafe(m[1]) };
     if (p === '/login' || p === '/admin' || p.startsWith('/admin/')) return { lang, base: p, kind: 'private' };
+    if (p === '/search') return { lang, base: p, kind: 'search' };
     return { lang, base: p, kind: 'unknown' };
 }
 function decodeURIComponentSafe(s) { try { return decodeURIComponent(s); } catch { return s; } }
@@ -115,6 +116,12 @@ async function buildMeta(route) {
                 publisher: { '@type': 'Organization', name: ORG_NAME, logo: { '@type': 'ImageObject', url: abs('/logo.png') } },
             });
         }
+        return { status: 200, meta };
+    }
+    if (route.kind === 'search') {
+        meta.title = `${dig(tr, 'search.title') || 'Search'} | CCIIRDC`;
+        meta.robots = 'noindex, follow'; // result pages are not worth indexing
+        meta.alternates = null;
         return { status: 200, meta };
     }
     if (route.kind === 'private') { meta.robots = 'noindex, nofollow'; meta.title = 'Staff sign-in | CCIIRDC'; return { status: 200, meta }; }

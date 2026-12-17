@@ -28,6 +28,8 @@ const LoginPage = lazy(() => import('./pages/Login'));
 const Gallery = lazy(() => import('./pages/Gallery'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const Search = lazy(() => import('./pages/Search'));
+const OpenData = lazy(() => import('./pages/OpenData'));
 
 const PageLoader = () => (
   <div className="min-h-screen flex items-center justify-center bg-[#F0FDF9] relative overflow-hidden">
@@ -51,7 +53,7 @@ const PageLoader = () => (
 
 const ROUTE_TITLE_KEYS: Record<string, string> = {
   '/': 'nav.home', '/about': 'nav.about', '/services': 'nav.services', '/news': 'nav.news',
-  '/gallery': 'nav.gallery', '/downloads': 'nav.downloads', '/contact': 'nav.contact',
+  '/gallery': 'nav.gallery', '/downloads': 'nav.downloads', '/open-data': 'openData.title', '/contact': 'nav.contact',
 };
 
 // Sets a per-page title and description (translated) for list pages; detail pages set their own.
@@ -140,6 +142,8 @@ const publicRoutes = (
     <Route path="gallery" element={<Gallery />} />
     <Route path="downloads" element={<Downloads />} />
     <Route path="contact" element={<Contact />} />
+    <Route path="search" element={<Search />} />
+    <Route path="open-data" element={<OpenData />} />
     <Route path="*" element={<NotFound />} />
   </>
 );

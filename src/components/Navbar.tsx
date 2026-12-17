@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Link } from './common/LocalizedLink';
 import { stripLang, localize, isPrivatePath } from '../lib/localePath';
-import { Menu, X, Globe, LayoutDashboard, ChevronRight } from 'lucide-react';
+import { Menu, X, Globe, LayoutDashboard, ChevronRight, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -169,6 +169,9 @@ const Navbar = () => {
                     {/* ── Desktop Actions ── */}
                     <div className="hidden lg:flex items-center gap-2">
                         <div className="h-5 w-px bg-slate-200 mx-1" />
+                        <Link to="/search" aria-label={t('search.title')} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100">
+                            <Search className="h-5 w-5" aria-hidden="true" />
+                        </Link>
 
                         <motion.button
                             whileHover={{ scale: 1.05 }}
@@ -194,6 +197,9 @@ const Navbar = () => {
 
                     {/* ── Mobile Controls ── */}
                     <div className="lg:hidden flex items-center gap-2">
+                        <Link to="/search" aria-label={t('search.title')} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100">
+                            <Search className="h-5 w-5" aria-hidden="true" />
+                        </Link>
                         <button
                             onClick={toggleLanguage}
                             aria-label={`${t('a11y.language')}: ${i18n.language === 'en' ? 'አማርኛ' : 'English'}`}

@@ -30,6 +30,8 @@ api.use('/content', require('./content'));
 api.use('/feedback', require('./feedback'));
 api.use('/contact', require('./contact'));
 api.use('/client-errors', require('./client-errors'));
+api.use('/search', require('./search'));
+api.use('/open-data', require('./open-data'));
 api.use('/uploads', require('./uploads'));
 api.use('/media', require('./media'));
 api.use('/audit', require('./audit'));

@@ -213,5 +213,38 @@
         "error": "Your message could not be sent. Please try again later.",
         "rateLimited": "Too many messages were sent. Please try again later.",
         "sending": "Sending…"
+    },
+    "search": {
+        "title": "Search",
+        "label": "Search the website",
+        "placeholder": "Search news, services and documents",
+        "button": "Search",
+        "filter": "Filter results by type",
+        "tooShort": "Type at least 2 characters.",
+        "searching": "Searching…",
+        "error": "Search is not available right now. Please try again in a moment.",
+        "resultsCount": "{{count}} result(s)",
+        "partial": "No item contains all your words, so items that match some of them are shown.",
+        "noResults": "Nothing found for “{{q}}”.",
+        "tryAgain": "Check the spelling, try fewer words, or search in Amharic or English.",
+        "loadMore": "Show {{count}} more",
+        "openFile": "Open the file",
+        "types": {
+            "all": "All",
+            "news": "News",
+            "service": "Services",
+            "gallery": "Gallery",
+            "resource": "Documents"
+        }
+    },
+    "openData": {
+        "title": "Open data",
+        "intro": "Lists of the news, services, documents and gallery items published on this website, in formats that spreadsheets and programs can read.",
+        "dataset": "Dataset",
+        "download": "Download",
+        "licence": "Licence: {{licence}}",
+        "noLicence": "The institution has not chosen a licence for this data yet. Please ask CCIIRDC before reusing it.",
+        "note": "The files contain only what is already public on the website and are updated whenever the content changes. CSV files open in Excel with Amharic text intact.",
+        "error": "The list of datasets could not be loaded. Please try again later."
     }
 }

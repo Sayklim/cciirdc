@@ -27,6 +27,7 @@ Create staging as a **second Plesk subscription or subdomain with its own databa
 | `EDITORS_CAN_PUBLISH` | optional | `true` lets editors publish directly |
 | `NOINDEX` | staging only | `true` |
 | `TRUST_PROXY` | check with host | number of proxies in front of Node (default 1 in production) |
+| `OPEN_DATA_LICENSE` | optional | licence text shown with the open data downloads; empty until decided |
 | `LOG_LEVEL` | optional | `info` (default), `warn`, `debug` |
 | `BACKUP_DIR` | for backups | where backups are written (outside the application folder) |
 | `CSP_REPORT_ONLY` | emergency | `true` logs instead of blocks if a security header breaks the site |
@@ -62,7 +63,7 @@ Create staging as a **second Plesk subscription or subdomain with its own databa
 | Release health | `node scripts/smoke.cjs https://<site>` after each release and weekly | any failure | developer |
 | Disk and memory | Plesk resource monitor / host alerts | disk over 80% | host admin |
 | Errors | read the application log (below) weekly | a burst of `"level":"error"` lines | developer |
-Logs are JSON, one line per event, on standard output (Plesk keeps them under the Node.js application "Logs" / the domain's log folder: **confirm the location with the host**). Every request has a `reqId` that is also returned to the browser in the `X-Request-Id` header, so one incident can be followed end to end. Useful searches: errors `"level":50`; failed sign-ins `"failed login"`; browser crashes `"client error"`; slow requests `"ms":` above 2000. Passwords, tokens and codes are never logged.
+Logs are JSON, one line per event, on standard output (Plesk keeps them under the Node.js application "Logs" / the domain's log folder: **confirm the location with the host**). Every request has a `reqId` that is also returned to the browser in the `X-Request-Id` header, so one incident can be followed end to end. Search log lines are `"search"` with `total` and `ms`; searches that found nothing include `zeroResultQuery`: review them monthly to improve content and run `node tools/search_eval.js` on a judged list. Useful searches: errors `"level":50`; failed sign-ins `"failed login"`; browser crashes `"client error"`; slow requests `"ms":` above 2000. Passwords, tokens and codes are never logged.
 
 ## 7. Incident response
 **Severity:** S1 site down, defaced, or personal data exposed; S2 admin unusable or a key feature broken; S3 minor.

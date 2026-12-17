@@ -753,6 +753,101 @@ describe('operations: logging, browser error reports, staging mode', () => {
     });
 });
 
+describe('search', () => {
+    const search = (q, extra = '') => request(app).get(`/api/search?q=${encodeURIComponent(q)}${extra}`);
+    test('finds published content in both languages; drafts, trash and legacy images stay out', async () => {
+        const ad = await tokenFor('admin1'); const ed = await tokenFor('editor1');
+        const mk = (id, body, t = ad) => request(app).post('/api/news').set(auth(t)).send({ id, status: 'published', ...body });
+        await mk('S-CEMENT', { title: 'Volcanic ash cement trial', titleAm: 'የሲሚንቶ ሙከራ ውጤት', description: 'Pilot of a low-carbon blend', descriptionAm: 'ዝቅተኛ ካርበን የሚለቅ ድብልቅ', content: 'Full text mentions limestone calcination.', imageUrl: '/images/lab.webp' });
+        await mk('S-LEGACY', { title: 'Legacy image article about cement', imageUrl: 'data:image/png;base64,AAAA' });
+        await request(app).post('/api/news').set(auth(ed)).send({ id: 'S-DRAFT', title: 'Secret draft about cement' });
+        await mk('S-TRASH', { title: 'Trashed cement story' });
+        await request(app).delete('/api/news/S-TRASH').set(auth(ad));
+
+        const en = (await search('cement')).body;
+        const ids = en.results.map((r) => r.id);
+        assert.ok(ids.includes('S-CEMENT') && ids.includes('S-LEGACY'));
+        assert.equal(ids.includes('S-DRAFT'), false, 'drafts are never searchable');
+        assert.equal(ids.includes('S-TRASH'), false);
+        assert.equal(en.results.find((r) => r.id === 'S-LEGACY').image, null, 'base64 images are not returned');
+        const am = (await search('ሲሚንቶ')).body;
+        assert.equal(am.results[0].id, 'S-CEMENT');
+        assert.equal(am.results[0].path, '/news/S-CEMENT');
+        assert.equal(am.results[0].title, 'የሲሚንቶ ሙከራ ውጤት');
+        assert.equal((await search('ሲሚንቶ', '&lang=en')).body.results[0].title, 'Volcanic ash cement trial');
+        const body = (await search('calcination')).body;
+        assert.equal(body.results[0].id, 'S-CEMENT');
+        const snip = body.results[0].snippet;
+        assert.equal(snip.text.slice(...snip.matches[0]), 'calcination.'.slice(0, 11));
+    });
+    test('the index follows changes at once', async () => {
+        const ad = await tokenFor('admin1');
+        assert.equal((await search('zirconium')).body.total, 0);
+        await request(app).post('/api/news').set(auth(ad)).send({ id: 'S-NEW', title: 'Zirconium coating study', status: 'published' });
+        assert.equal((await search('zirconium')).body.results[0].id, 'S-NEW');
+        await request(app).put('/api/news/S-NEW/status').set(auth(ad)).send({ status: 'draft' });
+        assert.equal((await search('zirconium')).body.total, 0, 'unpublishing removes it from search');
+    });
+    test('validates input and filters by type', async () => {
+        assert.equal((await search('a')).status, 400);
+        assert.equal((await request(app).get('/api/search')).status, 400);
+        assert.equal((await search('x'.repeat(101))).status, 400);
+        const r = (await search('cement', '&type=service')).body;
+        assert.equal(r.results.every((x) => x.type === 'service'), true);
+        const limited = (await search('cement', '&limit=1&offset=0')).body;
+        assert.equal(limited.results.length, 1);
+        assert.ok(limited.total >= 2);
+        assert.equal((await search("' OR 1=1 --")).status, 200);
+        assert.equal((await search('<img src=x onerror=alert(1)>')).status, 200);
+    });
+    test('search pages are not indexed by search engines', { skip: !built && 'frontend not built' }, async () => {
+        const r = await request(app).get('/search?q=cement');
+        assert.equal(r.status, 200);
+        assert.match(r.headers['x-robots-tag'], /noindex/);
+        assert.match(r.text, /<meta name="robots" content="noindex, follow"/);
+    });
+});
+
+describe('open data', () => {
+    test('lists the datasets and states clearly that no licence is chosen yet', async () => {
+        const r = (await request(app).get('/api/open-data')).body;
+        assert.equal(r.license, null);
+        assert.match(r.licenseNote, /not yet chosen/);
+        assert.deepEqual(r.datasets.map((d) => d.id), ['news', 'services', 'resources', 'gallery']);
+        assert.match(r.datasets[0].csv, /^https:\/\/site\.example\.test\/api\/open-data\/news\.csv$/);
+    });
+    test('JSON contains only published items, with absolute links and no images', async () => {
+        const ad = await tokenFor('admin1');
+        await request(app).post('/api/news').set(auth(ad)).send({ id: 'OD-LIVE', title: 'Open "data" item', titleAm: 'ክፍት መረጃ', description: 'line one\nline two', status: 'published', imageUrl: '/images/lab.webp' });
+        await request(app).post('/api/news').set(auth(ad)).send({ id: 'OD-DRAFT', title: 'Not public', status: 'draft' });
+        const r = await request(app).get('/api/open-data/news.json');
+        assert.equal(r.status, 200);
+        assert.match(r.headers['cache-control'], /public/);
+        const item = r.body.items.find((i) => i.id === 'OD-LIVE');
+        assert.equal(item.url, 'https://site.example.test/news/OD-LIVE');
+        assert.equal(r.body.items.some((i) => i.id === 'OD-DRAFT'), false);
+        assert.equal(JSON.stringify(r.body).includes('imageUrl'), false);
+        assert.equal(r.body.count, r.body.items.length);
+    });
+    test('CSV opens correctly in a spreadsheet: BOM, quoting, Amharic, and no formula injection', async () => {
+        const ad = await tokenFor('admin1');
+        await request(app).post('/api/news').set(auth(ad)).send({ id: 'OD-CSV', title: '=HYPERLINK("http://evil.example")', titleAm: 'ሲሚንቶ, ኬሚካል', description: 'say "hi"\nsecond line', status: 'published' });
+        const r = await request(app).get('/api/open-data/news.csv').buffer(true).parse((res, cb) => { const chunks = []; res.on('data', (c) => chunks.push(c)); res.on('end', () => cb(null, Buffer.concat(chunks))); });
+        assert.match(r.headers['content-type'], /text\/csv; charset=utf-8/);
+        assert.match(r.headers['content-disposition'], /attachment; filename="cciirdc-news\.csv"/);
+        const text = r.body.toString('utf8');
+        assert.equal(text.charCodeAt(0), 0xfeff);
+        assert.match(text.split('\r\n')[0], /^\uFEFFid,title_en,title_am,/);
+        const row = text.split('\r\n').find((l) => l.startsWith('OD-CSV,')) || text.slice(text.indexOf('OD-CSV,'));
+        assert.ok(row.includes(`"'=HYPERLINK(""http://evil.example"")"`), 'formula-looking text is neutralized and quoted');
+        assert.ok(text.includes('"ሲሚንቶ, ኬሚካል"'));
+        assert.ok(text.includes('"say ""hi""\nsecond line"'));
+    });
+    test('unknown datasets and traversal attempts return 404', async () => {
+        for (const p of ['users.json', 'news.xml', '..%2Fusers.json', 'news', 'constructor.json']) assert.equal((await request(app).get(`/api/open-data/${p}`)).status, 404, p);
+    });
+});
+
 describe('frontend serving', () => {
     test('unknown API route is JSON 404; missing asset is 404; SPA route serves index when built', async () => {
         assert.equal((await request(app).get('/api/nope')).status, 404);

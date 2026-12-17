@@ -24,6 +24,8 @@ server/
   create_admin.js        creates or resets an administrator from environment variables
   logger.js              JSON logging (pino), request ids; never log secrets
   tools/backup.js, restore_check.js, restore.js, anonymize_staging.js   see docs/RUNBOOK.md
+  search/                text.js (Amharic folding), engine.js (index, ranking, snippets), service.js (builds from the database), evaluate.js
+  routes/search.js, routes/open-data.js   public search and open data lists
   seo.js                 robots.txt, sitemap.xml and per-page <head> data (title, canonical, hreflang, JSON-LD)
   permissions.js         who may do what (one table); the server and the admin UI both use it
   audit.js / revisions.js  activity log and per-item version history

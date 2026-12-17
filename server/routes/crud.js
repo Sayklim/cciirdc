@@ -16,9 +16,12 @@ const { handleError } = require('../security');
 const { badRequest, notFound, n } = require('./http');
 const { hasColumn } = require('../columns');
 const { parseDisplayDate } = require('../dates');
+const { invalidate: invalidateSearch } = require('../search/service');
 
 function crudRouter({ table, label, idPrefix, schema, normalize, columns, getById = false, dated = false, heavy = [] }) {
     const router = express.Router();
+    // Any successful change makes the search index rebuild on the next search
+    router.use((req, res, next) => { if (req.method !== 'GET') res.on('finish', () => { if (res.statusCode < 400) invalidateSearch(); }); next(); });
     const staff = [authenticateToken, requirePermission('content.create')];
     const hasWorkflow = () => hasColumn(table, 'status');
 
