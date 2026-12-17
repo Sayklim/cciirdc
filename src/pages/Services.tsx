@@ -16,6 +16,7 @@ import {
     ArrowUpRight
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Skeleton, LoadingRegion } from '../components/ui/Skeleton';
 import MessageForm from '../components/forms/MessageForm';
 import { serviceService, type ServiceContent } from '../services/serviceService';
 import { clsx, type ClassValue } from 'clsx';
@@ -217,9 +218,11 @@ const Services = () => {
                                     </div>
                                 </div>
                             </motion.div>
-                        )) : Array(6).fill(0).map((_, i) => (
-                            <div key={i} className="sci-card h-[600px] bg-white animate-pulse rounded-[2.5rem]" />
-                        ))}
+                        )) : (
+                            <LoadingRegion label={t('ui.loading')} className="contents">
+                                {Array(6).fill(0).map((_, i) => <Skeleton key={i} className="h-[420px] rounded-3xl" />)}
+                            </LoadingRegion>
+                        )}
                     </div>
                 </div>
             </section>
@@ -291,7 +294,7 @@ const Services = () => {
                                         }}
                                     />
                                 ) : (
-                                    <div className="h-14 w-full bg-white border border-slate-200 animate-pulse rounded-2xl" />
+                                    <Skeleton className="h-14 w-full rounded-2xl" />
                                 )}
                             </div>
                         </div>

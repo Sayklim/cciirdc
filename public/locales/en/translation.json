@@ -246,5 +246,18 @@
         "noLicence": "The institution has not chosen a licence for this data yet. Please ask CCIIRDC before reusing it.",
         "note": "The files contain only what is already public on the website and are updated whenever the content changes. CSV files open in Excel with Amharic text intact.",
         "error": "The list of datasets could not be loaded. Please try again later."
+    },
+    "ui": {
+        "loading": "Loading",
+        "breadcrumb": "Breadcrumb",
+        "pagination": "Pagination",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {{n}}",
+        "home": "Home",
+        "noResultsTitle": "Nothing found",
+        "noResultsText": "Try a different search or clear the filters.",
+        "clearFilters": "Clear filters",
+        "showing": "Showing {{from}}–{{to}} of {{total}}"
     }
 }

@@ -5,6 +5,8 @@ import { FileText, Search, Database, ArrowDownToLine } from 'lucide-react';
 import { resourceService, type ResourceContent } from '../services/resourceService';
 import { useTranslation } from 'react-i18next';
 import { Link } from '../components/common/LocalizedLink';
+import EmptyState from '../components/ui/EmptyState';
+import { Skeleton } from '../components/ui/Skeleton';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
@@ -175,16 +177,19 @@ const Downloads = () => {
                                         </motion.tr>
                                     )) : (
                                         Array(5).fill(0).map((_, i) => (
-                                            <tr key={i} className="animate-pulse">
-                                                <td className="px-10 py-8"><div className="flex items-center gap-6"><div className="h-14 w-14 bg-slate-50 rounded-2xl" /><div className="space-y-2"><div className="h-5 w-48 bg-slate-50 rounded" /><div className="h-3 w-32 bg-slate-50 rounded" /></div></div></td>
-                                                <td className="px-10 py-8"><div className="h-6 w-20 bg-slate-50 rounded" /></td>
-                                                <td className="px-10 py-8"><div className="h-4 w-16 bg-slate-50 rounded" /></td>
-                                                <td className="px-10 py-8 text-right"><div className="h-12 w-12 bg-slate-50 rounded-2xl ml-auto" /></td>
+                                            <tr key={i} aria-hidden="true">
+                                                <td className="px-10 py-8"><div className="flex items-center gap-6"><Skeleton className="h-14 w-14 rounded-2xl" /><div className="space-y-2"><Skeleton className="h-5 w-48 rounded" /><Skeleton className="h-3 w-32 rounded" /></div></div></td>
+                                                <td className="px-10 py-8"><Skeleton className="h-6 w-20 rounded" /></td>
+                                                <td className="px-10 py-8"><Skeleton className="h-4 w-16 rounded" /></td>
+                                                <td className="px-10 py-8 text-right"><Skeleton className="h-12 w-12 rounded-2xl ml-auto" /></td>
                                             </tr>
                                         ))
                                     )}
                                 </tbody>
                             </table>
+                            {isReady && filteredResources.length === 0 && (
+                                <EmptyState icon={<FileText className="h-7 w-7" />} title={t('ui.noResultsTitle')} description={t('ui.noResultsText')} />
+                            )}
                         </div>
 
                         <div className="p-10 bg-slate-50/50 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-8">

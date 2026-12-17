@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, Calendar, Tag, Share2, ArrowRight, Shield, Clock, ChevronRight, FlaskConical, Sparkles } from 'lucide-react';
 import { newsService } from '../services/newsService';
 import { type NewsItem } from '../data/newsData';
+import Breadcrumb from '../components/ui/Breadcrumb';
 import { useTranslation } from 'react-i18next';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -76,6 +77,15 @@ const NewsDetail = () => {
         <div className="min-h-screen bg-white">
             
             {/* ── Cinematic Hero Header ── */}
+            <div className="bg-emerald-950 pt-24 lg:pt-28">
+                <div className="compact-container">
+                    <Breadcrumb
+                        tone="light"
+                        label={t('ui.breadcrumb')}
+                        items={[{ label: t('ui.home'), to: '/' }, { label: t('nav.news'), to: '/news' }, { label: isAmharic && item.titleAm ? item.titleAm : item.title }]}
+                    />
+                </div>
+            </div>
             <div className="relative h-[65vh] bg-emerald-950 overflow-hidden">
                 <motion.img
                     initial={{ scale: 1.1, opacity: 0 }}
@@ -96,13 +106,6 @@ const NewsDetail = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8 }}
                         >
-                            <Link
-                                to="/news"
-                                className="inline-flex items-center text-amber-500 font-mono text-xs mb-12 hover:text-white transition-colors group"
-                            >
-                                <ArrowLeft className="mr-4 h-4 w-4 group-hover:-translate-x-2 transition-transform" />
-                                {t('pages.news.detail.editorial')}
-                            </Link>
 
                             <div className="flex flex-wrap items-center gap-6 mb-10">
                                 <span className="inline-block px-5 py-1.5 bg-emerald-600 text-white font-mono text-xs font-bold rounded-full shadow-lg">

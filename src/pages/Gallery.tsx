@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Camera, Calendar, MapPin, ZoomIn, X, Shield } from 'lucide-react';
 import { galleryService, type GalleryContent, type GalleryItem } from '../services/galleryService';
+import { Skeleton, LoadingRegion } from '../components/ui/Skeleton';
+import EmptyState from '../components/ui/EmptyState';
 import { useTranslation } from 'react-i18next';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -12,7 +14,7 @@ function cn(...inputs: ClassValue[]) {
 }
 
 const Gallery = () => {
-    const { i18n } = useTranslation();
+    const { t, i18n } = useTranslation();
     const isAmharic = i18n.language === 'am';
     const [content, setContent] = useState<GalleryContent | null>(null);
     const [activeFilter, setActiveFilter] = useState('ALL');
@@ -173,21 +175,19 @@ const Gallery = () => {
                                     </motion.div>
                                 );
                             }) : (
-                                Array(4).fill(0).map((_, i) => (
-                                    <div key={i} className="sci-card bg-white animate-pulse rounded-[2.5rem]" />
-                                ))
+                                <LoadingRegion label={t('ui.loading')} className="contents">
+                                    {Array(4).fill(0).map((_, i) => <Skeleton key={i} className="aspect-[4/3] rounded-3xl" />)}
+                                </LoadingRegion>
                             )}
                         </AnimatePresence>
                     </motion.div>
 
-                    {filteredItems.length === 0 && (
-                        <div className="py-40 text-center relative z-10">
-                            <div className="h-20 w-20 bg-emerald-50 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-sm border border-emerald-100">
-                                <Camera className="h-8 w-8 text-emerald-200" />
-                            </div>
-                            <h3 className="text-2xl font-bold text-slate-500 tracking-tight">{isAmharic ? 'ምንም ምስል አልተገኘም' : 'Archive Empty'}</h3>
-                            <p className="font-mono text-xs text-slate-500 mt-4 font-bold">{isAmharic ? 'የፍለጋ ውጤት የለም' : 'No visual records match filter'}</p>
-                        </div>
+                    {isReady && filteredItems.length === 0 && (
+                        <EmptyState
+                            icon={<Camera className="h-7 w-7" />}
+                            title={isAmharic ? 'ምንም ምስል አልተገኘም' : 'No images found'}
+                            description={isAmharic ? 'የፍለጋ ውጤት የለም' : 'No images match the selected filter.'}
+                        />
                     )}
                 </div>
             </section>

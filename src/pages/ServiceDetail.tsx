@@ -1,10 +1,10 @@
+import { pickLang } from '../lib/utils';
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { Link } from '../components/common/LocalizedLink';
 import { useLocalizedNavigate } from '../lib/useLocalizedNavigate';
 import { motion } from 'framer-motion';
 import {
-    ArrowLeft,
     Settings,
     Zap,
     ShieldCheck,
@@ -17,6 +17,7 @@ import {
     FlaskConical
 } from 'lucide-react';
 import { serviceService, type ServiceItemWithMedia } from '../services/serviceService';
+import Breadcrumb from '../components/ui/Breadcrumb';
 import { useTranslation } from 'react-i18next';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -67,6 +68,15 @@ const ServiceDetail = () => {
         <div className="min-h-screen bg-white selection:bg-amber-500 selection:text-white">
             
             {/* ── Cinematic Hero Header ── */}
+            <div className="bg-emerald-950 pt-24 lg:pt-28">
+                <div className="compact-container">
+                    <Breadcrumb
+                        tone="light"
+                        label={t('ui.breadcrumb')}
+                        items={[{ label: t('ui.home'), to: '/' }, { label: t('nav.services'), to: '/services' }, { label: pickLang(isAmharic, item.titleAm, item.title) }]}
+                    />
+                </div>
+            </div>
             <div className="relative h-[80vh] bg-emerald-950 overflow-hidden">
                 {item.imageUrl ? (
                     <motion.img
@@ -94,13 +104,6 @@ const ServiceDetail = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                         >
-                            <button
-                                onClick={() => navigate(-1)}
-                                className="inline-flex items-center text-amber-500 font-mono text-xs mb-12 hover:text-white transition-all group cursor-pointer"
-                            >
-                                <ArrowLeft className="mr-4 h-4 w-4 group-hover:-translate-x-3 transition-transform" />
-                                {isAmharic ? "ወደ ኋላ ተመለስ" : "BACK TO SERVICES"}
-                            </button>
 
                             <div className="flex flex-wrap items-center gap-6 mb-12">
                                 <motion.span 

@@ -2,11 +2,17 @@ import { pickLang } from '../lib/utils';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from '../components/common/LocalizedLink';
-import { Search, ArrowRight, Rocket, Calendar, Sparkles, Binary } from 'lucide-react';
+import { Search, ArrowRight, Calendar, Sparkles, Binary } from 'lucide-react';
 import { newsService, type NewsContent } from '../services/newsService';
 import { useTranslation } from 'react-i18next';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
+import Pagination from '../components/ui/Pagination';
+import EmptyState from '../components/ui/EmptyState';
+import Button from '../components/ui/Button';
+import { Skeleton, LoadingRegion } from '../components/ui/Skeleton';
+
+const PAGE_SIZE = 9;
 
 function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));
@@ -17,6 +23,7 @@ const News = () => {
     const isAmharic = i18n.language === 'am';
     const [content, setContent] = useState<NewsContent | null>(null);
     const [searchQuery, setSearchQuery] = useState('');
+    const [page, setPage] = useState(1);
 
     useEffect(() => {
         const fetchContent = async () => {
@@ -35,6 +42,11 @@ const News = () => {
     ) || [];
 
     const featuredNews = filteredNews[0];
+    const gridItems = filteredNews.slice(searchQuery ? 0 : 1);
+    const pageCount = Math.max(1, Math.ceil(gridItems.length / PAGE_SIZE));
+    const currentPage = Math.min(page, pageCount);
+    const pageItems = gridItems.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+    const goToPage = (n: number) => { setPage(n); document.getElementById('news-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
     return (
         <div className="min-h-screen bg-white">
@@ -85,7 +97,7 @@ const News = () => {
                             <input
                                 type="text"
                                 value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
+                                onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
                                 placeholder={t('pages.news.query')}
                                 className={cn(
                                     "w-full bg-white border border-emerald-100 rounded-2xl pl-16 pr-8 py-5 text-slate-900 font-bold text-sm focus:ring-4 focus:ring-emerald-50 focus:border-emerald-600 outline-none transition-all shadow-sm",
@@ -171,14 +183,14 @@ const News = () => {
                             </motion.div>
                         )
                     ) : (
-                        <div className="sci-card h-[550px] bg-white animate-pulse mb-24 rounded-[3.5rem]" />
+                        <Skeleton className="mb-24 h-[420px] rounded-3xl" />
                     )
                 )}
 
                 {/* ── News Grid ── */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div id="news-grid" className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 lg:grid-cols-3 gap-10 scroll-mt-28">
                     {isReady ? (
-                        filteredNews.slice(searchQuery ? 0 : 1).map((item, i) => (
+                        pageItems.map((item, i) => (
                             <motion.div
                                 key={item.id}
                                 initial={{ opacity: 0, y: 30 }}
@@ -242,28 +254,27 @@ const News = () => {
                             </motion.div>
                         ))
                     ) : (
-                        Array(3).fill(0).map((_, i) => (
-                            <div key={i} className="sci-card h-[500px] bg-white animate-pulse rounded-[2.5rem]" />
-                        ))
+                        <LoadingRegion label={t('ui.loading')} className="contents">
+                            {Array(3).fill(0).map((_, i) => <Skeleton key={i} className="h-[420px] rounded-3xl" />)}
+                        </LoadingRegion>
                     )}
                 </div>
 
-                {/* ── Extended Scan CTA ── */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    className="mt-32 flex flex-col items-center"
-                >
-                    <div className="h-px w-24 bg-slate-100 mb-16" />
-                    <button className={cn(
-                        "btn-primary px-14 py-5 flex items-center gap-6 group shadow-xl",
-                        isAmharic && "Amharic-font"
-                    )}>
-                        <Rocket className="h-5 w-5 group-hover:-translate-y-2 transition-transform duration-500" />
-                        {t('pages.news.extended_scan')}
-                    </button>
-                    <div className="mt-12 font-mono text-xs font-bold text-slate-500 opacity-60">CCIIRDC News Archive</div>
-                </motion.div>
+                {isReady && filteredNews.length === 0 && (
+                    <EmptyState
+                        title={t('ui.noResultsTitle')}
+                        description={t('ui.noResultsText')}
+                        action={searchQuery ? <Button variant="secondary" onClick={() => { setSearchQuery(''); setPage(1); }}>{t('ui.clearFilters')}</Button> : undefined}
+                    />
+                )}
+
+                <Pagination
+                    className="mt-16"
+                    page={currentPage}
+                    pageCount={pageCount}
+                    onChange={goToPage}
+                    labels={{ nav: t('ui.pagination'), previous: t('ui.previous'), next: t('ui.next'), page: n => t('ui.page', { n }) }}
+                />
             </div>
         </div>
     );
