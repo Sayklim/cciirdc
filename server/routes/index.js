@@ -4,15 +4,18 @@ const pool = require('../db');
 const V = require('../validators');
 const crudRouter = require('./crud');
 const { apiLimiter } = require('../security');
+const { logger } = require('../logger');
+const config = require('../config');
+const pkg = require('../package.json');
 
 const api = express.Router();
 
 api.get('/health', async (req, res) => {
     try {
         await pool.query('SELECT 1');
-        res.json({ status: 'ok', uptime: Math.round(process.uptime()) });
+        res.json({ status: 'ok', uptime: Math.round(process.uptime()), version: pkg.version });
     } catch (error) {
-        console.error('[health] database check failed:', error.code || error.message);
+        logger.error({ code: error.code, msg: error.message }, 'health check: database unavailable');
         res.status(503).json({ status: 'unavailable' });
     }
 });
@@ -26,6 +29,7 @@ api.use('/users', require('./users'));
 api.use('/content', require('./content'));
 api.use('/feedback', require('./feedback'));
 api.use('/contact', require('./contact'));
+api.use('/client-errors', require('./client-errors'));
 api.use('/uploads', require('./uploads'));
 api.use('/media', require('./media'));
 api.use('/audit', require('./audit'));

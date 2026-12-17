@@ -3,6 +3,7 @@ const helmet = require('helmet');
 const cors = require('cors');
 const { rateLimit, ipKeyGenerator } = require('express-rate-limit');
 const config = require('./config');
+const { logger } = require('./logger');
 
 const tooMany = (message) => ({ message });
 
@@ -72,6 +73,11 @@ const uploadLimiter = rateLimit({
     ...limiterBase, windowMs: 10 * 60 * 1000, limit: 60,
     message: tooMany('Too many uploads. Please try again later.'),
 });
+// Browser crash reports: a few per visitor and window, so a broken page cannot flood the log
+const clientErrorLimiter = rateLimit({
+    ...limiterBase, windowMs: 10 * 60 * 1000, limit: 20,
+    message: tooMany('Too many reports.'),
+});
 const apiLimiter = rateLimit({
     ...limiterBase, windowMs: 60 * 1000, limit: 300,
     message: tooMany('Too many requests.'),
@@ -79,7 +85,7 @@ const apiLimiter = rateLimit({
 
 // Logs details server-side only; clients get a generic message.
 function handleError(res, error, context = '') {
-    console.error(`[error]${context ? ' ' + context : ''}`, error && error.code ? `${error.code}: ${error.message}` : error);
+    logger.error({ reqId: res.req && res.req.id, context, code: error && error.code, msg: error && error.message, stack: error && error.code ? undefined : error && error.stack }, 'request failed');
     if (error && error.code === 'ER_DUP_ENTRY') return res.status(409).json({ message: 'Record already exists' });
     return res.status(500).json({ message: 'Internal server error' });
 }
@@ -93,11 +99,11 @@ function errorMiddleware(err, req, res, next) {
     if (err && (err.type === 'entity.parse.failed' || err instanceof SyntaxError)) {
         return res.status(400).json({ message: 'Malformed JSON body' });
     }
-    console.error('[unhandled]', err);
+    logger.error({ reqId: req.id, msg: err && err.message, stack: err && err.stack }, 'unhandled error');
     return res.status(500).json({ message: 'Internal server error' });
 }
 
 module.exports = {
     securityHeaders, corsMiddleware, loginLimiter, loginIpLimiter, mfaLimiter,
-    feedbackLimiter, contactLimiter, uploadLimiter, apiLimiter, handleError, errorMiddleware,
+    feedbackLimiter, contactLimiter, uploadLimiter, clientErrorLimiter, apiLimiter, handleError, errorMiddleware,
 };

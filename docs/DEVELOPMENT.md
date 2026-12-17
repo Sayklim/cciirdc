@@ -22,6 +22,8 @@ server/
   db.js                  mysql2 pool
   schema.sql             table definitions (no seed data)
   create_admin.js        creates or resets an administrator from environment variables
+  logger.js              JSON logging (pino), request ids; never log secrets
+  tools/backup.js, restore_check.js, restore.js, anonymize_staging.js   see docs/RUNBOOK.md
   seo.js                 robots.txt, sitemap.xml and per-page <head> data (title, canonical, hreflang, JSON-LD)
   permissions.js         who may do what (one table); the server and the admin UI both use it
   audit.js / revisions.js  activity log and per-item version history
@@ -40,6 +42,9 @@ docs/technical-audit/    audit, roadmap, implementation logs
 | Frontend dev server | `npm run dev` |
 | Type check / lint / unit tests | `npm run typecheck`, `npm run lint`, `npm test` |
 | API tests | `npm run test:server` (drops and recreates the local database `cciirdc_test`; refuses any other name) |
+| Pack a release for upload | `npm run release` (builds, then writes `releases/*.zip` + checksum) |
+| Check a running site | `npm run smoke -- https://site` |
+| Everything CI runs | `npm run ci` |
 | Production build | `npm run build` (writes `server/dist` and empties it first) |
 
 ## URLs and languages

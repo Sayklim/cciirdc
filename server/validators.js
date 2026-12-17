@@ -60,6 +60,10 @@ const contactSchema = z.object({
     message: z.string().trim().min(5).max(5000),
 });
 
+const clientErrorSchema = z.object({
+    message: str(500), stack: optStr(4000), page: optStr(300), source: optStr(60), build: optStr(60),
+});
+
 const mediaSchema = z.object({ altEn: optStr(500), altAm: optStr(500) });
 
 const loginSchema = z.object({
@@ -130,6 +134,6 @@ const CONTENT_KEYS = {
 module.exports = {
     validate, checkPassword, newId, CONTENT_KEYS,
     newsSchema, serviceSchema, gallerySchema, resourceSchema, feedbackSchema,
-    loginSchema, mediaSchema, contactSchema, userCreateSchema, userUpdateSchema,
+    loginSchema, mediaSchema, clientErrorSchema, contactSchema, userCreateSchema, userUpdateSchema,
     normalizeNews, normalizeService, normalizeGallery,
 };

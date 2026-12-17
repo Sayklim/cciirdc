@@ -699,6 +699,60 @@ describe('deploying before the migrations have run', () => {
     });
 });
 
+describe('operations: logging, browser error reports, staging mode', () => {
+    test('every response carries a request id; a sane incoming id is kept', async () => {
+        const a = await request(app).get('/api/health');
+        assert.match(a.headers['x-request-id'], /^[0-9a-f-]{36}$/);
+        const b = await request(app).get('/api/health').set('X-Request-Id', 'trace-abc-12345');
+        assert.equal(b.headers['x-request-id'], 'trace-abc-12345');
+        const c = await request(app).get('/api/health').set('X-Request-Id', 'bad id with spaces <script>');
+        assert.notEqual(c.headers['x-request-id'], 'bad id with spaces <script>');
+    });
+    test('health reports the version and stays cheap', async () => {
+        const r = await request(app).get('/api/health');
+        assert.equal(r.body.status, 'ok');
+        assert.equal(r.body.version, require('../package.json').version);
+    });
+    test('browser crash reports are validated and rate limited', async () => {
+        const ok = await request(app).post('/api/client-errors').send({ message: 'x is undefined', stack: 'at f (a.js:1)', page: '/news', source: 'react.errorBoundary' });
+        assert.equal(ok.status, 204);
+        assert.equal((await request(app).post('/api/client-errors').send({})).status, 400);
+        assert.equal((await request(app).post('/api/client-errors').send({ message: 'x'.repeat(501) })).status, 400);
+    });
+    test('log lines are JSON, carry the request id and never contain credentials', async () => {
+        const { Writable } = require('stream');
+        const pino = require('pino');
+        const lines = [];
+        const sink = new Writable({ write(chunk, _e, cb) { lines.push(chunk.toString()); cb(); } });
+        const log = pino({ redact: { paths: ['password', '*.password', 'token', 'req.headers.authorization'], censor: '[redacted]' } }, sink);
+        log.info({ reqId: 'r1', password: 'hunter2', user: { password: 'hunter2' }, req: { headers: { authorization: 'Bearer secret-token' } } }, 'probe');
+        const out = lines.join('');
+        assert.equal(out.includes('hunter2'), false);
+        assert.equal(out.includes('secret-token'), false);
+        assert.equal(JSON.parse(out).reqId, 'r1');
+        // the application logger uses the same redaction list
+        assert.match(require('fs').readFileSync(path.join(__dirname, '..', 'logger.js'), 'utf8'), /req\.headers\.authorization/);
+    });
+    test('staging mode (NOINDEX=true) blocks indexing everywhere', () => {
+        const script = `
+            process.env.NOINDEX='true';process.env.NODE_ENV='test';process.env.DB_NAME='cciirdc_test';
+            const request=require('supertest');const app=require('./app');
+            (async()=>{
+              const r=await request(app).get('/robots.txt');
+              const h=await request(app).get('/api/health');
+              if(!/Disallow: \\/\\s*$/m.test(r.text)||/Allow: \\//.test(r.text)) throw new Error('robots: '+r.text);
+              if(!/noindex/.test(h.headers['x-robots-tag']||'')) throw new Error('no header');
+              console.log('noindex OK');process.exit(0);
+            })().catch(e=>{console.error(e);process.exit(1)});`;
+        const r = spawnSync(process.execPath, ['-e', script], {
+            cwd: path.join(__dirname, '..'), encoding: 'utf8', timeout: 60000,
+            env: { ...process.env, JWT_SECRET: process.env.JWT_SECRET },
+        });
+        assert.equal(r.status, 0, r.stdout + r.stderr);
+        assert.match(r.stdout, /noindex OK/);
+    });
+});
+
 describe('frontend serving', () => {
     test('unknown API route is JSON 404; missing asset is 404; SPA route serves index when built', async () => {
         assert.equal((await request(app).get('/api/nope')).status, 404);

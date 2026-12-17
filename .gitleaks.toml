@@ -1,0 +1,14 @@
+# Secret scanning rules. The default rules apply; only obvious test fixtures and examples are ignored.
+title = "CCIIRDC gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures and documentation examples (not real secrets)"
+paths = [
+  '''server/tests/.*''',
+  '''server/\.env\.example''',
+  '''src/__tests__/.*''',
+  '''docs/.*''',
+]

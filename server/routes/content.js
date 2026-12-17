@@ -4,6 +4,7 @@ const V = require('../validators');
 const { authenticateToken, requirePermission } = require('../middleware/auth');
 const { audit } = require('../audit');
 const { recordRevision } = require('../revisions');
+const { logger } = require('../logger');
 const { handleError } = require('../security');
 const { badRequest, notFound } = require('./http');
 
@@ -32,7 +33,7 @@ router.post('/:key', authenticateToken, async (req, res) => {
             [key, contentData, contentData]
         );
         try { await recordRevision(null, 'content', key, 'update', null, req.body, req.user); }
-        catch (e) { console.error('[revisions] content snapshot failed:', e.code || e.message); } // table may not exist before migration 003
+        catch (e) { logger.error({ code: e.code, key }, 'content snapshot failed'); } // table may not exist before migration 003
         await audit(req, 'content.update', 'content', key);
         res.json({ message: 'Content updated' });
     } catch (error) { handleError(res, error, 'content update'); }

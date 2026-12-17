@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const pool = require('./db');
 const config = require('./config');
+const { logger } = require('./logger');
 
 const distPath = path.resolve(__dirname, 'dist');
 const PAGES = ['/', '/about', '/services', '/news', '/gallery', '/downloads', '/contact'];
@@ -160,13 +161,14 @@ async function pageHandler(req, res, next) {
         if (meta.robots) res.set('X-Robots-Tag', meta.robots);
         res.send(applyMeta(html, meta));
     } catch (error) {
-        console.error('[seo] page render failed:', error.code || error.message);
+        logger.error({ code: error.code, msg: error.message, path: req.path }, 'page render failed (plain shell served)');
         res.status(200).set('Content-Type', 'text/html; charset=utf-8').send(html); // fall back to the plain shell
     }
 }
 
 // ---- robots.txt and sitemap.xml ----
 function robots(req, res) {
+    if (config.noindex) return res.type('text/plain').send('User-agent: *\nDisallow: /\n');
     res.type('text/plain').set('Cache-Control', 'public, max-age=3600').send(
         ['User-agent: *', 'Allow: /', 'Disallow: /admin', 'Disallow: /login', 'Disallow: /api/', 'Disallow: /en/admin', 'Disallow: /en/login',
             '', `Sitemap: ${config.siteUrl}/sitemap.xml`, ''].join('\n')
@@ -195,7 +197,7 @@ async function sitemap(req, res) {
             `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`
         );
     } catch (error) {
-        console.error('[seo] sitemap failed:', error.code || error.message);
+        logger.error({ code: error.code, msg: error.message }, 'sitemap failed');
         res.status(500).type('text/plain').send('Sitemap unavailable');
     }
 }

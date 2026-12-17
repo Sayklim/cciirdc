@@ -1,0 +1,61 @@
+# Deploys a release package to the staging or production server over SSH, then runs the smoke test,
+# and rolls back automatically if the smoke test fails.
+#
+# TEMPLATE - NOT TESTED. It assumes SSH access to the host and a folder layout described in docs/RUNBOOK.md
+# (releases/<id> + a "current" link). If the hosting plan has no SSH, use the manual steps in the runbook instead.
+# Required secrets per environment (Settings > Environments): SSH_HOST, SSH_USER, SSH_KEY, APP_DIR, SITE_URL, RESTART_COMMAND.
+# Protect the "production" environment with required reviewers so that a person approves every production deploy.
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Where to deploy
+        type: choice
+        options: [staging, production]
+        required: true
+      run_id:
+        description: CI run that built the release package (artifact "release-package")
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-package
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: release
+      - name: Verify the package checksum
+        run: cd release && sha256sum -c *.sha256
+      - name: Set up SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_KEY }}" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+      - name: Back up before changing anything (production only)
+        if: inputs.environment == 'production'
+        run: ssh -i ~/.ssh/id_deploy "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" "cd '${{ secrets.APP_DIR }}/current' && node tools/backup.js"
+      - name: Upload and unpack the new release
+        run: |
+          ID=$(basename release/*.zip .zip)
+          scp -i ~/.ssh/id_deploy release/*.zip "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.APP_DIR }}/incoming.zip"
+          ssh -i ~/.ssh/id_deploy "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" "set -e; cd '${{ secrets.APP_DIR }}'; mkdir -p releases/$ID; unzip -q -o incoming.zip -d releases/$ID; rm incoming.zip; cp -n .env releases/$ID/.env 2>/dev/null || true; (cd releases/$ID && npm ci --omit=dev); readlink current > previous_release 2>/dev/null || true; ln -sfn releases/$ID current; ${{ secrets.RESTART_COMMAND }}"
+      - name: Smoke test
+        id: smoke
+        run: node scripts/smoke.cjs "${{ secrets.SITE_URL }}"
+      - name: Roll back if the smoke test failed
+        if: failure() && steps.smoke.outcome == 'failure'
+        run: |
+          ssh -i ~/.ssh/id_deploy "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" "set -e; cd '${{ secrets.APP_DIR }}'; test -s previous_release; ln -sfn \"\$(cat previous_release)\" current; ${{ secrets.RESTART_COMMAND }}"
+          echo "Rolled back to the previous release" >> "$GITHUB_STEP_SUMMARY"
+          exit 1

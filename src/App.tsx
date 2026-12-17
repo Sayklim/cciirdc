@@ -11,6 +11,7 @@ import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import { FlaskConical } from 'lucide-react';
 import SkipLink from './components/ui/SkipLink';
+import { reportClientError } from './lib/reportError';
 import { usePageMeta } from './lib/usePageMeta';
 
 import { Toaster } from 'react-hot-toast';
@@ -167,7 +168,7 @@ function App() {
           }} 
         />
         <CommandPalette />
-        <ErrorBoundary FallbackComponent={ErrorFallback}>
+        <ErrorBoundary FallbackComponent={ErrorFallback} onError={(error) => reportClientError(error, 'react.errorBoundary')}>
           <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/login" element={<LoginPage />} />

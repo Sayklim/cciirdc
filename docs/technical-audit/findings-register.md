@@ -54,3 +54,5 @@ Needs separate authorization: live-site checks (TLS, headers, exposed paths such
 | F-026 | Bundle weight | Partly: compression and lazy images done; JavaScript size/main-thread time still high |
 | F-008 | Token in localStorage, no revocation | Partly fixed: sessions are revocable (password change, sign out everywhere, user removal, two-factor reset) and administrators can use two-factor authentication. Still stored in the browser (no HttpOnly cookie/refresh token yet) |
 | (doc 15) | CMS had no workflow, history, trash, audit or media library | Fixed in Stage 5 (T-037..T-040); publications, laboratory directory and request tracking await decisions |
+| (doc 18) | No monitoring, logs, backups or deployment process | Tooling built and tested locally in Stage 6 (JSON logs, backups with restore check, release package, smoke test, CI templates, runbook); still needs the host-side setup, alert recipients and an off-server backup location |
+| F-013 | Manual zip deploys | Replaced by a checksummed release package and a documented release/rollback procedure; automated deploy awaits SSH/Git access |

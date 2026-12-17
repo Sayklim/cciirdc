@@ -51,8 +51,12 @@ const mfaKey = process.env.MFA_KEY && process.env.MFA_KEY.length >= 32 ? process
 const requireAdminMfa = process.env.REQUIRE_ADMIN_MFA === 'true';
 if (requireAdminMfa && !mfaKey) fatal('REQUIRE_ADMIN_MFA=true needs MFA_KEY (at least 32 characters).');
 
+// Staging copy: ask search engines not to index anything (robots.txt Disallow: / and X-Robots-Tag on every response).
+const noindex = process.env.NOINDEX === 'true';
+
 module.exports = {
     isProduction,
+    noindex,
     editorsCanPublish,
     mfaKey,
     requireAdminMfa,

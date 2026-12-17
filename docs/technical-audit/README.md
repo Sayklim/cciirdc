@@ -23,6 +23,8 @@ Start with `00-executive-summary.md`. Findings use shared IDs (`F-nnn`) from `fi
 | 29 | Stage 3 implementation log |
 | 30 | Stage 4 implementation log (performance, uploads, SEO, English URLs) |
 | 31 | Stage 5 implementation log (workflow, audit log, permissions, media library, two-factor authentication) |
+| 32 | Open questions for publications, laboratory directory and request tracking |
+| 33 | Stage 6 implementation log (CI/CD, backups, logging, release and monitoring); operations guide: `docs/RUNBOOK.md` |
 
 Evidence labels: **Confirmed** (seen in code or run locally), **Potential** (needs verification), **Unverified** (not visible from source). Secret values are never reproduced; only file/line references are given.
 Limits: no live-site access, no browser/Lighthouse/axe runs, no database access, no official-documentation verification of upgrade targets yet (required before implementation).

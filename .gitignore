@@ -51,3 +51,7 @@ cciirdc_executive_presentation.html
 
 # Uploaded files (set UPLOAD_DIR to a persistent folder in production)
 server/uploads/
+
+# Release packages
+releases/
+server/backups/

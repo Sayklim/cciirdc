@@ -10,6 +10,7 @@ const { forRole } = require('../permissions');
 const { authenticateToken, authenticateAllowMfaPending } = require('../middleware/auth');
 const { loginLimiter, loginIpLimiter, mfaLimiter, handleError } = require('../security');
 const { badRequest, notFound } = require('./http');
+const { logger } = require('../logger');
 
 const router = express.Router();
 const DUMMY_HASH = bcrypt.hashSync('not-a-real-password', config.bcryptCost); // equalizes timing for unknown users
@@ -38,7 +39,7 @@ router.post('/login', loginIpLimiter, loginLimiter, async (req, res) => {
         const isValid = await bcrypt.compare(password, hash);
 
         if (!user || hash === DUMMY_HASH || !isValid) {
-            console.warn(`[auth] failed login for username length=${username.length} ip=${req.ip}`);
+            logger.warn({ reqId: req.id, ip: req.ip, usernameLength: username.length }, 'failed login');
             await audit(req, 'auth.login_failed', 'user', user ? user.id : null, user ? null : 'unknown username', { username: user ? user.username : username.slice(0, 100) });
             return res.status(401).json({ message: 'Invalid credentials' });
         }

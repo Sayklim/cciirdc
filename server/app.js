@@ -5,6 +5,7 @@ const path = require('path');
 const compression = require('compression');
 const { securityHeaders, corsMiddleware, errorMiddleware } = require('./security');
 const seo = require('./seo');
+const { requestLogger } = require('./logger');
 
 const app = express();
 app.disable('x-powered-by');
@@ -16,11 +17,11 @@ app.use(corsMiddleware);
 app.use(express.json({ limit: config.jsonLimit }));
 app.use(express.urlencoded({ limit: '1mb', extended: true }));
 
-// Simple request logger (path only: query strings may contain sensitive values)
-app.use((req, res, next) => {
-    if (req.path !== '/api/health') console.log(`${new Date().toISOString()} - ${req.method} ${req.path}`);
-    next();
-});
+if (config.noindex) {
+    // Staging: never let search engines index this copy
+    app.use((req, res, next) => { res.setHeader('X-Robots-Tag', 'noindex, nofollow'); next(); });
+}
+app.use(requestLogger); // request id + one JSON line per request (path only: query strings may hold sensitive values)
 
 // Uploaded images/documents: random immutable names, so they can be cached for a year.
 // The sandbox CSP and nosniff keep uploaded files from ever being executed as pages.

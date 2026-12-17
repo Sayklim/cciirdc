@@ -1,0 +1,92 @@
+# Continuous integration: every push and pull request is checked before it can be merged.
+# NOTE: written and reviewed locally; it has not run on GitHub yet. Fix any first-run problems on a branch.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]   # 20 = what the host may run today, 22 = the next LTS to move to
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: CCIIRDC
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0           # full history for the secret scan
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+      - name: Install (frontend)
+        run: npm ci
+      - name: Install (server)
+        run: npm ci
+        working-directory: server
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Frontend tests
+        run: npm test
+      - name: Build (also needed by the server tests)
+        run: npm run build
+      - name: Server tests (throwaway databases on the MySQL service)
+        run: npm test
+        working-directory: server
+      - name: Dependency vulnerabilities (production dependencies, high or worse fail the build)
+        run: |
+          npm audit --omit=dev --audit-level=high
+          cd server && npm audit --omit=dev --audit-level=high
+      - name: Secret scan
+        if: matrix.node == 22
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  package:
+    # Builds the upload package from a green main branch and keeps it as a downloadable artifact.
+    if: github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-package
+          path: releases/*
+          retention-days: 30

@@ -9,6 +9,7 @@ const config = require('../config');
 const pool = require('../db');
 const { authenticateToken, requirePermission } = require('../middleware/auth');
 const { audit } = require('../audit');
+const { logger } = require('../logger');
 const { uploadLimiter, handleError } = require('../security');
 const { classify } = require('../media');
 
@@ -38,7 +39,7 @@ router.post('/', authenticateToken, requirePermission('media.upload'), uploadLim
             try {
                 await pool.query('INSERT INTO media (id, url, original_name, mime, kind, size, uploaded_by) VALUES (?, ?, ?, ?, ?, ?, ?)',
                     [`MED-${crypto.randomUUID()}`.slice(0, 50), url, String(req.file.originalname || '').slice(0, 255), info.mime, info.kind, req.file.size, req.user.username]);
-            } catch (e) { console.error('[media] could not register upload:', e.code || e.message); } // before migration 003
+            } catch (e) { logger.error({ code: e.code }, 'upload could not be registered in the media library'); } // before migration 003
             await audit(req, 'media.upload', 'media', name, `${info.mime}, ${req.file.size} bytes`);
             res.status(201).json({ url, type: info.mime, size: req.file.size });
         } catch (error) { handleError(res, error, 'upload'); }
