@@ -90,9 +90,9 @@ Total: about 180–290 developer-hours (uncertain; depends on how much new conte
 - Scope creep: one page per change; stakeholder sign-off on the home page wireframe before U3 coding.
 - Measuring success: Lighthouse performance and accessibility scores, axe violations, and a short usability test with 5–8 stakeholders (doc 06).
 
-## 6. Decisions needed from you
-1. Keep the serif heading font, or move to a single sans family for both languages?
-2. Is the carousel required by the institution?
-3. Which home sections must stay (Tamrit, R&D works)?
-4. Can real photographs be supplied, and who approves them?
-5. Is the proposed menu acceptable, including "Research and Publications" before its content exists?
+## 6. Decisions (recorded 2026-12-17)
+1. Headings: one sans-serif family for English and Amharic; Playfair Display is retired.
+2. Hero: keep the carousel, but no autoplay by default, with a visible pause/next control and reduced-motion support; the first slide loads statically.
+3. Home sections kept: Strategy, Ethiopia Tamrit, R&D works, Partners and feedback. U3 therefore keeps them but shortens each and orders them by priority; none move to separate pages.
+4. Menu: approved, including "Research and Publications", shown once its content exists.
+5. Open: can real photographs be supplied, and who approves them? (Needed for U6.)
