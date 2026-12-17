@@ -295,3 +295,6 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Amharic text typed into form controls */
+input[lang="am"], textarea[lang="am"] { font-family: var(--font-amharic); line-height: 1.7; }

@@ -1,12 +1,16 @@
 import toast from 'react-hot-toast';
 import { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Edit2, Trash2, X, Save, Camera, Database, Image as ImageIcon, Shield, Activity, MapPin, Calendar } from 'lucide-react';
+import { Plus, Edit2, Trash2, Save, Camera, Database, Image as ImageIcon, Shield, Activity } from 'lucide-react';
 import { galleryService, type GalleryContent, type GalleryItem } from '../../services/galleryService';
 import ImageUpload from '../common/ImageUpload';
 import ContentWorkflowPanel from './ContentWorkflowPanel';
 import StatusBadge from './StatusBadge';
+import LangTabs from './LangTabs';
+import Dialog from '../ui/Dialog';
+import ConfirmDialog from '../ui/ConfirmDialog';
+import Button from '../ui/Button';
+import { TextField, TextAreaField, SelectField } from '../ui/Field';
 
 
 const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
@@ -354,12 +358,14 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                     <div className="flex items-center justify-end space-x-3">
                                                         <button
                                                             onClick={() => handleOpenModal(item)}
+                                                            aria-label={`Edit ${item.title}`}
                                                             className="h-10 w-10 rounded-xl bg-white border border-gray-100 flex items-center justify-center text-gray-400 hover:text-blue-600 hover:border-blue-600 hover:shadow-xl transition-all"
                                                         >
                                                             <Edit2 className="h-4 w-4" />
                                                         </button>
                                                         <button
                                                             onClick={() => setIsDeleting(item.id)}
+                                                            aria-label={`Delete ${item.title}`}
                                                             className="h-10 w-10 rounded-xl bg-white border border-gray-100 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 hover:shadow-xl transition-all"
                                                         >
                                                             <Trash2 className="h-4 w-4" />
@@ -376,181 +382,81 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                 )}
             </AnimatePresence>
 
-            {/* Modal */}
-            {createPortal(
-                <AnimatePresence>
-                    {isModalOpen && (
-                    <div className="fixed inset-0 z-[200] flex items-center justify-center p-6 bg-gray-900/40 backdrop-blur-xl">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.98, y: 20 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.98, y: 20 }}
-                            className="relative w-full max-w-5xl bg-white rounded-[3.5rem] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.2)] border border-gray-100 overflow-hidden"
+            <Dialog
+                open={isModalOpen}
+                size="lg"
+                title={editingItem ? 'Edit gallery item' : 'Add gallery item'}
+                onClose={() => setIsModalOpen(false)}
+                closeOnBackdrop={false}
+                headerExtra={<LangTabs value={activeLangTab} onChange={setActiveLangTab} />}
+                footer={
+                    <>
+                        <Button variant="secondary" onClick={() => setIsModalOpen(false)}>Cancel</Button>
+                        <Button onClick={handleSaveItem}><Save className="h-4 w-4" aria-hidden="true" /> Save</Button>
+                    </>
+                }
+            >
+                <div className="space-y-6">
+                    <ContentWorkflowPanel entity="gallery" id={editingItem?.id} status={formData.status} onStatusChange={(status) => setFormData({ ...formData, status })} />
+
+                    <TextField
+                        label={activeLangTab === 'EN' ? 'Title (English)' : 'Title (Amharic)'}
+                        lang={activeLangTab === 'AM' ? 'am' : 'en'}
+                        value={activeLangTab === 'EN' ? formData.title : (formData.titleAm || '')}
+                        onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'title' : 'titleAm']: e.target.value })}
+                    />
+
+                    <TextAreaField
+                        label={activeLangTab === 'EN' ? 'Description (English)' : 'Description (Amharic)'}
+                        lang={activeLangTab === 'AM' ? 'am' : 'en'}
+                        rows={3}
+                        value={activeLangTab === 'EN' ? formData.description : (formData.descriptionAm || '')}
+                        onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'description' : 'descriptionAm']: e.target.value })}
+                    />
+
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <SelectField
+                            label="Category"
+                            value={formData.category}
+                            onChange={(e) => setFormData({ ...formData, category: e.target.value as GalleryItem['category'] })}
                         >
-                            <div className="flex h-[85vh]">
-                                <div className="w-[35%] bg-[#111111] p-16 text-white flex flex-col justify-between relative overflow-hidden shrink-0">
-                                    <div className="absolute top-0 right-0 w-80 h-80 bg-blue-600/20 blur-[100px]"></div>
-                                    <div className="relative z-10">
-                                        <div className="text-xs font-bold text-blue-500 mb-12 flex items-center">
-                                            <div className="h-1 w-8 bg-blue-600 mr-4"></div> Gallery Entry
-                                        </div>
-                                        <h3 className="text-4xl font-bold tracking-tight leading-[0.85] italic mb-10">{editingItem ? 'Edit Item' : 'Add New Item'}</h3>
-                                        <div className="flex bg-white/5 p-1.5 rounded-2xl border border-white/10 backdrop-blur-md self-start inline-flex">
-                                            {['EN', 'AM'].map(l => (
-                                                <button
-                                                    key={l}
-                                                    onClick={() => setActiveLangTab(l as typeof activeLangTab)}
-                                                    className={`px-6 py-2.5 rounded-xl text-xs font-bold transition-all ${activeLangTab === l ? 'bg-white text-[#111111] shadow-xl' : 'text-white/40 hover:text-white'}`}
-                                                >
-                                                    {l}
-                                                </button>
-                                            ))}
-                                        </div>
-                                    </div>
-                                    <div className="relative z-10 text-xs font-bold text-gray-500 leading-relaxed mt-auto">
-                                        
-                                    </div>
-                                </div>
-
-                                <div className="w-[65%] p-16 overflow-y-auto space-y-10 custom-scrollbar relative">
-                                <ContentWorkflowPanel entity="gallery" id={editingItem?.id} status={formData.status} onStatusChange={(status) => setFormData({ ...formData, status })} />
-                                    <div className="absolute inset-x-0 h-24 top-0 bg-gradient-to-b from-white to-transparent pointer-events-none z-10"></div>
-                                    <div className="flex justify-end relative z-20">
-                                        <button onClick={() => setIsModalOpen(false)} className="h-12 w-12 bg-gray-50 border border-gray-100 rounded-2xl flex items-center justify-center text-gray-400 hover:text-[#111111] hover:bg-white transition-all shadow-sm"><X className="h-6 w-6" /></button>
-                                    </div>
-
-                                    <div className="space-y-4 relative z-0">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Title</label>
-                                        <input
-                                            type="text"
-                                            value={activeLangTab === 'EN' ? formData.title : (formData.titleAm || '')}
-                                            onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'title' : 'titleAm']: e.target.value })}
-                                            className={`w-full bg-gray-50 border border-gray-100 rounded-[1.5rem] px-8 py-5 text-lg font-bold text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none transition-all ${activeLangTab === 'AM' ? 'Amharic-font' : ''}`}
-                                            placeholder="Enter asset title..."
-                                        />
-                                    </div>
-
-                                    <div className="space-y-4 relative z-0">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Description</label>
-                                        <textarea
-                                            rows={3}
-                                            value={activeLangTab === 'EN' ? formData.description : (formData.descriptionAm || '')}
-                                            onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'description' : 'descriptionAm']: e.target.value })}
-                                            className={`w-full bg-gray-50 border border-gray-100 rounded-[1.5rem] px-8 py-5 text-sm font-bold text-gray-600 focus:ring-1 focus:ring-blue-600/30 outline-none transition-all resize-none ${activeLangTab === 'AM' ? 'Amharic-font' : ''}`}
-                                            placeholder="Provide detailed context..."
-                                        />
-                                    </div>
-
-                                    <div className="grid grid-cols-2 gap-10">
-                                        <div className="space-y-4">
-                                            <label className="text-xs font-bold text-gray-400 ml-1">Category</label>
-                                            <div className="relative">
-                                                <select
-                                                    value={formData.category}
-                                                    onChange={(e) => setFormData({ ...formData, category: e.target.value as GalleryItem['category'] })}
-                                                    className="w-full bg-gray-50 border border-gray-100 rounded-[1.5rem] px-8 py-5 text-sm font-bold text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none transition-all appearance-none font-technical"
-                                                >
-                                                    {(content.header.categories || []).map(t => (
-                                                        <option key={t.id} value={t.id}>{t.label}</option>
-                                                    ))}
-                                                </select>
-                                                <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
-                                                    <Database className="h-4 w-4" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div className="space-y-4">
-                                            <label className="text-xs font-bold text-gray-400 ml-1">Timestamp</label>
-                                            <div className="relative">
-                                                <input
-                                                    type="text"
-                                                    value={formData.date}
-                                                    onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                                                    className="w-full bg-gray-50 border border-gray-100 rounded-[1.5rem] px-8 py-5 text-sm font-bold text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none transition-all font-technical"
-                                                    placeholder="e.g. May 15, 2025"
-                                                />
-                                                <Calendar className="absolute right-6 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div className="space-y-4">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Location</label>
-                                        <div className="relative">
-                                            <input
-                                                type="text"
-                                                value={activeLangTab === 'EN' ? formData.location : (formData.locationAm || '')}
-                                                onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'location' : 'locationAm']: e.target.value })}
-                                                className={`w-full bg-gray-50 border border-gray-100 rounded-[1.5rem] px-8 py-5 text-sm font-bold text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none transition-all ${activeLangTab === 'AM' ? 'Amharic-font' : ''}`}
-                                                placeholder="Enter site location..."
-                                            />
-                                            <MapPin className="absolute right-6 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
-                                        </div>
-                                    </div>
-
-                                    <ImageUpload
-                                        label="Image"
-                                        value={formData.imageUrl}
-                                        onChange={(url) => setFormData({ ...formData, imageUrl: url })}
-                                        className="w-full"
-                                    />
-
-                                    <div className="pt-10 flex justify-end relative z-0">
-                                        <button
-                                            onClick={handleSaveItem}
-                                            className="bg-[#111111] text-white font-bold text-xs px-12 py-5 rounded-[1.5rem] shadow-2xl hover:bg-blue-600 transition-all flex items-center group"
-                                        >
-                                            <Save className="h-5 w-5 mr-5 group-hover:scale-125 transition-transform" /> Save
-                                        </button>
-                                    </div>
-                                    <div className="absolute inset-x-0 h-24 bottom-0 bg-gradient-to-t from-white to-transparent pointer-events-none z-10"></div>
-                                </div>
-                            </div>
-                        </motion.div>
+                            {(content.header.categories || []).map(t => (
+                                <option key={t.id} value={t.id}>{t.label}</option>
+                            ))}
+                        </SelectField>
+                        <TextField
+                            label="Date"
+                            hint="Shown as written, for example May 15, 2025"
+                            value={formData.date}
+                            onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                        />
                     </div>
-                )}
-            </AnimatePresence>,
-                document.body
-            )}
 
-            {/* Delete Confirmation */}
-            {createPortal(
-                <AnimatePresence>
-                    {isDeleting && (
-                    <div className="fixed inset-0 z-[210] flex items-center justify-center p-6 bg-gray-900/60 backdrop-blur-2xl">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95, y: 30 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.95, y: 30 }}
-                            className="relative w-full max-w-md bg-white rounded-[3rem] p-16 text-center shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)] border border-gray-100"
-                        >
-                            <div className="h-24 w-24 bg-red-50 text-red-500 rounded-[2rem] flex items-center justify-center mx-auto mb-10 shadow-inner">
-                                <Trash2 className="h-10 w-10" />
-                            </div>
-                            <h3 className="text-2xl font-bold text-[#111111] tracking-tight mb-6 italic leading-none">Delete Item</h3>
-                            <p className="text-gray-500 text-xs font-bold leading-relaxed mb-12 px-4">
-                                This action cannot be undone. The item will be permanently deleted.
-                            </p>
-                            <div className="flex flex-col gap-4">
-                                <button
-                                    onClick={() => handleDelete(isDeleting)}
-                                    className="w-full py-6 bg-red-600 text-white rounded-[1.5rem] font-bold text-xs hover:bg-red-700 transition-all shadow-xl shadow-red-600/20 font-technical"
-                                >
-                                    Confirm Delete
-                                </button>
-                                <button
-                                    onClick={() => setIsDeleting(null)}
-                                    className="w-full py-6 bg-gray-50 text-gray-400 rounded-[1.5rem] font-bold text-xs hover:bg-white hover:text-[#111111] border border-gray-100 transition-all font-technical"
-                                >
-                                    Cancel
-                                </button>
-                            </div>
-                        </motion.div>
-                    </div>
-                )}
-            </AnimatePresence>,
-                document.body
-            )}
+                    <TextField
+                        label={activeLangTab === 'EN' ? 'Location (English)' : 'Location (Amharic)'}
+                        lang={activeLangTab === 'AM' ? 'am' : 'en'}
+                        value={activeLangTab === 'EN' ? formData.location : (formData.locationAm || '')}
+                        onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'location' : 'locationAm']: e.target.value })}
+                    />
+
+                    <ImageUpload
+                        label="Image"
+                        value={formData.imageUrl}
+                        onChange={(url) => setFormData({ ...formData, imageUrl: url })}
+                        className="w-full"
+                    />
+                </div>
+            </Dialog>
+
+            <ConfirmDialog
+                open={!!isDeleting}
+                danger
+                title="Delete gallery item?"
+                message="This permanently removes the image from the gallery. It cannot be undone here."
+                confirmLabel="Delete"
+                onConfirm={() => isDeleting && handleDelete(isDeleting)}
+                onCancel={() => setIsDeleting(null)}
+            />
         </div>
     );
 };

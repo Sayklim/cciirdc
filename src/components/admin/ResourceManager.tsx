@@ -1,13 +1,17 @@
 import toast from 'react-hot-toast';
 import { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Edit2, Trash2, X, Save, FileText, Database, HardDrive, Shield } from 'lucide-react';
+import { Plus, Edit2, Trash2, Save, FileText, Database, HardDrive, Shield } from 'lucide-react';
 import { resourceService, type ResourceContent } from '../../services/resourceService';
 import { type ResourceItem } from '../../data/resourceData';
 import FileUpload from '../common/FileUpload';
 import ContentWorkflowPanel from './ContentWorkflowPanel';
 import StatusBadge from './StatusBadge';
+import LangTabs from './LangTabs';
+import Dialog from '../ui/Dialog';
+import ConfirmDialog from '../ui/ConfirmDialog';
+import Button from '../ui/Button';
+import { TextField, SelectField } from '../ui/Field';
 
 const ResourceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
     const [content, setContent] = useState<ResourceContent | null>(null);
@@ -262,12 +266,14 @@ const ResourceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                     <div className="flex items-center justify-end space-x-3">
                                                         <button
                                                             onClick={() => handleOpenModal(res)}
+                                                            aria-label={`Edit ${res.title}`}
                                                             className="h-10 w-10 rounded-xl bg-white border border-gray-100 flex items-center justify-center text-gray-400 hover:text-blue-600 hover:border-blue-600 hover:shadow-xl transition-all"
                                                         >
                                                             <Edit2 className="h-4 w-4" />
                                                         </button>
                                                         <button
                                                             onClick={() => setIsDeleting(res.id)}
+                                                            aria-label={`Delete ${res.title}`}
                                                             className="h-10 w-10 rounded-xl bg-white border border-gray-100 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 hover:shadow-xl transition-all"
                                                         >
                                                             <Trash2 className="h-4 w-4" />
@@ -284,158 +290,71 @@ const ResourceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                 )}
             </AnimatePresence>
 
-            {/* Modal */}
-            {createPortal(
-                <AnimatePresence>
-                    {isModalOpen && (
-                    <div className="fixed inset-0 z-[200] flex items-center justify-center p-6 bg-gray-900/40 backdrop-blur-xl">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.98, y: 20 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.98, y: 20 }}
-                            className="relative w-full max-w-5xl bg-white rounded-3xl shadow-[0_40px_100px_-20px_rgba(0,0,0,0.2)] border border-gray-100 overflow-hidden"
+            <Dialog
+                open={isModalOpen}
+                size="lg"
+                title={editingItem ? 'Edit file' : 'Add file'}
+                onClose={() => setIsModalOpen(false)}
+                closeOnBackdrop={false}
+                headerExtra={<LangTabs value={activeLangTab} onChange={setActiveLangTab} />}
+                footer={
+                    <>
+                        <Button variant="secondary" onClick={() => setIsModalOpen(false)}>Cancel</Button>
+                        <Button onClick={handleSaveItem}><Save className="h-4 w-4" aria-hidden="true" /> Save</Button>
+                    </>
+                }
+            >
+                <div className="space-y-6">
+                    <ContentWorkflowPanel entity="resources" id={editingItem?.id} status={formData.status} onStatusChange={(status) => setFormData({ ...formData, status })} />
+
+                    <TextField
+                        label={activeLangTab === 'EN' ? 'File name (English)' : 'File name (Amharic)'}
+                        lang={activeLangTab === 'AM' ? 'am' : 'en'}
+                        value={activeLangTab === 'EN' ? formData.title : (formData.titleAm || '')}
+                        onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'title' : 'titleAm']: e.target.value })}
+                        placeholder="Report title or ID"
+                    />
+
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <SelectField
+                            label="Category"
+                            value={formData.type}
+                            onChange={(e) => setFormData({ ...formData, type: e.target.value })}
                         >
-                            <div className="flex h-[85vh]">
-                                <div className="w-[35%] bg-[#111111] p-16 text-white flex flex-col justify-between relative overflow-hidden shrink-0">
-                                    <div className="absolute top-0 right-0 w-80 h-80 bg-blue-600/20 blur-[100px]"></div>
-                                    <div className="relative z-10">
-                                        <div className="text-xs font-bold text-blue-500 mb-12 flex items-center">
-                                            <div className="h-1 w-8 bg-blue-600 mr-4"></div> File Entry
-                                        </div>
-                                        <h3 className="text-4xl font-bold tracking-tight leading-[0.85] italic mb-10">{editingItem ? 'Edit File' : 'Add New File'}</h3>
-                                        <div className="flex bg-white/5 p-1.5 rounded-2xl border border-white/10 backdrop-blur-md self-start inline-flex">
-                                            {['EN', 'AM'].map(l => (
-                                                <button
-                                                    key={l}
-                                                    onClick={() => setActiveLangTab(l as typeof activeLangTab)}
-                                                    className={`px-6 py-2.5 rounded-xl text-xs font-bold transition-all ${activeLangTab === l ? 'bg-white text-[#111111] shadow-xl' : 'text-white/40 hover:text-white'}`}
-                                                >
-                                                    {l}
-                                                </button>
-                                            ))}
-                                        </div>
-                                    </div>
-                                    <div className="relative z-10 text-xs font-bold text-gray-500 leading-relaxed mt-auto">
-                                        Changes will be saved and reflected on the public downloads page.
-                                    </div>
-                                </div>
-
-                                <div className="w-[65%] p-16 overflow-y-auto space-y-10 custom-scrollbar relative">
-                                <ContentWorkflowPanel entity="resources" id={editingItem?.id} status={formData.status} onStatusChange={(status) => setFormData({ ...formData, status })} />
-                                    <div className="absolute inset-x-0 h-24 top-0 bg-gradient-to-b from-white to-transparent pointer-events-none z-10"></div>
-                                    <div className="flex justify-end relative z-20">
-                                        <button onClick={() => setIsModalOpen(false)} className="h-12 w-12 bg-gray-50 border border-gray-100 rounded-2xl flex items-center justify-center text-gray-400 hover:text-[#111111] hover:bg-white transition-all shadow-sm"><X className="h-6 w-6" /></button>
-                                    </div>
-
-                                    <div className="space-y-4 relative z-0">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">File Name</label>
-                                        <input
-                                            type="text"
-                                            value={activeLangTab === 'EN' ? formData.title : (formData.titleAm || '')}
-                                            onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'title' : 'titleAm']: e.target.value })}
-                                            className={`w-full bg-gray-50 border border-gray-100 rounded-[1.5rem] px-8 py-5 text-lg font-bold text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none transition-all ${activeLangTab === 'AM' ? 'Amharic-font' : ''}`}
-                                            placeholder="Enter report title or ID..."
-                                        />
-                                    </div>
-
-                                    <div className="grid grid-cols-2 gap-10">
-                                        <div className="space-y-4">
-                                            <label className="text-xs font-bold text-gray-400 ml-1">Category</label>
-                                            <div className="relative">
-                                                <select
-                                                    value={formData.type}
-                                                    onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                                                    className="w-full bg-gray-50 border border-gray-100 rounded-[1.5rem] px-8 py-5 text-sm font-bold text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none transition-all appearance-none font-technical"
-                                                >
-                                                    {['ANNUAL', 'PROTOCOL', 'RESEARCH', 'POLICY', 'GUIDE', 'TECH-SPEC'].map(t => (
-                                                        <option key={t} value={t}>{t}</option>
-                                                    ))}
-                                                </select>
-                                                <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
-                                                    <Database className="h-4 w-4" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div className="space-y-4">
-                                            <label className="text-xs font-bold text-gray-400 ml-1">Date</label>
-                                            <input
-                                                type="text"
-                                                value={formData.date}
-                                                onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                                                className="w-full bg-gray-50 border border-gray-100 rounded-[1.5rem] px-8 py-5 text-sm font-bold text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none transition-all font-technical"
-                                                placeholder="e.g. FEB 2026"
-                                            />
-                                        </div>
-                                    </div>
-
-                                    <div className="pt-6 relative z-0">
-                                        <FileUpload
-                                            label="Upload File"
-                                            value={formData.url !== '#' ? formData.url : ''}
-                                            onChange={(url, _name, size) => setFormData({
-                                                ...formData,
-                                                url: url || '#',
-                                                size: size || formData.size
-                                            })}
-                                        />
-                                    </div>
-
-                                    <div className="pt-10 flex justify-end relative z-0">
-                                        <button
-                                            onClick={handleSaveItem}
-                                            className="bg-[#111111] text-white font-bold text-xs px-12 py-5 rounded-[1.5rem] shadow-2xl hover:bg-blue-600 transition-all flex items-center group"
-                                        >
-                                            <Save className="h-5 w-5 mr-5 group-hover:scale-125 transition-transform" /> Save
-                                        </button>
-                                    </div>
-                                    <div className="absolute inset-x-0 h-24 bottom-0 bg-gradient-to-t from-white to-transparent pointer-events-none z-10"></div>
-                                </div>
-                            </div>
-                        </motion.div>
+                            {['ANNUAL', 'PROTOCOL', 'RESEARCH', 'POLICY', 'GUIDE', 'TECH-SPEC'].map(t => (
+                                <option key={t} value={t}>{t}</option>
+                            ))}
+                        </SelectField>
+                        <TextField
+                            label="Date"
+                            hint="Shown as written, for example FEB 2026"
+                            value={formData.date}
+                            onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                        />
                     </div>
-                )}
-            </AnimatePresence>,
-                document.body
-            )}
 
-            {/* Delete Confirmation */}
-            {createPortal(
-                <AnimatePresence>
-                    {isDeleting && (
-                    <div className="fixed inset-0 z-[210] flex items-center justify-center p-6 bg-gray-900/60 backdrop-blur-2xl">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95, y: 30 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.95, y: 30 }}
-                            className="relative w-full max-w-md bg-white rounded-3xl p-16 text-center shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)] border border-gray-100"
-                        >
-                            <div className="h-24 w-24 bg-red-50 text-red-500 rounded-2xl flex items-center justify-center mx-auto mb-10 shadow-inner">
-                                <Trash2 className="h-10 w-10" />
-                            </div>
-                            <h3 className="text-2xl font-bold text-[#111111] tracking-tight mb-6 italic leading-none">Delete Item</h3>
-                            <p className="text-gray-500 text-xs font-bold leading-relaxed mb-12 px-4">
-                                You are about to terminate this data record. This operation is definitive and non-reversible.
-                            </p>
-                            <div className="flex flex-col gap-4">
-                                <button
-                                    onClick={() => handleDelete(isDeleting)}
-                                    className="w-full py-6 bg-red-600 text-white rounded-[1.5rem] font-bold text-xs hover:bg-red-700 transition-all shadow-xl shadow-red-600/20 font-technical"
-                                >
-                                    Confirm Delete
-                                </button>
-                                <button
-                                    onClick={() => setIsDeleting(null)}
-                                    className="w-full py-6 bg-gray-50 text-gray-400 rounded-[1.5rem] font-bold text-xs hover:bg-white hover:text-[#111111] border border-gray-100 transition-all font-technical"
-                                >
-                                    Cancel
-                                </button>
-                            </div>
-                        </motion.div>
-                    </div>
-                )}
-            </AnimatePresence>,
-                document.body
-            )}
+                    <FileUpload
+                        label="Upload file"
+                        value={formData.url !== '#' ? formData.url : ''}
+                        onChange={(url, _name, size) => setFormData({
+                            ...formData,
+                            url: url || '#',
+                            size: size || formData.size
+                        })}
+                    />
+                    <p className="text-sm text-slate-600">Changes appear on the public Resources page after saving (and after approval, if your role needs it).</p>
+                </div>
+            </Dialog>
+
+            <ConfirmDialog
+                open={!!isDeleting}
+                danger
+                title="Delete file?"
+                message="This permanently removes the file record from the Resources page. It cannot be undone here."
+                confirmLabel="Delete"
+                onConfirm={() => isDeleting && handleDelete(isDeleting)}
+                onCancel={() => setIsDeleting(null)}
+            />
         </div>
     );
 };

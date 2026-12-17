@@ -1,16 +1,20 @@
 import toast from 'react-hot-toast';
 import { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-    Plus, Edit2, Trash2, X, Save,
-    AlertTriangle, Layout, Activity, Shield
+    Plus, Edit2, Trash2, Save,
+    Layout, Activity, Shield
 } from 'lucide-react';
 import { newsService, type NewsContent } from '../../services/newsService';
 import { type NewsItem } from '../../data/newsData';
 import ImageUpload from '../common/ImageUpload';
 import ContentWorkflowPanel from './ContentWorkflowPanel';
 import StatusBadge from './StatusBadge';
+import LangTabs from './LangTabs';
+import Dialog from '../ui/Dialog';
+import ConfirmDialog from '../ui/ConfirmDialog';
+import Button from '../ui/Button';
+import { TextField, TextAreaField, SelectField } from '../ui/Field';
 
 const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
     const [content, setContent] = useState<NewsContent | null>(null);
@@ -247,12 +251,14 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 <div className="flex items-center space-x-3 pr-4">
                                     <button
                                         onClick={() => handleOpenModal(item)}
+                                        aria-label={`Edit ${item.title}`}
                                         className="h-12 w-12 rounded-2xl bg-gray-50 text-gray-400 hover:text-blue-600 hover:bg-white hover:shadow-xl transition-all flex items-center justify-center btn-haptic border border-gray-100 shadow-sm"
                                     >
                                         <Edit2 className="h-4 w-4" />
                                     </button>
                                     <button
                                         onClick={() => setIsDeleting(item.id)}
+                                        aria-label={`Delete ${item.title}`}
                                         className="h-12 w-12 rounded-2xl bg-gray-50 text-gray-400 hover:text-red-500 hover:bg-white hover:shadow-xl transition-all flex items-center justify-center btn-haptic border border-gray-100 shadow-sm"
                                     >
                                         <Trash2 className="h-4 w-4" />
@@ -264,170 +270,84 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                 )}
             </AnimatePresence>
 
-            {/* Modal */}
-            {createPortal(
-                <AnimatePresence>
-                    {isModalOpen && (
-                        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-6 bg-slate-950/60 backdrop-blur-sm">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            className="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-gray-100 flex flex-col max-h-[90vh] overflow-hidden"
+            <Dialog
+                open={isModalOpen}
+                size="lg"
+                title={editingItem ? 'Edit news' : 'Add news'}
+                onClose={() => setIsModalOpen(false)}
+                closeOnBackdrop={false}
+                headerExtra={<LangTabs value={activeLangTab} onChange={setActiveLangTab} />}
+                footer={
+                    <>
+                        <Button variant="secondary" onClick={() => setIsModalOpen(false)}>Cancel</Button>
+                        <Button onClick={handleSaveItem} loading={isSaving}><Save className="h-4 w-4" aria-hidden="true" /> Save</Button>
+                    </>
+                }
+            >
+                <div className="space-y-6">
+                    <ContentWorkflowPanel entity="news" id={editingItem?.id} status={formData.status} onStatusChange={(status) => setFormData({ ...formData, status })} />
+
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <TextField
+                            label={activeLangTab === 'EN' ? 'Title (English)' : 'Title (Amharic)'}
+                            lang={activeLangTab === 'AM' ? 'am' : 'en'}
+                            value={activeLangTab === 'EN' ? formData.title : (formData.titleAm || '')}
+                            onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'title' : 'titleAm']: e.target.value })}
+                            placeholder="Enter the news title"
+                        />
+                        <SelectField
+                            label="Category"
+                            value={formData.category}
+                            onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                         >
-                            {/* Modal Header */}
-                            <div className="flex items-center justify-between p-6 border-b border-gray-100 bg-gray-50/50 shrink-0">
-                                <div className="flex items-center space-x-4">
-                                    <h3 className="text-2xl font-bold tracking-tight text-[#111111]">
-                                        {editingItem ? 'Edit News' : 'Add New News'}
-                                    </h3>
-                                </div>
-                                <div className="flex items-center space-x-4 sm:space-x-6">
-                                    <div className="flex bg-white p-1 rounded-xl shadow-sm border border-gray-100">
-                                        {['EN', 'AM'].map(l => (
-                                            <button
-                                                key={l}
-                                                onClick={() => setActiveLangTab(l as typeof activeLangTab)}
-                                                className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${activeLangTab === l ? 'bg-blue-600 text-white shadow-md' : 'text-gray-400 hover:text-[#111111]'}`}
-                                            >
-                                                {l}
-                                            </button>
-                                        ))}
-                                    </div>
-                                    <button onClick={() => setIsModalOpen(false)} className="h-10 w-10 bg-white border border-gray-100 rounded-xl flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all shadow-sm">
-                                        <X className="h-5 w-5" />
-                                    </button>
-                                </div>
-                            </div>
-
-                            {/* Modal Body */}
-                            <div className="p-6 sm:p-8 overflow-y-auto space-y-8 custom-scrollbar-light bg-white relative grow">
-                                <ContentWorkflowPanel entity="news" id={editingItem?.id} status={formData.status} onStatusChange={(status) => setFormData({ ...formData, status })} />
-                                
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
-                                    <div className="space-y-3">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Title</label>
-                                        <input
-                                            type="text"
-                                            value={activeLangTab === 'EN' ? formData.title : (formData.titleAm || '')}
-                                            onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'title' : 'titleAm']: e.target.value })}
-                                            className={`w-full bg-gray-50 border border-gray-100 rounded-xl px-5 py-4 text-sm font-bold text-[#111111] focus:ring-2 focus:ring-blue-600/20 focus:bg-white outline-none transition-all ${activeLangTab === 'AM' ? 'Amharic-font' : ''}`}
-                                            placeholder="Enter report title..."
-                                        />
-                                    </div>
-                                    <div className="space-y-3">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Category</label>
-                                        <select
-                                            value={formData.category}
-                                            onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                                            className="w-full bg-gray-50 border border-gray-100 rounded-xl px-5 py-4 text-sm font-bold text-[#111111] focus:ring-2 focus:ring-blue-600/20 focus:bg-white outline-none transition-all appearance-none"
-                                        >
-                                            {['Quality', 'R&D', 'Innovation', 'Fiber Research', 'Apparel', 'Sustainability', 'Workshop', 'Survey', 'Market Access', 'General'].map(c => (
-                                                <option key={c} value={c}>{c}</option>
-                                            ))}
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div className="space-y-3 relative z-10">
-                                    <label className="text-xs font-bold text-gray-400 ml-1">Timestamp</label>
-                                    <input
-                                        type="text"
-                                        value={formData.date}
-                                        onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                                        className="w-full bg-gray-50 border border-gray-100 rounded-xl px-5 py-4 text-sm font-bold text-[#111111] focus:ring-2 focus:ring-blue-600/20 focus:bg-white outline-none transition-all"
-                                        placeholder="e.g. Mar 01, 2026"
-                                    />
-                                </div>
-
-                                <div className="space-y-3 relative z-10">
-                                    <label className="text-xs font-bold text-gray-400 ml-1">Excerpt</label>
-                                    <textarea
-                                        rows={2}
-                                        value={activeLangTab === 'EN' ? formData.excerpt : (formData.excerptAm || '')}
-                                        onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'excerpt' : 'excerptAm']: e.target.value })}
-                                        className={`w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-4 text-sm font-bold text-gray-600 focus:ring-2 focus:ring-blue-600/20 focus:bg-white outline-none transition-all resize-none ${activeLangTab === 'AM' ? 'Amharic-font' : ''}`}
-                                        placeholder="Brief summary..."
-                                    />
-                                </div>
-
-                                <div className="space-y-3 relative z-10">
-                                    <label className="text-xs font-bold text-gray-400 ml-1">Content</label>
-                                    <textarea
-                                        rows={8}
-                                        value={activeLangTab === 'EN' ? formData.content : (formData.contentAm || '')}
-                                        onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'content' : 'contentAm']: e.target.value })}
-                                        className={`w-full bg-gray-50 border border-gray-100 rounded-2xl px-6 py-5 text-base font-bold text-[#111111] leading-relaxed focus:ring-2 focus:ring-blue-600/20 focus:bg-white outline-none transition-all resize-none ${activeLangTab === 'AM' ? 'Amharic-font text-lg' : ''}`}
-                                        placeholder="Full content..."
-                                    />
-                                </div>
-
-                                <div className="pt-2 relative z-10">
-                                    <ImageUpload
-                                        label="News Banner Image"
-                                        value={formData.image || ''}
-                                        onChange={(val) => setFormData({ ...formData, image: val })}
-                                    />
-                                </div>
-                            </div>
-
-                            {/* Modal Footer */}
-                            <div className="p-6 border-t border-gray-100 bg-gray-50/50 shrink-0 flex justify-end">
-                                <button onClick={() => setIsModalOpen(false)} className="px-8 py-3 rounded-xl font-bold text-xs text-gray-500 hover:bg-gray-200 transition-all mr-4">
-                                    Cancel
-                                </button>
-                                <button
-                                    onClick={handleSaveItem}
-                                    className="bg-blue-600 text-white font-bold text-xs px-8 py-3 rounded-xl shadow-lg shadow-blue-600/20 hover:bg-blue-700 transition-all flex items-center"
-                                >
-                                    <Save className="h-4 w-4 mr-3" /> Save
-                                </button>
-                            </div>
-                        </motion.div>
+                            {['Quality', 'R&D', 'Innovation', 'Fiber Research', 'Apparel', 'Sustainability', 'Workshop', 'Survey', 'Market Access', 'General'].map(c => (
+                                <option key={c} value={c}>{c}</option>
+                            ))}
+                        </SelectField>
                     </div>
-                )}
-                </AnimatePresence>,
-                document.body
-            )}
 
-            {/* Delete Confirmation */}
-            {createPortal(
-                <AnimatePresence>
-                    {isDeleting && (
-                        <div className="fixed inset-0 z-[210] flex items-center justify-center p-6 bg-slate-950/60 backdrop-blur-3xl">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.95 }}
-                            className="relative w-full max-w-md bg-white rounded-3xl p-12 text-center shadow-2xl border border-gray-100"
-                        >
-                            <div className="h-20 w-20 bg-red-50 text-red-600 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-inner border border-red-100">
-                                <AlertTriangle className="h-10 w-10" />
-                            </div>
-                            <h3 className="text-2xl font-bold text-[#111111] tracking-tight mb-4 italic">Delete News</h3>
-                            <p className="text-gray-500 text-xs font-bold leading-relaxed mb-10 px-6">
-                                This action will permanently remove this news record from the central feed.
-                            </p>
-                            <div className="flex flex-col gap-4">
-                                <button
-                                    onClick={() => handleDelete(isDeleting)}
-                                    className="w-full py-5 bg-red-600 text-white rounded-2xl font-bold text-xs btn-haptic shadow-xl shadow-red-500/20 hover:bg-red-700 transition-all"
-                                >
-                                    DELETE NEWS
-                                </button>
-                                <button
-                                    onClick={() => setIsDeleting(null)}
-                                    className="w-full py-5 bg-gray-50 text-gray-500 rounded-2xl font-bold text-xs btn-haptic border border-gray-100 hover:bg-gray-100 transition-all"
-                                >
-                                    Cancel
-                                </button>
-                            </div>
-                        </motion.div>
-                    </div>
-                )}
-                </AnimatePresence>,
-                document.body
-            )}
+                    <TextField
+                        label="Date"
+                        hint="Shown as written, for example Mar 01, 2026"
+                        value={formData.date}
+                        onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                    />
+
+                    <TextAreaField
+                        label={activeLangTab === 'EN' ? 'Summary (English)' : 'Summary (Amharic)'}
+                        lang={activeLangTab === 'AM' ? 'am' : 'en'}
+                        rows={2}
+                        value={activeLangTab === 'EN' ? formData.excerpt : (formData.excerptAm || '')}
+                        onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'excerpt' : 'excerptAm']: e.target.value })}
+                        placeholder="One or two sentences"
+                    />
+
+                    <TextAreaField
+                        label={activeLangTab === 'EN' ? 'Content (English)' : 'Content (Amharic)'}
+                        lang={activeLangTab === 'AM' ? 'am' : 'en'}
+                        rows={8}
+                        value={activeLangTab === 'EN' ? formData.content : (formData.contentAm || '')}
+                        onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'content' : 'contentAm']: e.target.value })}
+                        placeholder="Full article text. Leave a blank line between paragraphs."
+                    />
+
+                    <ImageUpload
+                        label="News banner image"
+                        value={formData.image || ''}
+                        onChange={(val) => setFormData({ ...formData, image: val })}
+                    />
+                </div>
+            </Dialog>
+
+            <ConfirmDialog
+                open={!!isDeleting}
+                danger
+                title="Delete news item?"
+                message="This permanently removes the news item from the website. It cannot be undone here."
+                confirmLabel="Delete"
+                onConfirm={() => isDeleting && handleDelete(isDeleting)}
+                onCancel={() => setIsDeleting(null)}
+            />
         </div>
     );
 };

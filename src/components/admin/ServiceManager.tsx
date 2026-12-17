@@ -1,16 +1,20 @@
 import toast from 'react-hot-toast';
 import { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-    Plus, Edit2, Trash2, X, Save,
+    Plus, Edit2, Trash2, Save,
     Layout, Settings, Activity,
-    Zap, ShieldCheck, Microscope, Shield, ChevronRight
+    Zap, ShieldCheck, Microscope, Shield
 } from 'lucide-react';
 import { serviceService, type ServiceItemWithMedia, type ServiceContent } from '../../services/serviceService';
 import ImageUploader from '../common/ImageUpload';
 import ContentWorkflowPanel from './ContentWorkflowPanel';
 import StatusBadge from './StatusBadge';
+import LangTabs from './LangTabs';
+import Dialog from '../ui/Dialog';
+import ConfirmDialog from '../ui/ConfirmDialog';
+import Button from '../ui/Button';
+import { TextField, TextAreaField, SelectField } from '../ui/Field';
 
 const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
     const [content, setContent] = useState<ServiceContent | null>(null);
@@ -234,12 +238,14 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             <div className="flex space-x-2 -mt-1">
                                                 <button
                                                     onClick={() => handleOpenModal(service)}
+                                                    aria-label={`Edit ${service.title}`}
                                                     className="h-8 w-8 rounded-lg bg-white flex items-center justify-center text-slate-400 hover:text-blue-600 hover:shadow-lg transition-all border border-slate-100 shadow-sm"
                                                 >
                                                     <Edit2 className="h-3.5 w-3.5" />
                                                 </button>
                                                 <button
                                                     onClick={() => setIsDeleting(service.id)}
+                                                    aria-label={`Delete ${service.title}`}
                                                     className="h-8 w-8 rounded-lg bg-white flex items-center justify-center text-slate-400 hover:text-red-500 hover:shadow-lg transition-all border border-slate-100 shadow-sm"
                                                 >
                                                     <Trash2 className="h-3.5 w-3.5" />
@@ -267,202 +273,83 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             </AnimatePresence>
 
             {/* Modal */}
-            {createPortal(
-                <AnimatePresence>
-                    {isModalOpen && (
-                    <div className="fixed inset-0 z-[200] flex items-center justify-center p-8 bg-[#0a0a0a]/80 backdrop-blur-2xl">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.98, y: 10 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.98, y: 10 }}
-                            className="relative w-full max-w-6xl bg-white rounded-[2.5rem] shadow-2xl border border-white/20 overflow-hidden"
+            <Dialog
+                open={isModalOpen}
+                size="lg"
+                title={editingItem ? 'Edit service' : 'Add service'}
+                onClose={() => setIsModalOpen(false)}
+                closeOnBackdrop={false}
+                headerExtra={<LangTabs value={activeLangTab} onChange={setActiveLangTab} />}
+                footer={
+                    <>
+                        <Button variant="secondary" onClick={() => setIsModalOpen(false)}>Cancel</Button>
+                        <Button onClick={handleSaveItem}><Save className="h-4 w-4" aria-hidden="true" /> {editingItem ? 'Save changes' : 'Add service'}</Button>
+                    </>
+                }
+            >
+                <div className="space-y-6">
+                    <ContentWorkflowPanel entity="services" id={editingItem?.id} status={formData.status} onStatusChange={(status) => setFormData({ ...formData, status })} />
+
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <TextField
+                            label={activeLangTab === 'EN' ? 'Title (English)' : 'Title (Amharic)'}
+                            lang={activeLangTab === 'AM' ? 'am' : 'en'}
+                            value={activeLangTab === 'EN' ? formData.title : (formData.titleAm || '')}
+                            onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'title' : 'titleAm']: e.target.value })}
+                            placeholder="e.g. Chemical engineering audit"
+                        />
+                        <SelectField
+                            label="Service type"
+                            value={formData.tag}
+                            onChange={(e) => setFormData({ ...formData, tag: e.target.value })}
                         >
-                            <div className="flex h-[88vh]">
-                                {/* Sidebar Info */}
-                                <div className="w-[32%] bg-[#0a0a0a] p-16 text-white flex flex-col justify-between relative overflow-hidden shrink-0">
-                                    <div className="absolute top-0 right-0 w-96 h-96 bg-[#c5a059]/10 blur-[120px]"></div>
-                                    <div className="relative z-10">
-                                        <div className="flex items-center gap-4 mb-12">
-                                            <div className="h-12 w-12 bg-[#c5a059] rounded-2xl flex items-center justify-center text-[#0a0a0a]">
-                                                <Settings className="h-6 w-6" />
-                                            </div>
-                                            <div className="text-xs font-bold text-[#c5a059] font-technical italic">Protocol_v2.0</div>
-                                        </div>
-                                        
-                                        <h3 className="text-4xl font-bold tracking-tight leading-[0.85] italic opacity-95 mb-8">
-                                            {editingItem ? 'Revise Institutional Asset' : 'Register New Capability'}
-                                        </h3>
-                                        <p className="text-sm text-white/40 font-medium leading-relaxed mb-12 italic">
-                                            Configure technical specifications and narrative descriptors for this industrial service node.
-                                        </p>
-
-                                        <div className="flex bg-white/5 p-2 rounded-2xl backdrop-blur-3xl border border-white/10 self-start inline-flex">
-                                            {['EN', 'AM'].map(l => (
-                                                <button
-                                                    key={l}
-                                                    onClick={() => setActiveLangTab(l as typeof activeLangTab)}
-                                                    className={`px-8 py-3 rounded-xl text-xs font-bold transition-all ${activeLangTab === l ? 'bg-[#c5a059] text-[#0a0a0a] shadow-xl' : 'text-white/30 hover:text-white/60'}`}
-                                                >
-                                                    {l}
-                                                </button>
-                                            ))}
-                                        </div>
-                                    </div>
-                                    
-                                    <div className="relative z-10 p-8 rounded-2xl bg-white/5 border border-white/5 font-technical">
-                                        <div className="text-xs font-bold text-white/30 mb-4 flex items-center justify-between">
-                                            <span>Encryption_Active</span>
-                                            <ShieldCheck className="h-3 w-3 text-green-500" />
-                                        </div>
-                                        <div className="text-xs text-white/50 leading-relaxed font-bold italic">
-                                            System_ID: {formData.id || 'SRV_PENDING'}
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Form Area */}
-                                <div className="w-[68%] p-16 overflow-y-auto space-y-16 custom-scrollbar bg-gray-50/30">
-                                <ContentWorkflowPanel entity="services" id={editingItem?.id} status={formData.status} onStatusChange={(status) => setFormData({ ...formData, status })} />
-                                    <div className="flex justify-between items-center pb-8 border-b border-gray-100">
-                                        <div className="flex items-center gap-4">
-                                            <Layout className="h-5 w-5 text-gray-400" />
-                                            <span className="font-technical text-xs font-bold text-gray-400 italic">Core_Descriptor_Matrix</span>
-                                        </div>
-                                        <button onClick={() => setIsModalOpen(false)} className="h-12 w-12 bg-white rounded-2xl flex items-center justify-center text-gray-400 hover:text-[#0a0a0a] hover:shadow-xl transition-all border border-gray-100 shadow-sm group">
-                                            <X className="h-6 w-6 group-hover:rotate-90 transition-transform" />
-                                        </button>
-                                    </div>
-
-                                    <div className="grid grid-cols-2 gap-10">
-                                        <div className="space-y-4">
-                                            <label className="text-xs font-bold text-gray-400 ml-1 italic font-technical">Display_Title</label>
-                                            <input
-                                                type="text"
-                                                value={activeLangTab === 'EN' ? formData.title : (formData.titleAm || '')}
-                                                onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'title' : 'titleAm']: e.target.value })}
-                                                className={`w-full bg-white border border-gray-100 rounded-2xl px-8 py-5 text-base font-bold text-[#0a0a0a] focus:ring-2 focus:ring-[#003366]/10 focus:border-[#003366] transition-all outline-none shadow-sm ${activeLangTab === 'AM' ? 'Amharic-font' : ''}`}
-                                                placeholder="e.g. Chemical Engineering Audit"
-                                            />
-                                        </div>
-                                        <div className="space-y-4">
-                                            <label className="text-xs font-bold text-gray-400 ml-1 italic font-technical">Operational_Tag</label>
-                                            <div className="relative">
-                                                <select
-                                                    value={formData.tag}
-                                                    onChange={(e) => setFormData({ ...formData, tag: e.target.value })}
-                                                    className="w-full bg-white border border-gray-100 rounded-2xl px-8 py-5 text-sm font-bold text-[#0a0a0a] focus:ring-2 focus:ring-[#003366]/10 focus:border-[#003366] transition-all appearance-none outline-none shadow-sm italic"
-                                                >
-                                                    {['R&D', 'Technical', 'Capacity', 'Support'].map(t => (
-                                                        <option key={t} value={t}>{t}_PROTO</option>
-                                                    ))}
-                                                </select>
-                                                <ChevronRight className="absolute right-8 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none rotate-90" />
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div className="space-y-4">
-                                        <label className="text-xs font-bold text-gray-400 ml-1 italic font-technical">System_Classification</label>
-                                        <input
-                                            type="text"
-                                            value={formData.category}
-                                            onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                                            className="w-full bg-white border border-gray-100 rounded-2xl px-8 py-5 text-sm font-bold text-[#003366] focus:ring-2 focus:ring-[#003366]/10 focus:border-[#003366] transition-all outline-none shadow-sm font-technical"
-                                            placeholder="LEVEL_ALPHA_CORE"
-                                        />
-                                    </div>
-
-                                    <div className="space-y-4">
-                                        <label className="text-xs font-bold text-gray-400 ml-1 italic font-technical">Abstract_Brief</label>
-                                        <textarea
-                                            rows={2}
-                                            value={activeLangTab === 'EN' ? formData.description : (formData.descriptionAm || '')}
-                                            onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'description' : 'descriptionAm']: e.target.value })}
-                                            className={`w-full bg-white border border-gray-100 rounded-2xl px-8 py-5 text-sm font-bold text-gray-600 focus:ring-2 focus:ring-[#003366]/10 focus:border-[#003366] transition-all resize-none outline-none shadow-sm ${activeLangTab === 'AM' ? 'Amharic-font leading-relaxed' : ''}`}
-                                            placeholder="Overview summary..."
-                                        />
-                                    </div>
-
-                                    <div className="space-y-4">
-                                        <label className="text-xs font-bold text-gray-400 ml-1 italic font-technical">Technical_Matrix_Intel</label>
-                                        <textarea
-                                            rows={6}
-                                            value={activeLangTab === 'EN' ? formData.details : (formData.detailsAm || '')}
-                                            onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'details' : 'detailsAm']: e.target.value })}
-                                            className={`w-full bg-white border border-gray-100 rounded-2xl px-8 py-6 text-sm font-bold text-[#0a0a0a] leading-relaxed focus:ring-2 focus:ring-[#003366]/10 focus:border-[#003366] transition-all resize-none h-56 outline-none shadow-sm ${activeLangTab === 'AM' ? 'Amharic-font leading-loose text-base' : ''}`}
-                                            placeholder="Detailed institutional capability descriptors, specifications, and impact metrics..."
-                                        />
-                                    </div>
-
-                                    <div className="p-10 bg-white rounded-3xl border border-gray-100 shadow-sm space-y-6">
-                                        <div className="flex items-center gap-4 mb-2">
-                                            <div className="h-8 w-8 bg-gray-50 rounded-lg flex items-center justify-center text-[#c5a059]">
-                                                <Activity className="h-4 w-4" />
-                                            </div>
-                                            <span className="font-technical text-xs font-bold text-gray-400">Visual_Asset_Deployment</span>
-                                        </div>
-                                        <ImageUploader
-                                            label="Service Image"
-                                            value={formData.imageUrl || ''}
-                                            onChange={(val) => setFormData({ ...formData, imageUrl: val })}
-                                        />
-                                    </div>
-
-                                    <div className="pt-10 flex justify-end sticky bottom-0 bg-gray-50/50 backdrop-blur-xl -mx-16 px-16 pb-8 border-t border-gray-100">
-                                        <button
-                                            onClick={handleSaveItem}
-                                            className="bg-[#0a0a0a] text-white font-bold text-xs px-16 py-6 rounded-2xl shadow-2xl hover:bg-[#c5a059] hover:text-[#0a0a0a] transition-all flex items-center group btn-haptic"
-                                        >
-                                            <Save className="h-5 w-5 mr-4 group-hover:scale-125 transition-transform" /> {editingItem ? 'COMMIT_CHANGES' : 'REGISTER_CAPABILITY'}
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </motion.div>
+                            {['R&D', 'Technical', 'Capacity', 'Support'].map(t => (
+                                <option key={t} value={t}>{t}</option>
+                            ))}
+                        </SelectField>
                     </div>
-                )}
-            </AnimatePresence>,
-                document.body
-            )}
 
-            {/* Delete Confirmation */}
-            {createPortal(
-                <AnimatePresence>
-                    {isDeleting && (
-                    <div className="fixed inset-0 z-[210] flex items-center justify-center p-8 bg-[#0a0a0a]/90 backdrop-blur-3xl">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.95 }}
-                            className="relative w-full max-w-md bg-white rounded-[2rem] p-16 text-center shadow-2xl border border-gray-100"
-                        >
-                            <div className="h-24 w-24 bg-red-50 text-red-500 rounded-3xl flex items-center justify-center mx-auto mb-10 shadow-inner group">
-                                <Trash2 className="h-10 w-10 group-hover:shake" />
-                            </div>
-                            <h3 className="text-3xl font-bold text-[#0a0a0a] tracking-tight mb-6 italic leading-none">Terminate Service</h3>
-                            <p className="text-gray-400 text-xs font-bold leading-relaxed mb-12 px-6 italic">
-                                This action will permanently decommission this institutional asset. Confirm termination sequence.
-                            </p>
-                            <div className="flex flex-col gap-4">
-                                <button
-                                    onClick={() => handleDelete(isDeleting)}
-                                    className="w-full py-6 bg-red-600 text-white rounded-2xl font-bold text-xs transition-all hover:bg-red-700 shadow-2xl shadow-red-600/30 btn-haptic"
-                                >
-                                    TERMINATE
-                                </button>
-                                <button
-                                    onClick={() => setIsDeleting(null)}
-                                    className="w-full py-6 bg-gray-50 text-gray-400 rounded-2xl font-bold text-xs transition-all hover:bg-gray-100 font-technical italic"
-                                >
-                                    ABORT
-                                </button>
-                            </div>
-                        </motion.div>
-                    </div>
-                )}
-            </AnimatePresence>,
-                document.body
-            )}
+                    <TextField
+                        label="Category"
+                        value={formData.category}
+                        onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                    />
+
+                    <TextAreaField
+                        label={activeLangTab === 'EN' ? 'Short description (English)' : 'Short description (Amharic)'}
+                        lang={activeLangTab === 'AM' ? 'am' : 'en'}
+                        rows={2}
+                        value={activeLangTab === 'EN' ? formData.description : (formData.descriptionAm || '')}
+                        onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'description' : 'descriptionAm']: e.target.value })}
+                        placeholder="One or two sentences"
+                    />
+
+                    <TextAreaField
+                        label={activeLangTab === 'EN' ? 'Details (English)' : 'Details (Amharic)'}
+                        lang={activeLangTab === 'AM' ? 'am' : 'en'}
+                        rows={7}
+                        value={activeLangTab === 'EN' ? formData.details : (formData.detailsAm || '')}
+                        onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'details' : 'detailsAm']: e.target.value })}
+                        placeholder="What the service offers, specifications, who it is for"
+                    />
+
+                    <ImageUploader
+                        label="Service image"
+                        value={formData.imageUrl || ''}
+                        onChange={(val) => setFormData({ ...formData, imageUrl: val })}
+                    />
+                </div>
+            </Dialog>
+
+            <ConfirmDialog
+                open={!!isDeleting}
+                danger
+                title="Delete service?"
+                message="This permanently removes the service from the website. It cannot be undone here."
+                confirmLabel="Delete"
+                onConfirm={() => isDeleting && handleDelete(isDeleting)}
+                onCancel={() => setIsDeleting(null)}
+            />
         </div>
     );
 };
