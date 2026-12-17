@@ -18,3 +18,16 @@ Implements step U1 of `37-ui-improvement-proposal.md` after the 2026-12-17 decis
 - Dropping `uppercase` changes the look of many labels on purpose; confirm it is acceptable.
 - Rounded corner and shadow scale (3 steps) not yet done; 92 large-radius styles remain.
 - Amharic copy and layout need native-speaker review.
+
+## Page review after U1 (2026-12-18)
+Method: local server, in-app browser at 360x800 and 1280x800; script compared page scroll width with viewport width on every public page after scrolling to the bottom (to trigger slide-in animations).
+Pages: Home, About, Services, News, Gallery, Downloads (Resources), Contact, Search, Login, Open data (not in Amharic list: Open data); English and Amharic.
+
+Defects found and fixed:
+1. **Mobile header overflow (English and Amharic):** brand block did not shrink, so the menu button was pushed off-screen at 360 px (button right edge at 429 px). Brand now shrinks (`min-w-0 flex-1`), taglines truncate, the Amharic name wraps to at most two lines, controls do not shrink. Desktop layout unchanged (`lg:flex-none`).
+2. **Contact page widened to 380 px:** the form card slides in from the right (`x: 40`) and the animation start position widened the page. Fixed globally with `overflow-x: clip` on `html`/`body` (24 other slide-in animations use similar offsets); Contact grid also uses `minmax(0,1fr)` and smaller card padding on phones.
+
+Result: scroll width equals viewport width on all pages reviewed at 360 px (English: Home, About, Services, News, Gallery, Downloads, Contact, Search, Open data; Amharic: Home, About, Services, News, Gallery, Downloads, Contact, Login, Search). Desktop 1280 px: Services and News header and hero look correct.
+Checks: lint, typecheck, 63 frontend tests pass.
+
+Not covered: detail pages (service, news article), admin screens, tablet width (768 px), screenshots of every section (checks were by script plus a few screenshots), axe/Lighthouse re-run, `/en/login` does not exist by design (login is `/login` only).

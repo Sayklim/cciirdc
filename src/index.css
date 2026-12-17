@@ -78,12 +78,13 @@
 /* ─────────────────────────── BASE ─────────────────────────── */
 @layer base {
   html {
+    overflow-x: clip; /* slide-in animations must not widen the page on phones */
     scroll-behavior: smooth;
   }
 
   body {
     font-family: var(--font-english);
-    @apply text-slate-700 bg-white antialiased overflow-x-hidden;
+    @apply text-slate-700 bg-white antialiased overflow-x-clip;
     font-size: 1rem;
     line-height: 1.7;
   }

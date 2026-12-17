@@ -71,7 +71,7 @@ const Contact = () => {
 
             <section className="py-24 relative z-10 bg-slate-50/50">
                 <div className="compact-container">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+                    <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-2 gap-10 lg:gap-24 items-start">
                         {isReady ? (
                             <>
                                 {/* Left Side: Channels */}
@@ -110,7 +110,7 @@ const Contact = () => {
                                     </div>
 
                                     {/* Direct Access Banner */}
-                                    <div className="sci-card p-10 overflow-hidden group shadow-2xl relative bg-gradient-to-br from-emerald-800 to-teal-700 border-none">
+                                    <div className="sci-card p-6 sm:p-10 overflow-hidden group shadow-2xl relative bg-gradient-to-br from-emerald-800 to-teal-700 border-none">
                                         <div className="absolute inset-0 dot-grid opacity-20 pointer-events-none" />
                                         <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 blur-[100px] rounded-full -translate-y-1/2 translate-x-1/2" />
                                         
@@ -149,7 +149,7 @@ const Contact = () => {
                                     initial={{ opacity: 0, x: 40 }}
                                     whileInView={{ opacity: 1, x: 0 }}
                                     viewport={{ once: true }}
-                                    className="sci-card p-10 lg:p-14 bg-white border-emerald-100 shadow-[0_40px_100px_rgba(6,95,70,0.1)] relative"
+                                    className="sci-card p-6 sm:p-10 lg:p-14 bg-white border-emerald-100 shadow-[0_40px_100px_rgba(6,95,70,0.1)] relative"
                                 >
                                     <div className="relative z-10 text-slate-900">
                                         <header className="flex items-center gap-6 mb-12 px-5 py-3 bg-emerald-50 border border-emerald-100 rounded-2xl self-start w-fit">

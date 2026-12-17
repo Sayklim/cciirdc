@@ -71,12 +71,12 @@ const Navbar = () => {
                 )}>
 
                     {/* ── Brand ── */}
-                    <Link to="/" className="flex items-center gap-3 lg:gap-4 group shrink-0">
+                    <Link to="/" className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3 lg:flex-none lg:gap-4 group">
                         <motion.div
                             whileHover={{ scale: 1.05 }}
                             className={cn(
                                 'relative rounded-2xl overflow-hidden bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100/60 flex items-center justify-center p-2 shrink-0 transition-all duration-500',
-                                scrolled ? 'h-11 w-11' : 'h-14 w-14'
+                                scrolled ? 'h-11 w-11' : 'h-12 w-12 sm:h-14 sm:w-14'
                             )}
                         >
                             <img
@@ -96,14 +96,14 @@ const Navbar = () => {
                             {isAmharic ? (
                                 <>
                                     <span className={cn(
-                                        'font-bold leading-tight transition-all duration-500 Amharic-font',
+                                        'line-clamp-2 font-bold leading-tight transition-all duration-500 Amharic-font',
                                         'text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 to-emerald-600',
                                         scrolled ? 'text-base' : 'text-[17px] lg:text-[19px]'
                                     )}>
                                         {brand?.companyNameAm || 'የኬሚካል እና ኮንስትራክሽን ግብዓቶች'}
                                     </span>
                                     <span className={cn(
-                                        'font-bold text-amber-600 leading-tight Amharic-font transition-all duration-500',
+                                        'truncate font-bold text-amber-600 leading-tight Amharic-font transition-all duration-500',
                                         scrolled ? 'text-xs' : 'text-sm lg:text-base'
                                     )}>
                                         {brand?.taglineAm || 'ኢንዱስትሪ ምርምርና ልማት ማዕከል'}
@@ -127,7 +127,7 @@ const Navbar = () => {
                                         </span>
                                     </div>
                                     <span className={cn(
-                                        'font-mono text-slate-600 leading-none transition-all duration-500',
+                                        'truncate font-mono text-slate-600 leading-none transition-all duration-500',
                                         scrolled ? 'text-xs' : 'text-xs lg:text-xs'
                                     )}>
                                         {brand?.tagline || 'Research & Development Center'}
@@ -196,7 +196,7 @@ const Navbar = () => {
                     </div>
 
                     {/* ── Mobile Controls ── */}
-                    <div className="lg:hidden flex items-center gap-2">
+                    <div className="lg:hidden flex shrink-0 items-center gap-1">
                         <Link to="/search" aria-label={t('search.title')} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100">
                             <Search className="h-5 w-5" aria-hidden="true" />
                         </Link>
