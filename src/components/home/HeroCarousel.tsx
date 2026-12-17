@@ -110,7 +110,7 @@ const HeroCarousel = ({ content }: { content: HomeContent | null }) => {
                         <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                         <span className={cn(
                             'text-emerald-300 text-xs font-semibold',
-                            isAmharic ? 'Amharic-font text-[13px]' : 'uppercase tracking-widest font-mono'
+                            isAmharic ? 'Amharic-font text-sm' : 'font-mono'
                         )}>
                             {isAmharic ? 'የኢንዱስትሪ ሚኒስቴር' : 'Ministry of Industry — Ethiopia'}
                         </span>
@@ -126,7 +126,7 @@ const HeroCarousel = ({ content }: { content: HomeContent | null }) => {
                                 exit={{ opacity: 0, y: -16 }}
                                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                                 className={cn(
-                                    'font-black text-white leading-tight',
+                                    'font-bold text-white leading-tight',
                                     isAmharic
                                         ? 'Amharic-font text-4xl md:text-5xl lg:text-6xl'
                                         : 'text-5xl md:text-6xl lg:text-[80px] tracking-tight'
@@ -167,7 +167,7 @@ const HeroCarousel = ({ content }: { content: HomeContent | null }) => {
                             <motion.button
                                 whileHover={{ scale: 1.04, y: -2 }}
                                 whileTap={{ scale: 0.97 }}
-                                className="btn-primary text-[13px] font-semibold"
+                                className="btn-primary text-sm font-semibold"
                             >
                                 {t('hero.cta')}
                                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -177,7 +177,7 @@ const HeroCarousel = ({ content }: { content: HomeContent | null }) => {
                             <motion.button
                                 whileHover={{ scale: 1.04, y: -2 }}
                                 whileTap={{ scale: 0.97 }}
-                                className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-semibold text-[13px] border border-white/20 text-white/80 hover:bg-white/10 hover:border-white/30 hover:text-white transition-all duration-300"
+                                className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-semibold text-sm border border-white/20 text-white/80 hover:bg-white/10 hover:border-white/30 hover:text-white transition-all duration-300"
                             >
                                 {t('hero.learn_more')}
                             </motion.button>
@@ -199,11 +199,11 @@ const HeroCarousel = ({ content }: { content: HomeContent | null }) => {
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.5 + i * 0.08 }}
-                                    className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-white/10 bg-white/10 text-white/80 text-[12px] font-semibold"
+                                    className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-white/10 bg-white/10 text-white/80 text-xs font-semibold"
                                     style={{ backdropFilter: 'blur(12px)' }}
                                 >
                                     <Icon className="h-4 w-4 text-emerald-400 shrink-0" />
-                                    <span className={cn(isAmharic && 'Amharic-font text-[14px]')}>
+                                    <span className={cn(isAmharic && 'Amharic-font text-sm')}>
                                         {isAmharic ? p.am : p.en}
                                     </span>
                                 </motion.div>
@@ -252,7 +252,7 @@ const HeroCarousel = ({ content }: { content: HomeContent | null }) => {
                 className="absolute bottom-10 right-8 lg:right-16 z-10 hidden md:flex flex-col items-center gap-1"
             >
                 <div className="h-10 w-px bg-gradient-to-b from-white/30 to-transparent" />
-                <span className="text-white/30 text-xs font-mono uppercase tracking-widest rotate-90 origin-center mt-2">
+                <span className="text-white/30 text-xs font-mono rotate-90 origin-center mt-2">
                     Scroll
                 </span>
             </motion.div>

@@ -92,12 +92,12 @@ const IntelligenceFeed = ({ newsItems: initialItems, title, titleAm }: Intellige
                         <div>
                             <div className="badge-green mb-4">
                                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                                <span className="font-mono uppercase tracking-widest text-xs">
+                                <span className="font-mono text-xs">
                                     {isAmharic ? 'ወቅታዊ' : 'Latest'}
                                 </span>
                             </div>
                             <h2 className={cn(
-                                'font-black text-slate-900 leading-tight',
+                                'font-bold text-slate-900 leading-tight',
                                 isAmharic
                                     ? 'Amharic-font text-4xl md:text-5xl'
                                     : 'text-4xl md:text-5xl tracking-tight'
@@ -127,7 +127,7 @@ const IntelligenceFeed = ({ newsItems: initialItems, title, titleAm }: Intellige
                             </div>
                             <Link
                                 to="/news"
-                                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 text-white text-[12px] font-semibold hover:bg-emerald-800 transition-colors uppercase tracking-wider"
+                                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition-colors"
                             >
                                 {isAmharic ? 'ሁሉንም ይመልከቱ' : 'View All'}
                                 <ArrowUpRight className="h-4 w-4" />
@@ -173,7 +173,7 @@ const IntelligenceFeed = ({ newsItems: initialItems, title, titleAm }: Intellige
                                         <div>
                                             <div className="flex items-center justify-between mb-3">
                                                 <span className={cn(
-                                                    'text-xs font-bold text-emerald-700 uppercase tracking-widest',
+                                                    'text-xs font-bold text-emerald-700',
                                                     isAmharic && 'Amharic-font'
                                                 )}>
                                                     {item.category}
@@ -181,7 +181,7 @@ const IntelligenceFeed = ({ newsItems: initialItems, title, titleAm }: Intellige
                                                 <span className="text-xs text-slate-500 font-mono font-medium">{item.date}</span>
                                             </div>
                                             <h3 className={cn(
-                                                'text-[15px] font-bold text-slate-900 leading-snug line-clamp-3 group-hover:text-emerald-700 transition-colors',
+                                                'text-base font-bold text-slate-900 leading-snug line-clamp-3 group-hover:text-emerald-700 transition-colors',
                                                 isAmharic && 'Amharic-font text-[17px]'
                                             )}>
                                                 {isAmharic && item.titleAm ? item.titleAm : item.title}

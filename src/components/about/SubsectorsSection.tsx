@@ -70,11 +70,11 @@ const SubsectorsSection = ({ content }: Props) => {
                         className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gray-50 border border-gray-100 mb-8"
                     >
                         <span className="h-1.5 w-1.5 bg-[#c5a059] rounded-full" />
-                        <span className="font-technical text-xs text-[#003366] uppercase tracking-widest">OPERATIONAL_DOMAINS</span>
+                        <span className="font-technical text-xs text-[#003366]">OPERATIONAL_DOMAINS</span>
                     </motion.div>
                     
                     <h2 className={cn(
-                        "text-5xl md:text-6xl font-black text-[#0a0a0a] uppercase tracking-tighter leading-[0.85] mb-6",
+                        "text-5xl md:text-6xl font-bold text-[#0a0a0a] tracking-tight leading-[0.85] mb-6",
                         isAmharic && "Amharic-font"
                     )}>
                         {isAmharic ? 'ቁልፍ የኢንዱስትሪ ዘርፎች' : 'Strategic'} <span className="text-[#003366]">Subsectors</span>
@@ -101,7 +101,7 @@ const SubsectorsSection = ({ content }: Props) => {
                                 transition={{ delay: i * 0.1, duration: 0.6 }}
                                 className="group industrial-card p-10 overflow-hidden"
                             >
-                                <div className="absolute top-0 right-0 p-8 text-5xl font-black text-gray-50 group-hover:text-[#003366]/5 transition-colors duration-700 pointer-events-none uppercase italic">
+                                <div className="absolute top-0 right-0 p-8 text-5xl font-bold text-gray-50 group-hover:text-[#003366]/5 transition-colors duration-700 pointer-events-none italic">
                                     SEC_{(i + 1).toString().padStart(2, '0')}
                                 </div>
 
@@ -112,7 +112,7 @@ const SubsectorsSection = ({ content }: Props) => {
 
                                     <div className="mb-8">
                                         <h3 className={cn(
-                                            "text-2xl font-black text-[#0a0a0a] leading-tight uppercase tracking-tight group-hover:text-[#003366] transition-colors duration-500",
+                                            "text-2xl font-bold text-[#0a0a0a] leading-tight tracking-tight group-hover:text-[#003366] transition-colors duration-500",
                                             isAmharic && "Amharic-font"
                                         )}>
                                             {pickLang(isAmharic, sector.titleAm, sector.title)}
@@ -129,7 +129,7 @@ const SubsectorsSection = ({ content }: Props) => {
                                     <div className="mt-auto flex items-center justify-between pt-8 border-t border-gray-50">
                                         <div className="flex items-center gap-3">
                                             <div className="h-1.5 w-1.5 bg-[#c5a059] rounded-full" />
-                                            <span className="font-technical text-[7px] text-[#003366] uppercase tracking-widest">ACTIVE_NODE</span>
+                                            <span className="font-technical text-xs text-[#003366]">ACTIVE_NODE</span>
                                         </div>
                                         <Zap className="h-4 w-4 text-gray-100 group-hover:text-[#c5a059] transition-colors" />
                                     </div>

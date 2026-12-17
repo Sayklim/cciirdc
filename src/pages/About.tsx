@@ -79,13 +79,13 @@ const About = () => {
                         <motion.div initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
                             <div className="badge-green mb-8">
                                 <Sparkles className="h-3 w-3 text-emerald-700" />
-                                <span className={cn('font-mono uppercase tracking-[0.2em] text-xs', am && 'Amharic-font text-xs')}>
+                                <span className={cn('font-mono text-xs', am && 'Amharic-font text-xs')}>
                                     {m('heroBadge', 'heroBadgeAm') || (am ? 'ስለ እኛ' : 'Institutional Overview')}
                                 </span>
                             </div>
 
                             <h1 className={cn(
-                                'font-black text-slate-900 leading-tight mb-8',
+                                'font-bold text-slate-900 leading-tight mb-8',
                                 am ? 'Amharic-font text-4xl md:text-6xl leading-[1.2]' : 'text-5xl md:text-7xl lg:text-8xl tracking-tight'
                             )}>
                                 {header ? (am ? header.titleAm : header.title) : 'Institutional Overview'}
@@ -111,9 +111,9 @@ const About = () => {
                                 {header && (
                                     <div className="absolute inset-x-0 bottom-0 p-10 bg-gradient-to-t from-emerald-950 via-emerald-950/40 to-transparent">
                                         <div className="flex items-end gap-3">
-                                            <div className="text-6xl font-black text-white italic leading-none">{header.stats.value}</div>
+                                            <div className="text-6xl font-bold text-white italic leading-none">{header.stats.value}</div>
                                             <div className={cn(
-                                                'font-mono text-xs text-emerald-400 uppercase tracking-widest font-bold pb-1',
+                                                'font-mono text-xs text-emerald-400 font-bold pb-1',
                                                 am && 'Amharic-font'
                                             )}>
                                                 {am ? header.stats.labelAm : header.stats.label}
@@ -135,12 +135,12 @@ const About = () => {
                     <motion.div {...fadeUp()} className="mb-20 text-center max-w-3xl mx-auto">
                         <div className="badge-green mx-auto mb-6">
                             <Sparkles className="h-3 w-3 text-emerald-700" />
-                            <span className={cn('font-mono uppercase tracking-[0.2em] text-xs', am && 'Amharic-font text-xs')}>
+                            <span className={cn('font-mono text-xs', am && 'Amharic-font text-xs')}>
                                 {m('frameworkBadge', 'frameworkBadgeAm') || (am ? 'ስትራቴጂካዊ መዋቅር' : 'Strategic Framework')}
                             </span>
                         </div>
                         <h2 className={cn(
-                            'font-black text-slate-900 leading-tight mb-6',
+                            'font-bold text-slate-900 leading-tight mb-6',
                             am ? 'Amharic-font text-4xl md:text-5xl leading-[1.2]' : 'text-4xl md:text-5xl lg:text-6xl tracking-tight'
                         )}>
                             {m('frameworkTitle', 'frameworkTitleAm') || (am ? 'ተልዕኮ፣ ራዕይ' : 'Mission, Vision')}{' '}
@@ -154,7 +154,7 @@ const About = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-20">
                         {mvv.map((item, i) => (
                             <motion.div key={i} {...fadeUp(i * 0.15)} className="group sci-card p-12 relative overflow-hidden bg-white">
-                                <div className="absolute top-0 right-0 p-8 text-8xl font-black text-slate-50 group-hover:text-emerald-500/5 transition-colors pointer-events-none select-none">
+                                <div className="absolute top-0 right-0 p-8 text-8xl font-bold text-slate-50 group-hover:text-emerald-500/5 transition-colors pointer-events-none select-none">
                                     {(i + 1).toString().padStart(2, '0')}
                                 </div>
                                 <div className={cn(
@@ -164,12 +164,12 @@ const About = () => {
                                     {item.icon}
                                 </div>
                                 <span className={cn(
-                                    'text-xs font-bold text-emerald-700 uppercase tracking-[0.3em] mb-4 block',
+                                    'text-xs font-bold text-emerald-700 mb-4 block',
                                     am && 'Amharic-font'
                                 )}>
                                     {am ? item.labelAm : item.label}
                                 </span>
-                                <h3 className={cn('text-3xl font-black text-slate-900 leading-tight mb-6 group-hover:text-emerald-700 transition-colors', am && 'Amharic-font')}>
+                                <h3 className={cn('text-3xl font-bold text-slate-900 leading-tight mb-6 group-hover:text-emerald-700 transition-colors', am && 'Amharic-font')}>
                                     {item.title}
                                 </h3>
                                 <p className={cn('text-lg text-slate-500 font-medium leading-relaxed mb-8', am && 'Amharic-font text-xl')}>
@@ -187,12 +187,12 @@ const About = () => {
                                 <div className="lg:w-1/2 p-12 md:p-16 xl:p-20 flex flex-col justify-center bg-white relative z-10">
                                     <div className="badge-green mb-8 w-fit">
                                         <TrendingUp className="h-3 w-3 text-emerald-700" />
-                                        <span className={cn('font-mono uppercase tracking-widest text-xs', am && 'Amharic-font text-xs')}>
+                                        <span className={cn('font-mono text-xs', am && 'Amharic-font text-xs')}>
                                             {am ? 'ስትራቴጂካዊ ዕቅድ' : 'Strategic Outlook'}
                                         </span>
                                     </div>
                                     <h2 className={cn(
-                                        'font-black text-slate-900 leading-tight mb-8',
+                                        'font-bold text-slate-900 leading-tight mb-8',
                                         am ? 'Amharic-font text-4xl md:text-5xl' : 'text-4xl md:text-5xl'
                                     )}>
                                         {am ? strategic.titleAm : strategic.title}
@@ -207,7 +207,7 @@ const About = () => {
                                                 <div className="h-6 w-6 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white transition-all shrink-0">
                                                     <CheckCircle2 className="h-3.5 w-3.5" />
                                                 </div>
-                                                <span className={cn('text-xs font-bold uppercase tracking-wider text-slate-700 group-hover:text-emerald-700 transition-colors', am && 'Amharic-font text-[13px]')}>
+                                                <span className={cn('text-xs font-bold text-slate-700 group-hover:text-emerald-700 transition-colors', am && 'Amharic-font text-sm')}>
                                                     {pt}
                                                 </span>
                                             </div>
@@ -238,13 +238,13 @@ const About = () => {
                     <motion.div {...fadeUp()} className="mb-20">
                         <div className="badge-green mb-6">
                             <Sparkles className="h-3 w-3 text-emerald-700" />
-                            <span className={cn('font-mono uppercase tracking-[0.2em] text-xs', am && 'Amharic-font text-xs')}>
+                            <span className={cn('font-mono text-xs', am && 'Amharic-font text-xs')}>
                                 {m('opsBadge', 'opsBadgeAm') || (am ? 'ተቋማዊ ክንውኖች' : 'Institutional Operations')}
                             </span>
                         </div>
                         <h2 className={cn(
-                            'font-black text-slate-900 leading-tight mb-6',
-                            am ? 'Amharic-font text-4xl md:text-6xl leading-[1.2]' : 'text-4xl md:text-6xl lg:text-7xl tracking-tighter'
+                            'font-bold text-slate-900 leading-tight mb-6',
+                            am ? 'Amharic-font text-4xl md:text-6xl leading-[1.2]' : 'text-4xl md:text-6xl lg:text-7xl tracking-tight'
                         )}>
                             {m('opsTitle', 'opsTitleAm') || (am ? 'ክንውኖች እና' : 'Operations &')}{' '}
                             <span className="text-emerald-700">{m('opsHighlight', 'opsHighlightAm') || (am ? 'አመራር' : 'Governance')}</span>
@@ -265,14 +265,14 @@ const About = () => {
                                     <div className="h-16 w-16 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-700 mb-8 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-500 shadow-sm">
                                         <IconComp className="h-8 w-8" />
                                     </div>
-                                    <h3 className={cn('text-xl font-black text-slate-900 leading-tight mb-4 group-hover:text-emerald-700 transition-colors', am && 'Amharic-font')}>
+                                    <h3 className={cn('text-xl font-bold text-slate-900 leading-tight mb-4 group-hover:text-emerald-700 transition-colors', am && 'Amharic-font')}>
                                         {am ? sector.titleAm : sector.title}
                                     </h3>
-                                    <p className={cn('text-[15px] text-slate-500 font-medium leading-relaxed flex-grow', am && 'Amharic-font text-[16px]')}>
+                                    <p className={cn('text-base text-slate-500 font-medium leading-relaxed flex-grow', am && 'Amharic-font text-base')}>
                                         {am ? sector.descAm : sector.desc}
                                     </p>
                                     <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
-                                        <span className="font-mono text-xs font-bold text-emerald-700 uppercase tracking-widest">Service Specialty</span>
+                                        <span className="font-mono text-xs font-bold text-emerald-700">Service Specialty</span>
                                         <div className="h-2 w-2 rounded-full bg-emerald-400" />
                                     </div>
                                 </motion.div>
@@ -285,7 +285,7 @@ const About = () => {
                         <div>
                             <div className="flex items-center gap-4 mb-12">
                                 <div className="h-px flex-grow bg-slate-100" />
-                                <h3 className={cn('font-mono text-xs font-black text-slate-500 uppercase tracking-[0.4em]', am && 'Amharic-font')}>Leadership Team</h3>
+                                <h3 className={cn('font-mono text-xs font-bold text-slate-500', am && 'Amharic-font')}>Leadership Team</h3>
                                 <div className="h-px flex-grow bg-slate-100" />
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
@@ -312,12 +312,12 @@ const About = () => {
                                             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                                             className="absolute inset-x-0 bottom-0 p-8 z-20"
                                         >
-                                            <h3 className={cn('text-2xl font-black text-white leading-tight mb-2', am && 'Amharic-font')}>
+                                            <h3 className={cn('text-2xl font-bold text-white leading-tight mb-2', am && 'Amharic-font')}>
                                                 {am ? leader.nameAm : leader.name}
                                             </h3>
                                             <div className="flex items-center gap-2">
                                                 <div className="h-px w-6 bg-emerald-500" />
-                                                <p className={cn('text-xs font-bold text-emerald-400 uppercase tracking-widest', am && 'Amharic-font')}>
+                                                <p className={cn('text-xs font-bold text-emerald-400', am && 'Amharic-font')}>
                                                     {am ? leader.roleAm : leader.role}
                                                 </p>
                                             </div>

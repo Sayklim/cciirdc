@@ -189,21 +189,21 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             {/* Header */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 bg-white p-8 rounded-3xl border border-gray-100 shadow-lg">
                 <div>
-                    <h2 className="text-2xl font-black text-[#111111] tracking-tighter uppercase">Home Page Editor</h2>
-                    <p className="text-[10px] font-bold text-gray-400 tracking-widest uppercase mt-1">Content Editor</p>
+                    <h2 className="text-2xl font-bold text-[#111111] tracking-tight">Home Page Editor</h2>
+                    <p className="text-xs font-bold text-gray-400 mt-1">Content Editor</p>
                 </div>
                 <div className="flex items-center gap-4 flex-wrap">
                     <div className="flex bg-gray-100 p-1 rounded-2xl">
-                        <button onClick={() => setActiveLang('EN')} className={`px-4 py-2 rounded-xl text-[10px] font-black tracking-widest transition-all uppercase ${activeLang === 'EN' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>EN</button>
-                        <button onClick={() => setActiveLang('AM')} className={`px-4 py-2 rounded-xl text-[10px] font-black tracking-widest transition-all uppercase ${activeLang === 'AM' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>AM</button>
+                        <button onClick={() => setActiveLang('EN')} className={`px-4 py-2 rounded-xl text-xs font-bold  transition-all  ${activeLang === 'EN' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>EN</button>
+                        <button onClick={() => setActiveLang('AM')} className={`px-4 py-2 rounded-xl text-xs font-bold  transition-all  ${activeLang === 'AM' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>AM</button>
                     </div>
                     {!readOnly ? (
-                        <button onClick={handleSave} disabled={isSaving} className="flex items-center bg-blue-600 text-white px-5 py-2.5 rounded-2xl shadow-lg shadow-blue-600/20 hover:bg-blue-700 font-black text-[10px] tracking-widest uppercase transition-all">
+                        <button onClick={handleSave} disabled={isSaving} className="flex items-center bg-blue-600 text-white px-5 py-2.5 rounded-2xl shadow-lg shadow-blue-600/20 hover:bg-blue-700 font-bold text-xs transition-all">
                             {isSaving ? <div className="h-3.5 w-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" /> : <Save className="h-3.5 w-3.5 mr-2" />}
                             {isSaving ? 'Saving...' : 'Save Changes'}
                         </button>
                     ) : (
-                        <div className="flex items-center gap-2 bg-gray-50 text-gray-400 px-6 py-3 rounded-2xl border border-gray-100 font-black text-[10px] tracking-widest uppercase">
+                        <div className="flex items-center gap-2 bg-gray-50 text-gray-400 px-6 py-3 rounded-2xl border border-gray-100 font-bold text-xs">
                             <Shield className="h-4 w-4 opacity-50" /> Read-Only
                         </div>
                     )}
@@ -225,7 +225,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                     <button
                         key={tab.id}
                         onClick={() => setActiveSection(tab.id as typeof activeSection)}
-                        className={`px-5 py-2 rounded-2xl text-[10px] font-black tracking-widest transition-all uppercase ${activeSection === tab.id ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'bg-gray-100 text-gray-400 hover:text-gray-600'}`}
+                        className={`px-5 py-2 rounded-2xl text-xs font-bold  transition-all  ${activeSection === tab.id ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'bg-gray-100 text-gray-400 hover:text-gray-600'}`}
                     >
                         {tab.label}
                     </button>
@@ -245,8 +245,8 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             <div className="flex items-center space-x-6 bg-gray-50/50 p-8 rounded-2xl border border-gray-100 mb-10">
                                 <Target className="h-8 w-8 text-blue-600" />
                                 <div>
-                                    <h3 className="text-xl font-black text-[#111111] uppercase italic tracking-tighter italic">Institutional <span className="text-blue-600">Pillars</span></h3>
-                                    <p className="text-[9px] font-bold text-gray-400 tracking-[0.3em] uppercase mt-1">Core Organizational Values & Focus Areas</p>
+                                    <h3 className="text-xl font-bold text-[#111111] italic tracking-tight italic">Institutional <span className="text-blue-600">Pillars</span></h3>
+                                    <p className="text-xs font-bold text-gray-400 mt-1">Core Organizational Values & Focus Areas</p>
                                 </div>
                             </div>
 
@@ -254,34 +254,34 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 {(content.heroPillars || []).map((pillar, idx) => (
                                     <div key={pillar.id} className="p-8 bg-gray-50 rounded-2xl border border-gray-100 space-y-6">
                                         <div className="flex justify-between items-center mb-2">
-                                            <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest">Pillar 0{idx + 1}</span>
+                                            <span className="text-xs font-bold text-blue-600">Pillar 0{idx + 1}</span>
                                         </div>
                                         <div className="grid grid-cols-2 gap-4">
                                             <div className="space-y-2">
-                                                <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Title (EN)</label>
+                                                <label className="text-xs font-bold text-gray-400">Title (EN)</label>
                                                 <input
                                                     type="text"
                                                     value={pillar.en}
                                                     onChange={(e) => updatePillar(pillar.id, 'en', e.target.value)}
-                                                    className="w-full bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-[11px] font-black outline-none focus:ring-1 focus:ring-blue-600/30"
+                                                    className="w-full bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:ring-1 focus:ring-blue-600/30"
                                                 />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Title (AM)</label>
+                                                <label className="text-xs font-bold text-gray-400">Title (AM)</label>
                                                 <input
                                                     type="text"
                                                     value={pillar.am}
                                                     onChange={(e) => updatePillar(pillar.id, 'am', e.target.value)}
-                                                    className="w-full bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-[11px] font-black Amharic-font outline-none focus:ring-1 focus:ring-blue-600/30"
+                                                    className="w-full bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-xs font-bold Amharic-font outline-none focus:ring-1 focus:ring-blue-600/30"
                                                 />
                                             </div>
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Icon Type (Lucide Name)</label>
+                                            <label className="text-xs font-bold text-gray-400">Icon Type (Lucide Name)</label>
                                             <select
                                                 value={pillar.iconType}
                                                 onChange={(e) => updatePillar(pillar.id, 'iconType', e.target.value)}
-                                                className="w-full bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-[11px] font-black outline-none focus:ring-1 focus:ring-blue-600/30"
+                                                className="w-full bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:ring-1 focus:ring-blue-600/30"
                                             >
                                                 <option value="FlaskConical">FlaskConical</option>
                                                 <option value="Microscope">Microscope</option>
@@ -302,53 +302,53 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             <div className="flex items-center space-x-6 bg-gray-50/50 p-8 rounded-2xl border border-gray-100 mb-10">
                                 <Building2 className="h-8 w-8 text-blue-600" />
                                 <div>
-                                    <h3 className="text-xl font-black text-[#111111] uppercase italic tracking-tighter">Brand <span className="text-blue-600">Identity</span></h3>
-                                    <p className="text-[9px] font-bold text-gray-400 tracking-[0.3em] uppercase mt-1">Global Institutional Branding & Core Identifiers</p>
+                                    <h3 className="text-xl font-bold text-[#111111] italic tracking-tight">Brand <span className="text-blue-600">Identity</span></h3>
+                                    <p className="text-xs font-bold text-gray-400 mt-1">Global Institutional Branding & Core Identifiers</p>
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                                 <div className="space-y-6">
-                                    <h4 className="text-[10px] font-black text-gray-400 uppercase tracking-widest border-b border-gray-100 pb-2">Primary Branding</h4>
+                                    <h4 className="text-xs font-bold text-gray-400 border-b border-gray-100 pb-2">Primary Branding</h4>
                                     <div className="space-y-4">
-                                        <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest ml-1">Company Name (EN)</label>
+                                        <label className="text-xs font-bold text-gray-400 ml-1">Company Name (EN)</label>
                                         <input
                                             type="text"
                                             value={brand.companyName}
                                             onChange={(e) => setBrand({ ...brand, companyName: e.target.value })}
-                                            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-black outline-none focus:ring-1 focus:ring-blue-600/30"
+                                            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-bold outline-none focus:ring-1 focus:ring-blue-600/30"
                                         />
                                     </div>
                                     <div className="space-y-4">
-                                        <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest ml-1">Company Name (AM)</label>
+                                        <label className="text-xs font-bold text-gray-400 ml-1">Company Name (AM)</label>
                                         <input
                                             type="text"
                                             value={brand.companyNameAm}
                                             onChange={(e) => setBrand({ ...brand, companyNameAm: e.target.value })}
-                                            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-black Amharic-font outline-none focus:ring-1 focus:ring-blue-600/30"
+                                            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-bold Amharic-font outline-none focus:ring-1 focus:ring-blue-600/30"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="space-y-6">
-                                    <h4 className="text-[10px] font-black text-gray-400 uppercase tracking-widest border-b border-gray-100 pb-2">Visual & Abbreviations</h4>
+                                    <h4 className="text-xs font-bold text-gray-400 border-b border-gray-100 pb-2">Visual & Abbreviations</h4>
                                     <div className="grid grid-cols-2 gap-4">
                                         <div className="space-y-4">
-                                            <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest ml-1">Abbr (e.g. CCI)</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1">Abbr (e.g. CCI)</label>
                                             <input
                                                 type="text"
                                                 value={brand.abbreviation}
                                                 onChange={(e) => setBrand({ ...brand, abbreviation: e.target.value })}
-                                                className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-black outline-none focus:ring-1 focus:ring-blue-600/30"
+                                                className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-bold outline-none focus:ring-1 focus:ring-blue-600/30"
                                             />
                                         </div>
                                         <div className="space-y-4">
-                                            <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest ml-1">Abbr Alt (e.g. IRDC)</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1">Abbr Alt (e.g. IRDC)</label>
                                             <input
                                                 type="text"
                                                 value={brand.abbreviationAlt}
                                                 onChange={(e) => setBrand({ ...brand, abbreviationAlt: e.target.value })}
-                                                className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-black outline-none focus:ring-1 focus:ring-blue-600/30"
+                                                className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-bold outline-none focus:ring-1 focus:ring-blue-600/30"
                                             />
                                         </div>
                                     </div>
@@ -362,45 +362,45 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 pt-10 border-t border-gray-100">
                                 <div className="space-y-6">
-                                    <h4 className="text-[10px] font-black text-gray-400 uppercase tracking-widest border-b border-gray-100 pb-2">Institutional Hierarchy</h4>
+                                    <h4 className="text-xs font-bold text-gray-400 border-b border-gray-100 pb-2">Institutional Hierarchy</h4>
                                     <div className="space-y-4">
-                                        <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest ml-1">Parent Org (EN)</label>
+                                        <label className="text-xs font-bold text-gray-400 ml-1">Parent Org (EN)</label>
                                         <input
                                             type="text"
                                             value={brand.parentOrg}
                                             onChange={(e) => setBrand({ ...brand, parentOrg: e.target.value })}
-                                            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-black outline-none focus:ring-1 focus:ring-blue-600/30"
+                                            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-bold outline-none focus:ring-1 focus:ring-blue-600/30"
                                         />
                                     </div>
                                     <div className="space-y-4">
-                                        <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest ml-1">Parent Org (AM)</label>
+                                        <label className="text-xs font-bold text-gray-400 ml-1">Parent Org (AM)</label>
                                         <input
                                             type="text"
                                             value={brand.parentOrgAm}
                                             onChange={(e) => setBrand({ ...brand, parentOrgAm: e.target.value })}
-                                            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-black Amharic-font outline-none focus:ring-1 focus:ring-blue-600/30"
+                                            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-bold Amharic-font outline-none focus:ring-1 focus:ring-blue-600/30"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="space-y-6">
-                                    <h4 className="text-[10px] font-black text-gray-400 uppercase tracking-widest border-b border-gray-100 pb-2">Slogan & Taglines</h4>
+                                    <h4 className="text-xs font-bold text-gray-400 border-b border-gray-100 pb-2">Slogan & Taglines</h4>
                                     <div className="space-y-4">
-                                        <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest ml-1">Tagline (EN)</label>
+                                        <label className="text-xs font-bold text-gray-400 ml-1">Tagline (EN)</label>
                                         <input
                                             type="text"
                                             value={brand.tagline}
                                             onChange={(e) => setBrand({ ...brand, tagline: e.target.value })}
-                                            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-black outline-none focus:ring-1 focus:ring-blue-600/30"
+                                            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-bold outline-none focus:ring-1 focus:ring-blue-600/30"
                                         />
                                     </div>
                                     <div className="space-y-4">
-                                        <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest ml-1">Tagline (AM)</label>
+                                        <label className="text-xs font-bold text-gray-400 ml-1">Tagline (AM)</label>
                                         <input
                                             type="text"
                                             value={brand.taglineAm}
                                             onChange={(e) => setBrand({ ...brand, taglineAm: e.target.value })}
-                                            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-black Amharic-font outline-none focus:ring-1 focus:ring-blue-600/30"
+                                            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm font-bold Amharic-font outline-none focus:ring-1 focus:ring-blue-600/30"
                                         />
                                     </div>
                                 </div>
@@ -413,8 +413,8 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             <div className="flex items-center space-x-6 bg-gray-50/50 p-8 rounded-2xl border border-gray-100 mb-10">
                                 <Rocket className="h-8 w-8 text-blue-600" />
                                 <div>
-                                    <h3 className="text-xl font-black text-[#111111] uppercase italic tracking-tighter italic">Ethiopia Tamrit <span className="text-blue-600">Protocol</span></h3>
-                                    <p className="text-[9px] font-bold text-gray-400 tracking-[0.3em] uppercase mt-1">Industrial Production National Initiative</p>
+                                    <h3 className="text-xl font-bold text-[#111111] italic tracking-tight italic">Ethiopia Tamrit <span className="text-blue-600">Protocol</span></h3>
+                                    <p className="text-xs font-bold text-gray-400 mt-1">Industrial Production National Initiative</p>
                                 </div>
                             </div>
 
@@ -430,29 +430,29 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 <div className="lg:col-span-8 space-y-8">
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div className="space-y-3">
-                                            <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Section Title</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1">Section Title</label>
                                             <input
                                                 type="text"
                                                 value={isAmharic ? content.ethiopiaTamrit.titleAm : content.ethiopiaTamrit.title}
                                                 onChange={(e) => setContent({ ...content, ethiopiaTamrit: { ...content.ethiopiaTamrit, [isAmharic ? 'titleAm' : 'title']: e.target.value } })}
                                                 readOnly={readOnly}
-                                                className={`w-full bg-gray-50 border border-gray-100 rounded-2xl p-6 text-sm font-black text-[#111111] uppercase tracking-tight focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                className={`w-full bg-gray-50 border border-gray-100 rounded-2xl p-6 text-sm font-bold text-[#111111]  tracking-tight focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                             />
                                         </div>
                                         <div className="space-y-3">
-                                            <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Phase Status / Tagline</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1">Phase Status / Tagline</label>
                                             <input
                                                 type="text"
                                                 value={isAmharic ? content.ethiopiaTamrit.subtitleAm : content.ethiopiaTamrit.subtitle}
                                                 onChange={(e) => setContent({ ...content, ethiopiaTamrit: { ...content.ethiopiaTamrit, [isAmharic ? 'subtitleAm' : 'subtitle']: e.target.value } })}
                                                 readOnly={readOnly}
-                                                className={`w-full bg-gray-50 border border-gray-100 rounded-2xl p-6 text-sm font-black text-blue-600 uppercase tracking-widest focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                className={`w-full bg-gray-50 border border-gray-100 rounded-2xl p-6 text-sm font-bold text-blue-600   focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                             />
                                         </div>
                                     </div>
 
                                     <div className="space-y-3">
-                                        <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Description</label>
+                                        <label className="text-xs font-bold text-gray-400 ml-1">Description</label>
                                         <textarea
                                             rows={4}
                                             value={isAmharic ? content.ethiopiaTamrit.descriptionAm : content.ethiopiaTamrit.description}
@@ -463,13 +463,13 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     </div>
 
                                     <div className="space-y-3">
-                                        <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Button Label</label>
+                                        <label className="text-xs font-bold text-gray-400 ml-1">Button Label</label>
                                         <input
                                             type="text"
                                             value={isAmharic ? content.ethiopiaTamrit.buttonTextAm : content.ethiopiaTamrit.buttonText}
                                             onChange={(e) => setContent({ ...content, ethiopiaTamrit: { ...content.ethiopiaTamrit, [isAmharic ? 'buttonTextAm' : 'buttonText']: e.target.value } })}
                                             readOnly={readOnly}
-                                            className={`w-full bg-gray-50 border border-gray-100 rounded-2xl p-6 text-xs font-black text-[#111111] uppercase tracking-[0.2em] focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                            className={`w-full bg-gray-50 border border-gray-100 rounded-2xl p-6 text-xs font-bold text-[#111111]   focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                         />
                                     </div>
                                 </div>
@@ -480,12 +480,12 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                     {activeSection === 'hero' && (
                         <div className="space-y-8">
                             <div className="flex justify-between items-center bg-gray-50/50 p-6 rounded-2xl border border-gray-100">
-                                <h3 className="text-[11px] font-black uppercase text-gray-400 tracking-[0.3em] flex items-center">
+                                <h3 className="text-xs font-bold text-gray-400 flex items-center">
                                     <Layout className="h-5 w-5 mr-4" /> Hero Slides
                                 </h3>
                                 <button
                                     onClick={addSlide}
-                                    className="flex items-center space-x-3 px-8 py-3.5 bg-blue-600 text-white rounded-2xl text-[10px] font-black tracking-widest hover:bg-blue-700 transition-all uppercase shadow-lg shadow-blue-600/20"
+                                    className="flex items-center space-x-3 px-8 py-3.5 bg-blue-600 text-white rounded-2xl text-xs font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-600/20"
                                 >
                                     <Plus className="h-4 w-4" /> <span>Add Slide</span>
                                 </button>
@@ -495,7 +495,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 {content.heroSlides.map((slide, idx) => (
                                     <div key={slide.id} className="relative p-10 bg-gray-50 border border-gray-100 rounded-2xl group hover:bg-white hover:shadow-2xl transition-all">
                                         <div className="absolute top-8 right-8 flex space-x-3 z-10">
-                                            <span className="h-10 px-4 bg-white border border-gray-100 rounded-xl flex items-center justify-center text-[10px] font-black text-gray-400 uppercase tracking-widest shadow-sm">SLIDE-0{idx + 1}</span>
+                                            <span className="h-10 px-4 bg-white border border-gray-100 rounded-xl flex items-center justify-center text-xs font-bold text-gray-400 shadow-sm">SLIDE-0{idx + 1}</span>
                                             <button
                                                 onClick={() => deleteSlide(slide.id)}
                                                 className="h-10 w-10 bg-white text-red-500 rounded-xl flex items-center justify-center hover:bg-red-50 transition-all shadow-sm border border-gray-100"
@@ -515,23 +515,23 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             </div>
                                             <div className="lg:col-span-8 space-y-6">
                                                 <div className="space-y-3">
-                                                    <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Main Heading</label>
+                                                    <label className="text-xs font-bold text-gray-400 ml-1">Main Heading</label>
                                                     <input
                                                         type="text"
                                                         value={isAmharic ? slide.titleAm : slide.title}
                                                         onChange={(e) => updateSlide(slide.id, isAmharic ? 'titleAm' : 'title', e.target.value)}
                                                         readOnly={readOnly}
-                                                        className={`w-full bg-white border border-gray-100 rounded-2xl p-6 text-lg font-black text-[#111111] uppercase italic leading-none focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                        className={`w-full bg-white border border-gray-100 rounded-2xl p-6 text-lg font-bold text-[#111111]  italic leading-none focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                                     />
                                                 </div>
                                                 <div className="space-y-3">
-                                                    <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Description</label>
+                                                    <label className="text-xs font-bold text-gray-400 ml-1">Description</label>
                                                     <textarea
                                                         rows={2}
                                                         value={isAmharic ? slide.subtitleAm : slide.subtitle}
                                                         onChange={(e) => updateSlide(slide.id, isAmharic ? 'subtitleAm' : 'subtitle', e.target.value)}
                                                         readOnly={readOnly}
-                                                        className={`w-full bg-white border border-gray-100 rounded-2xl p-6 text-[13px] font-bold text-gray-500 leading-relaxed resize-none italic focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                        className={`w-full bg-white border border-gray-100 rounded-2xl p-6 text-sm font-bold text-gray-500 leading-relaxed resize-none italic focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                                     />
                                                 </div>
                                             </div>
@@ -542,12 +542,12 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                             <div className="pt-12 border-t border-gray-100">
                                 <div className="flex justify-between items-center mb-8">
-                                    <h3 className="text-[11px] font-black text-[#111111] uppercase tracking-[0.3em] flex items-center">
+                                    <h3 className="text-xs font-bold text-[#111111] flex items-center">
                                         <Newspaper className="h-5 w-5 mr-4 text-blue-600" /> Ticker Headlines
                                     </h3>
                                     <button
                                         onClick={addHeadline}
-                                        className="flex items-center space-x-3 px-6 py-3 bg-gray-50 text-[#111111] border border-gray-100 rounded-xl text-[10px] font-black tracking-widest hover:bg-white hover:shadow-lg transition-all uppercase"
+                                        className="flex items-center space-x-3 px-6 py-3 bg-gray-50 text-[#111111] border border-gray-100 rounded-xl text-xs font-bold hover:bg-white hover:shadow-lg transition-all"
                                     >
                                         <Plus className="h-4 w-4" /> <span>Add Headline</span>
                                     </button>
@@ -556,13 +556,13 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {content.headlines.map((headline, idx) => (
                                         <div key={headline.id} className="flex items-center space-x-4 bg-gray-50/50 p-4 rounded-2xl border border-gray-100 group hover:bg-white hover:shadow-lg transition-all">
-                                            <span className="text-[10px] font-black text-blue-600/40 w-8 shrink-0">0{idx + 1}</span>
+                                            <span className="text-xs font-bold text-blue-600/40 w-8 shrink-0">0{idx + 1}</span>
                                             <input
                                                 type="text"
                                                 value={isAmharic ? (headline.textAm || '') : (headline.text || '')}
                                                 onChange={(e) => updateHeadline(headline.id, isAmharic ? 'textAm' : 'text', e.target.value)}
                                                 readOnly={readOnly}
-                                                className={`flex-grow bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-[12px] font-bold text-[#111111] shadow-sm outline-none focus:ring-1 focus:ring-blue-600/50 ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                className={`flex-grow bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-xs font-bold text-[#111111] shadow-sm outline-none focus:ring-1 focus:ring-blue-600/50 ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                                 placeholder="Headline text..."
                                             />
                                             <button
@@ -582,34 +582,34 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         <div className="space-y-12">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-blue-50/30 p-8 rounded-2xl border border-blue-100/50">
                                 <div className="space-y-3">
-                                    <label className="text-[10px] font-black text-blue-600 tracking-widest uppercase ml-1">Section Title</label>
+                                    <label className="text-xs font-bold text-blue-600 ml-1">Section Title</label>
                                     <input
                                         type="text"
                                         value={isAmharic ? (content.rdTitleAm || '') : (content.rdTitle || '')}
                                         onChange={(e) => setContent({ ...content, [isAmharic ? 'rdTitleAm' : 'rdTitle']: e.target.value })}
                                         readOnly={readOnly}
-                                        className={`w-full bg-white border border-gray-100 rounded-xl px-6 py-4 text-[15px] font-black text-[#111111] focus:ring-2 focus:ring-blue-600/10 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 rounded-xl px-6 py-4 text-base font-bold text-[#111111] focus:ring-2 focus:ring-blue-600/10 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                     />
                                 </div>
                                 <div className="space-y-3">
-                                    <label className="text-[10px] font-black text-blue-600 tracking-widest uppercase ml-1">Section Description</label>
+                                    <label className="text-xs font-bold text-blue-600 ml-1">Section Description</label>
                                     <input
                                         type="text"
                                         value={isAmharic ? (content.rdDescAm || '') : (content.rdDesc || '')}
                                         onChange={(e) => setContent({ ...content, [isAmharic ? 'rdDescAm' : 'rdDesc']: e.target.value })}
                                         readOnly={readOnly}
-                                        className={`w-full bg-white border border-gray-100 rounded-xl px-6 py-4 text-[13px] font-bold text-gray-500 focus:ring-2 focus:ring-blue-600/10 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 rounded-xl px-6 py-4 text-sm font-bold text-gray-500 focus:ring-2 focus:ring-blue-600/10 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                     />
                                 </div>
                             </div>
 
                             <div className="flex justify-between items-center bg-gray-50/50 p-6 rounded-2xl border border-gray-100">
-                                <h3 className="text-[11px] font-black uppercase text-gray-400 tracking-[0.3em] flex items-center">
+                                <h3 className="text-xs font-bold text-gray-400 flex items-center">
                                     <Cpu className="h-5 w-5 mr-4 text-blue-600" /> {isAmharic ? content.rdTitleAm : content.rdTitle}
                                 </h3>
                                 <button
                                     onClick={addRDWork}
-                                    className="flex items-center space-x-3 px-8 py-3.5 bg-[#111111] text-white rounded-2xl text-[10px] font-black tracking-widest hover:bg-blue-600 transition-all uppercase shadow-lg shadow-gray-200"
+                                    className="flex items-center space-x-3 px-8 py-3.5 bg-[#111111] text-white rounded-2xl text-xs font-bold hover:bg-blue-600 transition-all shadow-lg shadow-gray-200"
                                 >
                                     <Plus className="h-4 w-4" /> <span>Add Project</span>
                                 </button>
@@ -617,7 +617,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50/50 p-6 rounded-2xl border border-gray-100">
                                 <div className="space-y-2">
-                                    <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest ml-1">Button Text (e.g. View Project)</label>
+                                    <label className="text-xs font-bold text-gray-400 ml-1">Button Text (e.g. View Project)</label>
                                     <input
                                         type="text"
                                         value={isAmharic ? (content.viewProjectTextAm || '') : (content.viewProjectText || '')}
@@ -641,34 +641,34 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         <div className="space-y-6 relative z-0">
                                             <div className="flex gap-4">
                                                 <div className="flex-grow space-y-2">
-                                                    <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Identity</label>
+                                                    <label className="text-xs font-bold text-gray-400 ml-1">Identity</label>
                                                     <input
                                                         type="text"
                                                         value={isAmharic ? (work.titleAm || '') : (work.title || '')}
                                                         onChange={(e) => updateRDWork(work.id, isAmharic ? 'titleAm' : 'title', e.target.value)}
                                                         readOnly={readOnly}
-                                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-xl px-5 py-3 text-sm font-black text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-xl px-5 py-3 text-sm font-bold text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                                     />
                                                 </div>
                                                 <div className="w-1/3 space-y-2">
-                                                    <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Class</label>
+                                                    <label className="text-xs font-bold text-gray-400 ml-1">Class</label>
                                                     <input
                                                         type="text"
                                                         value={isAmharic ? (work.tagAm || '') : (work.tag || '')}
                                                         onChange={(e) => updateRDWork(work.id, isAmharic ? 'tagAm' : 'tag', e.target.value)}
                                                         readOnly={readOnly}
-                                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-xl px-5 py-3 text-[11px] font-black text-blue-600 uppercase focus:ring-1 focus:ring-blue-600/30 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-xl px-5 py-3 text-xs font-bold text-blue-600  focus:ring-1 focus:ring-blue-600/30 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                                     />
                                                 </div>
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Description</label>
+                                                <label className="text-xs font-bold text-gray-400 ml-1">Description</label>
                                                 <textarea
                                                     rows={4}
                                                     value={isAmharic ? (work.descriptionAm || '') : (work.description || '')}
                                                     onChange={(e) => updateRDWork(work.id, isAmharic ? 'descriptionAm' : 'description', e.target.value)}
                                                     readOnly={readOnly}
-                                                    className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-5 py-4 text-[13px] font-bold text-gray-500 leading-relaxed resize-none focus:ring-1 focus:ring-blue-600/30 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                    className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-5 py-4 text-sm font-bold text-gray-500 leading-relaxed resize-none focus:ring-1 focus:ring-blue-600/30 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                                 />
                                             </div>
                                         </div>
@@ -680,34 +680,34 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                     {activeSection === 'strategy' && (
                         <div className="space-y-12">
-                            <h3 className="text-[11px] font-black uppercase text-gray-400 tracking-[0.3em] flex items-center">
+                            <h3 className="text-xs font-bold text-gray-400 flex items-center">
                                 <Target className="h-5 w-5 mr-4 text-blue-600" /> Strategy Section
                             </h3>
 
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                                 <div className="space-y-8">
                                     <div className="space-y-3">
-                                        <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Tag / Label</label>
+                                        <label className="text-xs font-bold text-gray-400 ml-1">Tag / Label</label>
                                         <input
                                             type="text"
                                             value={isAmharic ? (content.strategy.missionDirectiveAm || '') : (content.strategy.missionDirective || '')}
                                             onChange={(e) => updateHeader(isAmharic ? 'missionDirectiveAm' : 'missionDirective', e.target.value)}
                                             readOnly={readOnly}
-                                            className={`w-full bg-gray-50 border border-gray-100 rounded-xl px-6 py-3.5 text-[11px] font-black text-blue-600 uppercase outline-none focus:ring-1 focus:ring-blue-600/30 ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                            className={`w-full bg-gray-50 border border-gray-100 rounded-xl px-6 py-3.5 text-xs font-bold text-blue-600  outline-none focus:ring-1 focus:ring-blue-600/30 ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                         />
                                     </div>
                                     <div className="space-y-3">
-                                        <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Strategic Title</label>
+                                        <label className="text-xs font-bold text-gray-400 ml-1">Strategic Title</label>
                                         <input
                                             type="text"
                                             value={isAmharic ? (content.strategy.titleAm || '') : (content.strategy.title || '')}
                                             onChange={(e) => updateHeader(isAmharic ? 'titleAm' : 'title', e.target.value)}
                                             readOnly={readOnly}
-                                            className={`w-full bg-gray-50 border border-gray-100 rounded-2xl px-6 py-5 text-2xl font-black text-[#111111] leading-none outline-none focus:ring-1 focus:ring-blue-600/30 ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                            className={`w-full bg-gray-50 border border-gray-100 rounded-2xl px-6 py-5 text-2xl font-bold text-[#111111] leading-none outline-none focus:ring-1 focus:ring-blue-600/30 ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                         />
                                     </div>
                                     <div className="space-y-3">
-                                        <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Summary</label>
+                                        <label className="text-xs font-bold text-gray-400 ml-1">Summary</label>
                                         <textarea
                                             rows={4}
                                             value={isAmharic ? (content.strategy.descAm || '') : (content.strategy.desc || '')}
@@ -721,13 +721,13 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         <div className="p-6 bg-blue-50/50 rounded-3xl border border-blue-100/30 space-y-4">
                                             <div className="flex items-center space-x-3 text-blue-600 mb-2">
                                                 <Brain className="h-4 w-4" />
-                                                <span className="text-[9px] font-black uppercase tracking-[0.2em]">Scientific Hub</span>
+                                                <span className="text-xs font-bold">Scientific Hub</span>
                                             </div>
                                             <div className="flex gap-4 items-center">
                                                 <select
                                                     value={content.strategy.aiIconType || 'FlaskConical'}
                                                     onChange={(e) => updateHeader('aiIconType', e.target.value)}
-                                                    className="w-1/3 bg-white border border-gray-100 rounded-xl px-2 py-2 text-[10px] font-black outline-none"
+                                                    className="w-1/3 bg-white border border-gray-100 rounded-xl px-2 py-2 text-xs font-bold outline-none"
                                                 >
                                                     <option value="FlaskConical">Flask</option>
                                                     <option value="Cpu">CPU</option>
@@ -739,7 +739,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                     value={isAmharic ? (content.strategy.aiTitleAm || '') : (content.strategy.aiTitle || '')}
                                                     onChange={(e) => updateHeader(isAmharic ? 'aiTitleAm' : 'aiTitle', e.target.value)}
                                                     readOnly={readOnly}
-                                                    className={`flex-grow bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-[12px] font-black text-[#111111] outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                    className={`flex-grow bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-xs font-bold text-[#111111] outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                                 />
                                             </div>
                                             <textarea
@@ -747,19 +747,19 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                 value={isAmharic ? (content.strategy.aiDescAm || '') : (content.strategy.aiDesc || '')}
                                                 onChange={(e) => updateHeader(isAmharic ? 'aiDescAm' : 'aiDesc', e.target.value)}
                                                 readOnly={readOnly}
-                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-[11px] font-bold text-gray-500 leading-relaxed resize-none outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-xs font-bold text-gray-500 leading-relaxed resize-none outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                             />
                                         </div>
                                         <div className="p-6 bg-gray-50 rounded-3xl border border-gray-100 space-y-4">
                                             <div className="flex items-center space-x-3 text-[#111111] mb-2">
                                                 <Settings className="h-4 w-4" />
-                                                <span className="text-[9px] font-black uppercase tracking-[0.2em]">Technical Backbone</span>
+                                                <span className="text-xs font-bold">Technical Backbone</span>
                                             </div>
                                             <div className="flex gap-4 items-center">
                                                 <select
                                                     value={content.strategy.dataIconType || 'Cpu'}
                                                     onChange={(e) => updateHeader('dataIconType', e.target.value)}
-                                                    className="w-1/3 bg-white border border-gray-100 rounded-xl px-2 py-2 text-[10px] font-black outline-none"
+                                                    className="w-1/3 bg-white border border-gray-100 rounded-xl px-2 py-2 text-xs font-bold outline-none"
                                                 >
                                                     <option value="Cpu">CPU</option>
                                                     <option value="Settings">Settings</option>
@@ -771,7 +771,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                     value={isAmharic ? (content.strategy.dataTitleAm || '') : (content.strategy.dataTitle || '')}
                                                     onChange={(e) => updateHeader(isAmharic ? 'dataTitleAm' : 'dataTitle', e.target.value)}
                                                     readOnly={readOnly}
-                                                    className={`flex-grow bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-[12px] font-black text-[#111111] outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                    className={`flex-grow bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-xs font-bold text-[#111111] outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                                 />
                                             </div>
                                             <textarea
@@ -779,50 +779,50 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                 value={isAmharic ? (content.strategy.dataDescAm || '') : (content.strategy.dataDesc || '')}
                                                 onChange={(e) => updateHeader(isAmharic ? 'dataDescAm' : 'dataDesc', e.target.value)}
                                                 readOnly={readOnly}
-                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-[11px] font-bold text-gray-500 leading-relaxed resize-none outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-xs font-bold text-gray-500 leading-relaxed resize-none outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                             />
                                         </div>
                                     </div>
 
                                     <div className="grid grid-cols-2 gap-4 bg-white/50 p-6 rounded-3xl border border-gray-100">
                                         <div className="space-y-2">
-                                            <label className="text-[9px] font-black text-gray-400 tracking-widest uppercase">Explore Button Text</label>
+                                            <label className="text-xs font-bold text-gray-400">Explore Button Text</label>
                                             <input
                                                 type="text"
                                                 value={isAmharic ? (content.strategy.exploreRoadmapTextAm || '') : (content.strategy.exploreRoadmapText || '')}
                                                 onChange={(e) => updateHeader(isAmharic ? 'exploreRoadmapTextAm' : 'exploreRoadmapText', e.target.value)}
                                                 readOnly={readOnly}
-                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-[11px] font-black outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-xs font-bold outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-[9px] font-black text-gray-400 tracking-widest uppercase">Phase Status Label</label>
+                                            <label className="text-xs font-bold text-gray-400">Phase Status Label</label>
                                             <input
                                                 type="text"
                                                 value={isAmharic ? (content.strategy.phaseLabelAm || '') : (content.strategy.phaseLabel || '')}
                                                 onChange={(e) => updateHeader(isAmharic ? 'phaseLabelAm' : 'phaseLabel', e.target.value)}
                                                 readOnly={readOnly}
-                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-[11px] font-black outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-xs font-bold outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-[9px] font-black text-gray-400 tracking-widest uppercase">Research Hub Label</label>
+                                            <label className="text-xs font-bold text-gray-400">Research Hub Label</label>
                                             <input
                                                 type="text"
                                                 value={isAmharic ? (content.strategy.aiModuleLabelAm || '') : (content.strategy.aiModuleLabel || '')}
                                                 onChange={(e) => updateHeader(isAmharic ? 'aiModuleLabelAm' : 'aiModuleLabel', e.target.value)}
                                                 readOnly={readOnly}
-                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-[11px] font-black outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-xs font-bold outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-[9px] font-black text-gray-400 tracking-widest uppercase">Technical Backbone Label</label>
+                                            <label className="text-xs font-bold text-gray-400">Technical Backbone Label</label>
                                             <input
                                                 type="text"
                                                 value={isAmharic ? (content.strategy.dataFabricLabelAm || '') : (content.strategy.dataFabricLabel || '')}
                                                 onChange={(e) => updateHeader(isAmharic ? 'dataFabricLabelAm' : 'dataFabricLabel', e.target.value)}
                                                 readOnly={readOnly}
-                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-[11px] font-black outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-xs font-bold outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                             />
                                         </div>
                                     </div>
@@ -841,8 +841,8 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         <div className="absolute top-0 right-0 w-48 h-48 bg-blue-600/10 blur-[80px]"></div>
                                         <div className="relative z-10">
                                             <div className="flex justify-between items-center mb-6">
-                                                <label className="text-[10px] font-black text-blue-500 tracking-[0.3em] uppercase">Phase Completion %</label>
-                                                <span className="text-3xl font-black italic">{content.strategy.phaseProgress}%</span>
+                                                <label className="text-xs font-bold text-blue-500">Phase Completion %</label>
+                                                <span className="text-3xl font-bold italic">{content.strategy.phaseProgress}%</span>
                                             </div>
                                             <input
                                                 type="range"
@@ -864,32 +864,32 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         <div className="space-y-12">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-blue-50/30 p-8 rounded-2xl border border-blue-100/50">
                                 <div className="space-y-3">
-                                    <label className="text-[10px] font-black text-blue-600 tracking-widest uppercase ml-1">Tag / Label</label>
+                                    <label className="text-xs font-bold text-blue-600 ml-1">Tag / Label</label>
                                     <input
                                         type="text"
                                         value={isAmharic ? (content.alliancesTitleAm || '') : (content.alliancesTitle || '')}
                                         onChange={(e) => setContent({ ...content, [isAmharic ? 'alliancesTitleAm' : 'alliancesTitle']: e.target.value })}
-                                        className={`w-full bg-white border border-gray-100 rounded-xl px-6 py-4 text-[13px] font-black text-blue-600 uppercase outline-none focus:ring-2 focus:ring-blue-600/10 ${isAmharic ? 'Amharic-font' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 rounded-xl px-6 py-4 text-sm font-bold text-blue-600  outline-none focus:ring-2 focus:ring-blue-600/10 ${isAmharic ? 'Amharic-font' : ''}`}
                                     />
                                 </div>
                                 <div className="space-y-3">
-                                    <label className="text-[10px] font-black text-blue-600 tracking-widest uppercase ml-1">Section Title</label>
+                                    <label className="text-xs font-bold text-blue-600 ml-1">Section Title</label>
                                     <input
                                         type="text"
                                         value={isAmharic ? (content.alliancesSubtitleAm || '') : (content.alliancesSubtitle || '')}
                                         onChange={(e) => setContent({ ...content, [isAmharic ? 'alliancesSubtitleAm' : 'alliancesSubtitle']: e.target.value })}
-                                        className={`w-full bg-white border border-gray-100 rounded-xl px-6 py-4 text-[15px] font-black text-[#111111] uppercase italic outline-none focus:ring-2 focus:ring-blue-600/10 ${isAmharic ? 'Amharic-font' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 rounded-xl px-6 py-4 text-base font-bold text-[#111111]  italic outline-none focus:ring-2 focus:ring-blue-600/10 ${isAmharic ? 'Amharic-font' : ''}`}
                                     />
                                 </div>
                             </div>
 
                             <div className="flex justify-between items-center bg-gray-50/50 p-6 rounded-2xl border border-gray-100">
-                                <h3 className="text-[11px] font-black uppercase text-gray-400 tracking-[0.3em] flex items-center">
+                                <h3 className="text-xs font-bold text-gray-400 flex items-center">
                                     <Users className="h-5 w-5 mr-4 text-blue-600" /> {isAmharic ? content.alliancesSubtitleAm : content.alliancesSubtitle}
                                 </h3>
                                 <button
                                     onClick={addPartner}
-                                    className="flex items-center space-x-3 px-8 py-3.5 bg-[#111111] text-white rounded-2xl text-[10px] font-black tracking-widest hover:bg-blue-600 transition-all uppercase shadow-lg shadow-gray-200"
+                                    className="flex items-center space-x-3 px-8 py-3.5 bg-[#111111] text-white rounded-2xl text-xs font-bold hover:bg-blue-600 transition-all shadow-lg shadow-gray-200"
                                 >
                                     <Plus className="h-4 w-4" /> <span>Add Node</span>
                                 </button>
@@ -924,7 +924,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             value={isAmharic ? (partner.nameAm || '') : (partner.name || '')}
                                             onChange={(e) => updatePartner(partner.id, isAmharic ? 'nameAm' : 'name', e.target.value)}
                                             readOnly={readOnly}
-                                            className={`w-full bg-white border border-gray-100 rounded-xl px-3 py-2 text-[10.5px] font-black text-[#111111] uppercase text-center mb-4 transition-all focus:ring-1 focus:ring-blue-600/30 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                            className={`w-full bg-white border border-gray-100 rounded-xl px-3 py-2 text-xs font-bold text-[#111111]  text-center mb-4 transition-all focus:ring-1 focus:ring-blue-600/30 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                             placeholder="Name"
                                         />
                                         <ImageUpload
@@ -939,72 +939,72 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                     )}
                     {activeSection === 'feedback' && (
                         <div className="space-y-10">
-                            <h3 className="text-[11px] font-black uppercase text-gray-400 tracking-[0.3em] flex items-center">
+                            <h3 className="text-xs font-bold text-gray-400 flex items-center">
                                 <Activity className="h-5 w-5 mr-4 text-blue-600" /> Feedback Section
                             </h3>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                                 <div className="space-y-3">
-                                    <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Section Title</label>
+                                    <label className="text-xs font-bold text-gray-400 ml-1">Section Title</label>
                                     <input
                                         type="text"
                                         value={isAmharic ? (content.feedback.titleAm || '') : (content.feedback.title || '')}
                                         onChange={(e) => updateFeedback(isAmharic ? 'titleAm' : 'title', e.target.value)}
                                         readOnly={readOnly}
-                                        className={`w-full bg-gray-50 border border-gray-100 rounded-2xl px-6 py-5 text-xl font-black text-[#111111] outline-none focus:ring-1 focus:ring-blue-600/30 ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                        className={`w-full bg-gray-50 border border-gray-100 rounded-2xl px-6 py-5 text-xl font-bold text-[#111111] outline-none focus:ring-1 focus:ring-blue-600/30 ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                     />
                                 </div>
                                 <div className="space-y-3">
-                                    <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Rate Us Label</label>
+                                    <label className="text-xs font-bold text-gray-400 ml-1">Rate Us Label</label>
                                     <input
                                         type="text"
                                         value={isAmharic ? (content.feedback.rateUsAm || '') : (content.feedback.rateUs || '')}
                                         onChange={(e) => updateFeedback(isAmharic ? 'rateUsAm' : 'rateUs', e.target.value)}
                                         readOnly={readOnly}
-                                        className={`w-full bg-gray-50 border border-gray-100 rounded-2xl px-6 py-5 text-[13px] font-bold text-gray-500 uppercase tracking-widest outline-none focus:ring-1 focus:ring-blue-600/30 ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                        className={`w-full bg-gray-50 border border-gray-100 rounded-2xl px-6 py-5 text-sm font-bold text-gray-500   outline-none focus:ring-1 focus:ring-blue-600/30 ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                     />
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-gray-50/50 p-6 rounded-3xl border border-gray-100">
                                 <div className="space-y-2">
-                                    <label className="text-[9px] font-black text-gray-400 uppercase">Name Label</label>
+                                    <label className="text-xs font-bold text-gray-400">Name Label</label>
                                     <input
                                         type="text"
                                         value={isAmharic ? (content.feedback.fullNameLabelAm || '') : (content.feedback.fullNameLabel || '')}
                                         onChange={(e) => updateFeedback(isAmharic ? 'fullNameLabelAm' : 'fullNameLabel', e.target.value)}
                                         readOnly={readOnly}
-                                        className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-[10px] font-black outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-xs font-bold outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[9px] font-black text-gray-400 uppercase">Email Label</label>
+                                    <label className="text-xs font-bold text-gray-400">Email Label</label>
                                     <input
                                         type="text"
                                         value={isAmharic ? (content.feedback.emailLabelAm || '') : (content.feedback.emailLabel || '')}
                                         onChange={(e) => updateFeedback(isAmharic ? 'emailLabelAm' : 'emailLabel', e.target.value)}
                                         readOnly={readOnly}
-                                        className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-[10px] font-black outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-xs font-bold outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[9px] font-black text-gray-400 uppercase">Message Label</label>
+                                    <label className="text-xs font-bold text-gray-400">Message Label</label>
                                     <input
                                         type="text"
                                         value={isAmharic ? (content.feedback.messageLabelAm || '') : (content.feedback.messageLabel || '')}
                                         onChange={(e) => updateFeedback(isAmharic ? 'messageLabelAm' : 'messageLabel', e.target.value)}
                                         readOnly={readOnly}
-                                        className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-[10px] font-black outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-xs font-bold outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[9px] font-black text-gray-400 uppercase">Submit Text</label>
+                                    <label className="text-xs font-bold text-gray-400">Submit Text</label>
                                     <input
                                         type="text"
                                         value={isAmharic ? (content.feedback.submitButtonTextAm || '') : (content.feedback.submitButtonText || '')}
                                         onChange={(e) => updateFeedback(isAmharic ? 'submitButtonTextAm' : 'submitButtonText', e.target.value)}
                                         readOnly={readOnly}
-                                        className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-[10px] font-black outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-2 text-xs font-bold outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                     />
                                 </div>
                             </div>
@@ -1012,8 +1012,8 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             <div className="p-12 bg-blue-600 rounded-3xl text-white flex flex-col md:flex-row items-center justify-between relative overflow-hidden shadow-2xl">
                                 <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 blur-[100px] pointer-events-none"></div>
                                 <div className="relative z-10 text-center md:text-left mb-8 md:mb-0">
-                                    <h4 className="text-3xl font-black uppercase tracking-tighter italic leading-none mb-4">Global Preview Matrix</h4>
-                                    <p className="text-blue-50 text-[14px] font-bold leading-relaxed max-w-lg opacity-80">
+                                    <h4 className="text-3xl font-bold tracking-tight italic leading-none mb-4">Global Preview Matrix</h4>
+                                    <p className="text-blue-50 text-sm font-bold leading-relaxed max-w-lg opacity-80">
                                         Synchronizing these values updates the feedback interaction module across institutional digital nodes.
                                     </p>
                                 </div>
@@ -1026,31 +1026,31 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                     {activeSection === 'labels' && (
                         <div className="space-y-12">
-                            <h3 className="text-[11px] font-black uppercase text-gray-400 tracking-[0.3em] flex items-center">
+                            <h3 className="text-xs font-bold text-gray-400 flex items-center">
                                 <Layout className="h-5 w-5 mr-4 text-blue-600" /> Section Headings & Labels
                             </h3>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                                 {/* News Section */}
                                 <div className="p-8 bg-gray-50 rounded-3xl border border-gray-100 space-y-6">
-                                    <p className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">News Section (Latest Updates)</p>
+                                    <p className="text-xs font-bold text-gray-400 ml-1">News Section (Latest Updates)</p>
                                     <div className="space-y-4">
                                         <div className="space-y-2">
-                                            <label className="text-[9px] font-black text-gray-400 tracking-widest uppercase ml-1">Title (EN)</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1">Title (EN)</label>
                                             <input
                                                 type="text"
                                                 value={content.labels?.updatesTitle || ''}
                                                 onChange={(e) => updateLabel('updatesTitle', e.target.value)}
-                                                className="w-full bg-white border border-gray-100 rounded-xl px-5 py-3 text-sm font-black text-[#111111] outline-none focus:ring-1 focus:ring-blue-600/30 transition-all"
+                                                className="w-full bg-white border border-gray-100 rounded-xl px-5 py-3 text-sm font-bold text-[#111111] outline-none focus:ring-1 focus:ring-blue-600/30 transition-all"
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-[9px] font-black text-gray-400 tracking-widest uppercase ml-1">Title (AM)</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1">Title (AM)</label>
                                             <input
                                                 type="text"
                                                 value={content.labels?.updatesTitleAm || ''}
                                                 onChange={(e) => updateLabel('updatesTitleAm', e.target.value)}
-                                                className="w-full bg-white border border-gray-100 rounded-xl px-5 py-3 text-sm font-black text-[#111111] Amharic-font outline-none focus:ring-1 focus:ring-blue-600/30 transition-all"
+                                                className="w-full bg-white border border-gray-100 rounded-xl px-5 py-3 text-sm font-bold text-[#111111] Amharic-font outline-none focus:ring-1 focus:ring-blue-600/30 transition-all"
                                             />
                                         </div>
                                     </div>
@@ -1058,24 +1058,24 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                                 {/* R&D Section */}
                                 <div className="p-8 bg-gray-50 rounded-3xl border border-gray-100 space-y-6">
-                                    <p className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Research Hub Badge</p>
+                                    <p className="text-xs font-bold text-gray-400 ml-1">Research Hub Badge</p>
                                     <div className="space-y-4">
                                         <div className="space-y-2">
-                                            <label className="text-[9px] font-black text-gray-400 tracking-widest uppercase ml-1">Badge Text (EN)</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1">Badge Text (EN)</label>
                                             <input
                                                 type="text"
                                                 value={content.labels?.rdBadge || ''}
                                                 onChange={(e) => updateLabel('rdBadge', e.target.value)}
-                                                className="w-full bg-white border border-gray-100 rounded-xl px-5 py-3 text-sm font-black text-[#111111] outline-none focus:ring-1 focus:ring-blue-600/30 transition-all"
+                                                className="w-full bg-white border border-gray-100 rounded-xl px-5 py-3 text-sm font-bold text-[#111111] outline-none focus:ring-1 focus:ring-blue-600/30 transition-all"
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-[9px] font-black text-gray-400 tracking-widest uppercase ml-1">Badge Text (AM)</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1">Badge Text (AM)</label>
                                             <input
                                                 type="text"
                                                 value={content.labels?.rdBadgeAm || ''}
                                                 onChange={(e) => updateLabel('rdBadgeAm', e.target.value)}
-                                                className="w-full bg-white border border-gray-100 rounded-xl px-5 py-3 text-sm font-black text-[#111111] Amharic-font outline-none focus:ring-1 focus:ring-blue-600/30 transition-all"
+                                                className="w-full bg-white border border-gray-100 rounded-xl px-5 py-3 text-sm font-bold text-[#111111] Amharic-font outline-none focus:ring-1 focus:ring-blue-600/30 transition-all"
                                             />
                                         </div>
                                     </div>

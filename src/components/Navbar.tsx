@@ -96,15 +96,15 @@ const Navbar = () => {
                             {isAmharic ? (
                                 <>
                                     <span className={cn(
-                                        'font-black leading-tight transition-all duration-500 Amharic-font',
+                                        'font-bold leading-tight transition-all duration-500 Amharic-font',
                                         'text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 to-emerald-600',
-                                        scrolled ? 'text-[15px]' : 'text-[17px] lg:text-[19px]'
+                                        scrolled ? 'text-base' : 'text-[17px] lg:text-[19px]'
                                     )}>
                                         {brand?.companyNameAm || 'የኬሚካል እና ኮንስትራክሽን ግብዓቶች'}
                                     </span>
                                     <span className={cn(
                                         'font-bold text-amber-600 leading-tight Amharic-font transition-all duration-500',
-                                        scrolled ? 'text-[12px]' : 'text-[14px] lg:text-[15px]'
+                                        scrolled ? 'text-xs' : 'text-sm lg:text-base'
                                     )}>
                                         {brand?.taglineAm || 'ኢንዱስትሪ ምርምርና ልማት ማዕከል'}
                                     </span>
@@ -113,7 +113,7 @@ const Navbar = () => {
                                 <>
                                     <div className="flex items-baseline gap-0.5">
                                         <span className={cn(
-                                            'font-black tracking-tight leading-none transition-all duration-500',
+                                            'font-bold tracking-tight leading-none transition-all duration-500',
                                             'text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-600',
                                             scrolled ? 'text-[22px]' : 'text-[26px] lg:text-[30px]'
                                         )}>
@@ -127,8 +127,8 @@ const Navbar = () => {
                                         </span>
                                     </div>
                                     <span className={cn(
-                                        'font-mono uppercase tracking-[0.12em] text-slate-600 leading-none transition-all duration-500',
-                                        scrolled ? 'text-[10px]' : 'text-[10px] lg:text-[11px]'
+                                        'font-mono text-slate-600 leading-none transition-all duration-500',
+                                        scrolled ? 'text-xs' : 'text-xs lg:text-xs'
                                     )}>
                                         {brand?.tagline || 'Research & Development Center'}
                                     </span>
@@ -147,8 +147,8 @@ const Navbar = () => {
                                     to={link.path}
                                     aria-current={isActive ? 'page' : undefined}
                                     className={cn(
-                                        'relative px-3 py-2 rounded-xl text-[13px] font-medium transition-all duration-200',
-                                        isAmharic && 'Amharic-font text-[14.5px] font-semibold',
+                                        'relative px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200',
+                                        isAmharic && 'Amharic-font text-sm font-semibold',
                                         isActive
                                             ? 'text-emerald-700 font-bold'
                                             : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -178,7 +178,7 @@ const Navbar = () => {
                             whileTap={{ scale: 0.95 }}
                             onClick={toggleLanguage}
                             aria-label={`${t('a11y.language')}: ${i18n.language === 'en' ? 'አማርኛ' : 'English'}`}
-                            className="flex items-center gap-2 px-3.5 py-2 min-h-11 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors tracking-widest uppercase"
+                            className="flex items-center gap-2 px-3.5 py-2 min-h-11 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors"
                         >
                             <Globe className="h-4 w-4" aria-hidden="true" />
                             <span lang={i18n.language === 'en' ? 'am' : 'en'}>{i18n.language === 'en' ? 'አማ' : 'EN'}</span>
@@ -187,7 +187,7 @@ const Navbar = () => {
                         {user && (
                             <Link
                                 to="/admin"
-                                className="ml-1 flex items-center gap-2 px-4 py-2 rounded-xl text-[11px] font-semibold bg-gradient-to-r from-emerald-700 to-emerald-600 text-white shadow-[0_4px_12px_rgba(6,95,70,0.3)] hover:shadow-[0_6px_20px_rgba(6,95,70,0.4)] transition-all uppercase tracking-wider"
+                                className="ml-1 flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-emerald-700 to-emerald-600 text-white shadow-[0_4px_12px_rgba(6,95,70,0.3)] hover:shadow-[0_6px_20px_rgba(6,95,70,0.4)] transition-all"
                             >
                                 <LayoutDashboard className="h-3.5 w-3.5" />
                                 {t('nav.admin')}
@@ -203,7 +203,7 @@ const Navbar = () => {
                         <button
                             onClick={toggleLanguage}
                             aria-label={`${t('a11y.language')}: ${i18n.language === 'en' ? 'አማርኛ' : 'English'}`}
-                            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold uppercase"
+                            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold"
                         >
                             <Globe className="h-4 w-4" aria-hidden="true" />
                             <span lang={i18n.language === 'en' ? 'am' : 'en'}>{i18n.language === 'en' ? 'አማ' : 'EN'}</span>
@@ -252,7 +252,7 @@ const Navbar = () => {
                                             aria-current={isActive ? 'page' : undefined}
                                             onClick={() => setIsOpen(false)}
                                             className={cn(
-                                                'flex items-center justify-between px-5 py-4 rounded-2xl text-[15px] font-semibold transition-all',
+                                                'flex items-center justify-between px-5 py-4 rounded-2xl text-base font-semibold transition-all',
                                                 isAmharic && 'Amharic-font',
                                                 isActive
                                                     ? 'bg-gradient-to-r from-emerald-700 to-emerald-600 text-white shadow-[0_4px_12px_rgba(6,95,70,0.25)]'
@@ -270,7 +270,7 @@ const Navbar = () => {
                                 <Link
                                     to="/admin"
                                     onClick={() => setIsOpen(false)}
-                                    className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-amber-50 text-amber-700 text-[15px] font-semibold border border-amber-100 mt-2"
+                                    className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-amber-50 text-amber-700 text-base font-semibold border border-amber-100 mt-2"
                                 >
                                     <LayoutDashboard className="h-5 w-5" />
                                     {t('nav.admin')}
@@ -280,7 +280,7 @@ const Navbar = () => {
                         {/* Mini footer in mobile menu */}
                         <div className="px-4 pb-4">
                             <div className="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-100">
-                                <p className="text-[10px] font-mono uppercase tracking-widest text-emerald-600">
+                                <p className="text-xs font-mono text-emerald-600">
                                     {isAmharic ? (brand?.parentOrgAm || 'የኢንዱስትሪ ሚኒስቴር') : (brand?.parentOrg || 'Ministry of Industry')} • {isAmharic ? (brand?.countryAm || 'ኢትዮጵያ') : (brand?.country || 'Ethiopia')}
                                 </p>
                             </div>

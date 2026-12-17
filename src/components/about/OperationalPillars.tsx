@@ -29,9 +29,9 @@ const OperationalPillars = ({ content: pillars }: { content: AboutPillar[] }) =>
                                     <div className="h-12 w-12 bg-gray-50 rounded-xl flex items-center justify-center text-blue-600 shadow-sm group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">
                                         {icons[i % icons.length]}
                                     </div>
-                                    <div className="text-xs font-black text-gray-300 group-hover:text-blue-500/40 tracking-widest uppercase font-technical">{item.ref}</div>
+                                    <div className="text-xs font-bold text-gray-300 group-hover:text-blue-500/40 font-technical">{item.ref}</div>
                                 </div>
-                                <h2 className={`text-lg font-black mb-3 text-[#111111] group-hover:text-blue-600 tracking-tighter uppercase leading-none ${isAmharic ? 'Amharic-font leading-tight' : ''}`}>
+                                <h2 className={`text-lg font-bold mb-3 text-[#111111] group-hover:text-blue-600 tracking-tight  leading-none ${isAmharic ? 'Amharic-font leading-tight' : ''}`}>
                                     {pickLang(isAmharic, item.titleAm, item.title)}
                                 </h2>
                                 <p className={`text-gray-500 group-hover:text-gray-600 font-bold text-xs leading-relaxed mb-8 ${isAmharic ? 'Amharic-font text-xs' : ''}`}>

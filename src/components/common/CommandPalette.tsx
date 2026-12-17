@@ -96,13 +96,13 @@ const CommandPalette = () => {
                                     ref={inputRef}
                                     type="text"
                                     placeholder="Execute command or search node..."
-                                    className="flex-1 bg-transparent border-none outline-none text-xl font-bold text-[#0a0a0a] uppercase tracking-tight placeholder:text-gray-200"
+                                    className="flex-1 bg-transparent border-none outline-none text-xl font-bold text-[#0a0a0a] tracking-tight placeholder:text-gray-200"
                                     value={query}
                                     onChange={(e) => setQuery(e.target.value)}
                                     onKeyDown={handleKeyDown}
                                 />
                                 <div className="flex items-center space-x-2 px-3 py-1.5 bg-gray-50 rounded-xl border border-gray-100">
-                                    <span className="text-[10px] font-black text-gray-400 font-technical uppercase">ESC</span>
+                                    <span className="text-xs font-bold text-gray-400 font-technical">ESC</span>
                                 </div>
                             </div>
 
@@ -110,7 +110,7 @@ const CommandPalette = () => {
                                 {filteredItems.length === 0 ? (
                                     <div className="py-20 text-center">
                                        <Terminal className="h-10 w-10 text-gray-100 mx-auto mb-6" />
-                                       <p className="text-[10px] font-black text-gray-300 uppercase tracking-[0.4em]">SIGNAL_NOT_FOUND</p>
+                                       <p className="text-xs font-bold text-gray-300">SIGNAL_NOT_FOUND</p>
                                     </div>
                                 ) : (
                                     <div className="space-y-3">
@@ -134,9 +134,9 @@ const CommandPalette = () => {
                                                         {item.icon}
                                                     </div>
                                                     <div>
-                                                        <p className="font-black text-base uppercase tracking-tight leading-none mb-2">{item.label}</p>
+                                                        <p className="font-bold text-base tracking-tight leading-none mb-2">{item.label}</p>
                                                         <p className={cn(
-                                                            "text-[9px] font-black uppercase tracking-[0.3em] font-technical",
+                                                            "text-xs font-bold font-technical",
                                                             selectedIndex === idx ? 'text-white/40' : 'text-gray-300'
                                                         )}>
                                                             {item.category}
@@ -145,7 +145,7 @@ const CommandPalette = () => {
                                                 </div>
                                                 {selectedIndex === idx && (
                                                     <div className="flex items-center gap-3">
-                                                        <span className="font-technical text-[8px] text-[#c5a059] uppercase tracking-widest">DEPLOY_READY</span>
+                                                        <span className="font-technical text-xs text-[#c5a059]">DEPLOY_READY</span>
                                                         <ArrowRight className="h-5 w-5 text-[#c5a059]" />
                                                     </div>
                                                 )}
@@ -157,16 +157,16 @@ const CommandPalette = () => {
 
                             <div className="relative px-10 py-6 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
                                 <div className="flex items-center space-x-10">
-                                    <div className="flex items-center space-x-3 text-[9px] font-black text-gray-400 uppercase font-technical">
+                                    <div className="flex items-center space-x-3 text-xs font-bold text-gray-400 font-technical">
                                         <ArrowRight className="h-3 w-3 rotate-90" /> <span>Navigate</span>
                                     </div>
-                                    <div className="flex items-center space-x-3 text-[9px] font-black text-gray-400 uppercase font-technical">
+                                    <div className="flex items-center space-x-3 text-xs font-bold text-gray-400 font-technical">
                                         <Command className="h-3 w-3 text-[#003366]" /> <span>Execute</span>
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-3">
                                     <div className="h-1.5 w-1.5 bg-green-500 rounded-full animate-pulse" />
-                                    <div className="text-[9px] font-black text-[#003366] uppercase tracking-[0.3em] font-technical">
+                                    <div className="text-xs font-bold text-[#003366] font-technical">
                                         SYSTEM_GATEWAY_V1.2_ALPHA
                                     </div>
                                 </div>

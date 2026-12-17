@@ -48,14 +48,14 @@ const Contact = () => {
                     >
                         <div className="badge-green mb-8">
                             <Sparkles className="h-3 w-3 text-emerald-700" />
-                            <span className={cn('font-mono uppercase tracking-[0.2em] text-xs', isAmharic && 'Amharic-font text-xs')}>
+                            <span className={cn('font-mono text-xs', isAmharic && 'Amharic-font text-xs')}>
                                 {isAmharic ? 'የመገናኛ መስመሮች' : 'Direct Communication Channels'}
                             </span>
                         </div>
 
                         <h1 className={cn(
-                            "font-black text-slate-900 leading-[0.9] mb-10",
-                            isAmharic ? "Amharic-font text-4xl md:text-6xl lg:text-7xl" : "text-5xl md:text-7xl lg:text-8xl tracking-tighter"
+                            "font-bold text-slate-900 leading-[0.9] mb-10",
+                            isAmharic ? "Amharic-font text-4xl md:text-6xl lg:text-7xl" : "text-5xl md:text-7xl lg:text-8xl tracking-tight"
                         )}>
                             {isReady ? (pickLang(isAmharic, content.header.titleAm, content.header.title)) : "Contact Us"}
                         </h1>
@@ -99,10 +99,10 @@ const Contact = () => {
                                                 )}>
                                                     {info.icon}
                                                 </div>
-                                                <h2 className={cn("font-mono text-xs text-slate-600 uppercase tracking-widest mb-2 font-black", isAmharic && "Amharic-font text-[12px]")}>
+                                                <h2 className={cn("font-mono text-xs text-slate-600 mb-2 font-bold", isAmharic && "Amharic-font text-xs")}>
                                                     {info.title}
                                                 </h2>
-                                                <p className={cn("text-lg font-black text-slate-900 tracking-tight leading-tight", isAmharic && "Amharic-font text-lg")}>
+                                                <p className={cn("text-lg font-bold text-slate-900 tracking-tight leading-tight", isAmharic && "Amharic-font text-lg")}>
                                                     {info.desc}
                                                 </p>
                                             </motion.div>
@@ -119,7 +119,7 @@ const Contact = () => {
                                                 <Shield className="h-8 w-8 text-white" />
                                             </div>
                                             <h3 className={cn(
-                                                "text-3xl font-black text-white mb-6 tracking-tight leading-none",
+                                                "text-3xl font-bold text-white mb-6 tracking-tight leading-none",
                                                 isAmharic && "Amharic-font"
                                             )}>
                                                 {pickLang(isAmharic, content.directAccess.titleAm, content.directAccess.title)}
@@ -133,7 +133,7 @@ const Contact = () => {
                                             <a
                                                 href={content.details.email.value.includes('@') ? `mailto:${content.details.email.value}` : '#contact-form'}
                                                 className={cn(
-                                                    "inline-flex min-h-11 items-center px-10 py-4 bg-white text-emerald-900 rounded-xl font-bold text-xs tracking-widest uppercase hover:bg-emerald-50 transition-all shadow-xl",
+                                                    "inline-flex min-h-11 items-center px-10 py-4 bg-white text-emerald-900 rounded-xl font-bold text-xs hover:bg-emerald-50 transition-all shadow-xl",
                                                     isAmharic && "Amharic-font"
                                                 )}
                                             >
@@ -154,7 +154,7 @@ const Contact = () => {
                                     <div className="relative z-10 text-slate-900">
                                         <header className="flex items-center gap-6 mb-12 px-5 py-3 bg-emerald-50 border border-emerald-100 rounded-2xl self-start w-fit">
                                             <MessageSquare className="text-emerald-700 h-6 w-6" />
-                                            <h2 className={cn("text-xl font-black tracking-tight uppercase text-emerald-900", isAmharic && "Amharic-font")}>
+                                            <h2 className={cn("text-xl font-bold tracking-tight text-emerald-900", isAmharic && "Amharic-font")}>
                                                 {pickLang(isAmharic, content.form.titleAm, content.form.title)}
                                             </h2>
                                         </header>
@@ -174,11 +174,11 @@ const Contact = () => {
                                         <div className="mt-16 pt-10 border-t border-slate-100 flex flex-wrap items-center justify-between gap-8">
                                             <div className="flex items-center gap-3 text-emerald-700">
                                                 <ShieldCheck className="h-5 w-5" />
-                                                <span className="font-mono text-xs font-black tracking-widest uppercase">{isAmharic ? 'የተረጋገጠ ግኑኝነት' : 'Secure Protocol'}</span>
+                                                <span className="font-mono text-xs font-bold">{isAmharic ? 'የተረጋገጠ ግኑኝነት' : 'Secure Protocol'}</span>
                                             </div>
                                             <div className="flex items-center gap-3 text-slate-500">
                                                 <FlaskConical className="h-5 w-5" />
-                                                <span className="font-mono text-xs font-black tracking-widest uppercase">{isAmharic ? 'የምርምር ማዕከል' : 'Research_Node'}</span>
+                                                <span className="font-mono text-xs font-bold">{isAmharic ? 'የምርምር ማዕከል' : 'Research_Node'}</span>
                                             </div>
                                         </div>
                                     </div>

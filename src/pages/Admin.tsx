@@ -160,8 +160,8 @@ const Admin = () => {
                         </div>
                         <div className="flex flex-col">
                             <div className="flex flex-col">
-                                <span className="font-black text-emerald-800 text-[11px] tracking-tight uppercase leading-none">CCIIRDC</span>
-                                <span className="font-bold text-amber-600 text-[9px] tracking-widest uppercase leading-none mt-1">Admin Panel</span>
+                                <span className="font-bold text-emerald-800 text-xs tracking-tight leading-none">CCIIRDC</span>
+                                <span className="font-bold text-amber-600 text-xs leading-none mt-1">Admin Panel</span>
                             </div>
                             <div className="h-[2px] w-8 bg-emerald-100 mt-2 group-hover:w-full transition-all duration-700" />
                         </div>
@@ -174,7 +174,7 @@ const Admin = () => {
                             if (!filtered.length) return null;
                             return (
                                 <div key={group.label}>
-                                    <div className="font-mono text-[8px] font-black text-slate-300 tracking-[0.3em] px-4 mb-4 uppercase">
+                                    <div className="font-mono text-xs font-bold text-slate-300 px-4 mb-4">
                                         {group.label}
                                     </div>
                                     <div className="space-y-1">
@@ -185,7 +185,7 @@ const Admin = () => {
                                                     key={item.id}
                                                     onClick={() => setActiveTab(item.id)}
                                                     className={cn(
-                                                        "flex items-center w-full px-4 py-3.5 rounded-2xl transition-all font-bold text-[11px] tracking-wide relative group uppercase",
+                                                        "flex items-center w-full px-4 py-3.5 rounded-2xl transition-all font-bold text-xs relative group",
                                                         isActive
                                                             ? "bg-emerald-700 text-white shadow-lg shadow-emerald-900/20"
                                                             : "text-slate-400 hover:text-emerald-700 hover:bg-emerald-50"
@@ -220,8 +220,8 @@ const Admin = () => {
                                 {user.username.slice(0, 2).toUpperCase()}
                             </div>
                             <div className="min-w-0">
-                                <p className="font-black text-slate-900 text-[12px] uppercase tracking-tight truncate">{user.username}</p>
-                                <span className={cn("inline-block px-2 py-0.5 rounded-md text-[8px] font-black uppercase tracking-widest mt-1 shadow-sm", ROLE_COLOR[user.role])}>
+                                <p className="font-bold text-slate-900 text-xs tracking-tight truncate">{user.username}</p>
+                                <span className={cn("inline-block px-2 py-0.5 rounded-md text-xs font-bold mt-1 shadow-sm", ROLE_COLOR[user.role])}>
                                     {user.role}
                                 </span>
                             </div>
@@ -229,7 +229,7 @@ const Admin = () => {
 
                         <button
                             onClick={handleLogout}
-                            className="flex items-center w-full px-4 py-3 rounded-2xl text-red-400 hover:bg-red-50 transition-all font-bold text-[10px] uppercase tracking-widest"
+                            className="flex items-center w-full px-4 py-3 rounded-2xl text-red-400 hover:bg-red-50 transition-all font-bold text-xs"
                         >
                             <LogOut className="h-4 w-4 mr-4" />
                             Sign Out Access
@@ -246,7 +246,7 @@ const Admin = () => {
                         <div className="h-8 w-8 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-600">
                              {navGroups.flatMap(g => g.items).find(i => i.id === activeTab)?.icon}
                         </div>
-                        <h1 className="font-black text-slate-900 text-xl tracking-tight uppercase leading-none">
+                        <h1 className="font-bold text-slate-900 text-xl tracking-tight leading-none">
                             {navGroups.flatMap(g => g.items).find(i => i.id === activeTab)?.label ?? 'Dashboard'}
                         </h1>
                     </div>
@@ -255,12 +255,12 @@ const Admin = () => {
                         <a
                             href="/"
                             target="_blank"
-                            className="hidden md:flex items-center space-x-3 px-6 py-3 rounded-xl bg-white border border-emerald-100 font-mono text-[10px] font-bold text-emerald-700 hover:bg-emerald-50 transition-all shadow-sm"
+                            className="hidden md:flex items-center space-x-3 px-6 py-3 rounded-xl bg-white border border-emerald-100 font-mono text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition-all shadow-sm"
                         >
                             <Layout className="h-4 w-4" />
                             <span>Preview Live Site</span>
                         </a>
-                        <div className="h-10 w-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center font-black text-emerald-700 shadow-sm">
+                        <div className="h-10 w-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center font-bold text-emerald-700 shadow-sm">
                             {user.username[0].toUpperCase()}
                         </div>
                     </div>
@@ -282,7 +282,7 @@ const Admin = () => {
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                                         {stats.map((stat, i) => (
                                             <div key={i} className="sci-card p-10 group overflow-hidden bg-white border-emerald-50 shadow-sm hover:shadow-xl transition-all duration-500">
-                                                <div className="absolute top-0 right-0 p-8 text-6xl font-black text-slate-50 group-hover:text-emerald-500/5 transition-colors pointer-events-none select-none">
+                                                <div className="absolute top-0 right-0 p-8 text-6xl font-bold text-slate-50 group-hover:text-emerald-500/5 transition-colors pointer-events-none select-none">
                                                     {(i + 1).toString().padStart(2, '0')}
                                                 </div>
                                             <div className="relative z-10">
@@ -291,11 +291,11 @@ const Admin = () => {
                                                             {stat.icon}
                                                         </div>
                                                     </div>
-                                                    <p className="font-mono text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2">{stat.label}</p>
-                                                    <div className="text-5xl font-black text-slate-900 tracking-tight mb-2">{stat.value}</div>
+                                                    <p className="font-mono text-xs font-bold text-slate-400 mb-2">{stat.label}</p>
+                                                    <div className="text-5xl font-bold text-slate-900 tracking-tight mb-2">{stat.value}</div>
                                                     <div className="flex items-center gap-2">
                                                         <div className="h-1 w-1 bg-emerald-500 rounded-full animate-pulse" />
-                                                        <p className="font-mono text-[8px] font-bold text-emerald-600 uppercase tracking-wider">{stat.change}</p>
+                                                        <p className="font-mono text-xs font-bold text-emerald-600">{stat.change}</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -313,10 +313,10 @@ const Admin = () => {
                                                     <div>
                                                         <div className="badge-green mb-3 py-1">
                                                             <Sparkles className="h-3 w-3" />
-                                                            <span className="font-mono text-[9px] font-bold tracking-widest uppercase">Analytics_Active</span>
+                                                            <span className="font-mono text-xs font-bold">Analytics_Active</span>
                                                         </div>
-                                                        <h3 className="font-black text-slate-900 text-xl uppercase tracking-tight">{title}</h3>
-                                                        <p className="font-mono text-[9px] font-bold text-slate-300 mt-1 uppercase tracking-widest">{sub}</p>
+                                                        <h3 className="font-bold text-slate-900 text-xl tracking-tight">{title}</h3>
+                                                        <p className="font-mono text-xs font-bold text-slate-300 mt-1">{sub}</p>
                                                     </div>
                                                     <div className="h-12 w-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 shadow-sm">
                                                         {icon}
@@ -331,8 +331,8 @@ const Admin = () => {
                                     <div className="sci-card overflow-hidden bg-white border-emerald-50 shadow-md">
                                         <div className="px-10 py-8 border-b border-slate-50 flex items-center justify-between bg-slate-50/30">
                                             <div>
-                                                <h2 className="font-black text-slate-900 text-lg uppercase tracking-tight">Recent System Logs</h2>
-                                                <p className="font-mono text-[9px] font-bold text-slate-400 mt-1 uppercase tracking-widest">Real-time status updates</p>
+                                                <h2 className="font-bold text-slate-900 text-lg tracking-tight">Recent System Logs</h2>
+                                                <p className="font-mono text-xs font-bold text-slate-400 mt-1">Real-time status updates</p>
                                             </div>
                                             <div className="h-2 w-2 bg-emerald-500 rounded-full animate-ping" />
                                         </div>
@@ -345,8 +345,8 @@ const Admin = () => {
                                                 <div key={i} className="flex items-center gap-6 px-10 py-6 hover:bg-emerald-50/30 transition-all">
                                                     <div className="h-2 w-2 bg-emerald-500 rounded-full flex-shrink-0" />
                                                     <div>
-                                                        <p className="font-bold text-slate-800 text-[13px] uppercase tracking-tight">{log}</p>
-                                                        <p className="font-mono text-[9px] font-bold text-slate-300 mt-1 uppercase tracking-widest">{ts}</p>
+                                                        <p className="font-bold text-slate-800 text-sm tracking-tight">{log}</p>
+                                                        <p className="font-mono text-xs font-bold text-slate-300 mt-1">{ts}</p>
                                                     </div>
                                                 </div>
                                             ))}
@@ -386,8 +386,8 @@ const Admin = () => {
                             ) : (
                                 <div className="sci-card p-24 text-center">
                                     <Shield className="h-16 w-16 text-slate-100 mx-auto mb-8" />
-                                    <h2 className="text-3xl font-black text-slate-900 uppercase tracking-tight mb-4">Module Unlinked</h2>
-                                    <p className="font-mono text-[9px] font-bold text-slate-400 uppercase tracking-widest">Selected scientific module is unavailable in this cluster.</p>
+                                    <h2 className="text-3xl font-bold text-slate-900 tracking-tight mb-4">Module Unlinked</h2>
+                                    <p className="font-mono text-xs font-bold text-slate-400">Selected scientific module is unavailable in this cluster.</p>
                                 </div>
                             )}
                         </motion.div>

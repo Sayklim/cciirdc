@@ -41,11 +41,11 @@ const LeadershipTeam = ({ content: leaders }: { content: AboutLeader[] | null })
                         className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gray-50 border border-gray-100 mb-8"
                     >
                         <span className="h-1.5 w-1.5 bg-[#c5a059] rounded-full" />
-                        <span className="font-technical text-xs text-[#003366] uppercase tracking-widest">GOVERNANCE_PROTOCOL</span>
+                        <span className="font-technical text-xs text-[#003366]">GOVERNANCE_PROTOCOL</span>
                     </motion.div>
                     
                     <h2 className={cn(
-                        "text-5xl md:text-6xl font-black text-[#0a0a0a] uppercase tracking-tighter leading-none mb-6",
+                        "text-5xl md:text-6xl font-bold text-[#0a0a0a] tracking-tight leading-none mb-6",
                         isAmharic && "Amharic-font"
                     )}>
                         {isAmharic ? "የአመራር ቡድን" : "Leadership"} <span className="text-[#003366]">Team</span>
@@ -90,17 +90,17 @@ const LeadershipTeam = ({ content: leaders }: { content: AboutLeader[] | null })
                                 className="absolute inset-x-0 bottom-0 p-8"
                             >
                                 <div className="mb-4">
-                                    <span className="font-technical text-[7px] text-[#c5a059] uppercase tracking-[0.4em] mb-2 block">
+                                    <span className="font-technical text-xs text-[#c5a059] mb-2 block">
                                         EXECUTIVE_{ (i+1).toString().padStart(2, '0') }
                                     </span>
                                     <h3 className={cn(
-                                        "text-2xl font-black text-white leading-tight uppercase tracking-tight",
+                                        "text-2xl font-bold text-white leading-tight tracking-tight",
                                         isAmharic && "Amharic-font"
                                     )}>
                                         {pickLang(isAmharic, leader.nameAm, leader.name)}
                                     </h3>
                                     <p className={cn(
-                                        "text-xs font-black text-white/50 uppercase tracking-widest mt-2",
+                                        "text-xs font-bold text-white/50 mt-2",
                                         isAmharic && "Amharic-font"
                                     )}>
                                         {pickLang(isAmharic, leader.roleAm, leader.role)}

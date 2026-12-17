@@ -2,9 +2,10 @@
 
 @theme {
   --font-english: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
-  --font-heading: "Playfair Display Variable", "Playfair Display", Georgia, serif;
+  --font-heading: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
   --font-amharic: "Noto Sans Ethiopic Variable", "Noto Sans Ethiopic", "Abyssinica SIL", "Nyala", sans-serif;
-  --font-mono: "DM Mono", ui-monospace, monospace;
+  /* Labels that used a monospace face now use the main sans family (U1) */
+  --font-mono: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
 
   /* ETHIOPIAN SCIENTIFIC EXCELLENCE PALETTE */
   --color-primary:       #065F46;   /* deep forest green */
@@ -16,9 +17,24 @@
   --color-surface:      #F0FDF9;   /* faint mint white */
   --color-dark:         #0F172A;   /* deep navy */
   --color-text:         #1E293B;   /* slate */
-  --color-muted:        #64748B;   /* muted slate */
 
-  /* LEGACY ALIASES — so existing code doesn't break */
+  /* SEMANTIC TOKENS (U1) - use these in new code instead of raw palette names.
+     Contrast on white (computed): text 14.6, muted 7.6, primary 7.7, danger 6.5, success 5.5, info 5.4, warning 5.0 (all >= 4.5, WCAG AA).
+     accent #D97706 is only 3.2: use it for fills and icons, never for small text; use warning for amber text. */
+  --color-success:     #047857;
+  --color-warning:     #B45309;
+  --color-danger:      #B91C1C;
+  --color-info:        #0E7490;
+  --color-focus:       #0E7490;
+  --color-border:      #E2E8F0;
+  --color-muted:       #475569;
+
+  /* Type scale: nothing below 12px; body 16px; Amharic gets extra line height */
+  --text-label: 0.75rem;
+  --text-small: 0.875rem;
+  --text-body:  1rem;
+
+  /* LEGACY ALIASES - still referenced by older code */
   --color-etidi-blue:  var(--color-primary);
   --color-etidi-gold:  var(--color-accent);
   --color-etidi-red:   #B91C1C;
@@ -68,14 +84,14 @@
   body {
     font-family: var(--font-english);
     @apply text-slate-700 bg-white antialiased overflow-x-hidden;
+    font-size: 1rem;
     line-height: 1.7;
-    letter-spacing: -0.01em;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    @apply text-slate-900;
-    line-height: 1.2;
+    @apply text-slate-900 font-bold;
+    line-height: 1.25;
   }
 
   [lang="am"] body,
@@ -164,7 +180,7 @@
 
   .font-technical {
     font-family: var(--font-mono);
-    @apply tracking-[0.18em] uppercase text-[10px] font-semibold text-slate-500;
+    @apply text-xs font-semibold text-slate-600;
   }
 
   /* ── Buttons ── */
@@ -207,7 +223,7 @@
 
   /* ── Section headings ── */
   .section-label {
-    @apply font-mono text-[10px] tracking-[0.25em] uppercase text-emerald-600 font-semibold;
+    @apply text-xs text-emerald-700 font-semibold;
   }
 
   /* ── Decorative ── */

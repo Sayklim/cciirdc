@@ -10,7 +10,7 @@ interface FieldShellProps {
 }
 
 const CONTROL =
-    'w-full rounded-xl border bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-500 ' +
+    'w-full rounded-xl border bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-500' +
     'disabled:bg-slate-100 disabled:text-slate-500';
 
 const controlClass = (error?: string) => cn(CONTROL, error ? 'border-red-600' : 'border-slate-300 hover:border-slate-400');

@@ -49,7 +49,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                 <div className="h-8 w-8 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600">
                     {icon}
                 </div>
-                <h3 className="text-[11px] font-black uppercase text-gray-500 tracking-widest">{title}</h3>
+                <h3 className="text-xs font-bold text-gray-500">{title}</h3>
             </div>
             <div className="p-8 space-y-6">
                 {children}
@@ -59,7 +59,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
     const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
         <div className="space-y-2">
-            <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">{label}</label>
+            <label className="text-xs font-bold text-gray-400 ml-1">{label}</label>
             {children}
         </div>
     );
@@ -74,8 +74,8 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             {/* Page Header */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 bg-white p-8 rounded-3xl border border-gray-100 shadow-lg">
                 <div>
-                    <h2 className="text-2xl font-black text-[#111111] tracking-tighter uppercase">Footer Editor</h2>
-                    <p className="text-[10px] font-bold text-gray-400 tracking-widest uppercase mt-1 flex items-center gap-2">
+                    <h2 className="text-2xl font-bold text-[#111111] tracking-tight">Footer Editor</h2>
+                    <p className="text-xs font-bold text-gray-400 mt-1 flex items-center gap-2">
                         <Globe className="h-3 w-3 text-blue-600" /> Content Editor
                     </p>
                 </div>
@@ -86,7 +86,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             <button
                                 key={lang}
                                 onClick={() => setActiveLangTab(lang)}
-                                className={`px-5 py-2 rounded-xl text-[10px] font-black tracking-widest transition-all uppercase ${activeLangTab === lang ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}
+                                className={`px-5 py-2 rounded-xl text-xs font-bold  transition-all  ${activeLangTab === lang ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}
                             >
                                 {lang === 'EN' ? 'English' : 'አማርኛ'}
                             </button>
@@ -97,7 +97,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         <button
                             onClick={handleSave}
                             disabled={isSaving}
-                            className="bg-blue-600 text-white px-6 py-3 rounded-2xl shadow-lg shadow-blue-600/20 hover:bg-blue-700 transition-all font-black text-[10px] tracking-widest uppercase flex items-center gap-3 disabled:opacity-60"
+                            className="bg-blue-600 text-white px-6 py-3 rounded-2xl shadow-lg shadow-blue-600/20 hover:bg-blue-700 transition-all font-bold text-xs flex items-center gap-3 disabled:opacity-60"
                         >
                             {isSaving ? (
                                 <div className="h-3.5 w-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -107,7 +107,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             {isSaving ? 'Saving...' : 'Save Changes'}
                         </button>
                     ) : (
-                        <div className="flex items-center gap-2 bg-gray-50 text-gray-400 px-6 py-3 rounded-2xl border border-gray-100 font-black text-[10px] tracking-widest uppercase">
+                        <div className="flex items-center gap-2 bg-gray-50 text-gray-400 px-6 py-3 rounded-2xl border border-gray-100 font-bold text-xs">
                             <Shield className="h-4 w-4 opacity-50" /> Read-Only
                         </div>
                     )}
@@ -242,7 +242,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                     <div className="space-y-3">
                         <div className="flex items-center justify-between">
-                            <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase">
+                            <label className="text-xs font-bold text-gray-400">
                                 Links <span className="text-gray-300 ml-2">{content.externalLinks?.length || 0} total</span>
                             </label>
                             {!readOnly && (
@@ -251,7 +251,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         const newLinks = [...(content.externalLinks || []), { title: 'New Link', titleAm: 'አዲስ ሊንክ', url: 'https://' }];
                                         handleChange('externalLinks', newLinks);
                                     }}
-                                    className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-xl text-[9px] font-black tracking-widest uppercase hover:bg-blue-700 transition-all shadow-md shadow-blue-600/20"
+                                    className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-blue-700 transition-all shadow-md shadow-blue-600/20"
                                 >
                                     <Plus className="h-3 w-3" /> Add Link
                                 </button>
@@ -263,7 +263,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 <div key={index} className="flex items-start gap-3 p-4 bg-gray-50 rounded-2xl border border-gray-100 group hover:bg-white hover:shadow-md transition-all">
                                     <div className="flex-grow grid grid-cols-2 gap-3">
                                         <div>
-                                            <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1.5 ml-1">Label ({activeLangTab})</p>
+                                            <p className="text-xs font-bold text-gray-400 mb-1.5 ml-1">Label ({activeLangTab})</p>
                                             <input
                                                 type="text"
                                                 value={isAm ? link.titleAm : link.title}
@@ -277,7 +277,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             />
                                         </div>
                                         <div>
-                                            <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1.5 ml-1">URL</p>
+                                            <p className="text-xs font-bold text-gray-400 mb-1.5 ml-1">URL</p>
                                             <input
                                                 type="text"
                                                 value={link.url}
@@ -306,7 +306,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             {(!content.externalLinks || content.externalLinks.length === 0) && (
                                 <div className="text-center py-8 border-2 border-dashed border-gray-100 rounded-2xl">
                                     <Link className="h-6 w-6 text-gray-200 mx-auto mb-2" />
-                                    <p className="text-[10px] font-black text-gray-300 uppercase tracking-widest">No links added yet</p>
+                                    <p className="text-xs font-bold text-gray-300">No links added yet</p>
                                 </div>
                             )}
                         </div>
@@ -341,13 +341,13 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                 <SectionCard title="Footer Pillars" icon={<Globe className="h-4 w-4" />} delay={0.25}>
                     <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                            <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase ml-1">Pillar Labels</label>
+                            <label className="text-xs font-bold text-gray-400 ml-1">Pillar Labels</label>
                             <button
                                 onClick={() => {
                                     const newPillars = [...(content.footerPillars || []), { en: 'New Pillar', am: 'አዲስ ምድብ' }];
                                     handleChange('footerPillars', newPillars);
                                 }}
-                                className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-xl text-[9px] font-black tracking-widest uppercase hover:bg-blue-700 transition-all shadow-md shadow-blue-600/20"
+                                className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-blue-700 transition-all shadow-md shadow-blue-600/20"
                             >
                                 <Plus className="h-3 w-3" /> Add Pillar
                             </button>

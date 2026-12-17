@@ -98,12 +98,12 @@ const UserManager = () => {
             {/* Header */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 bg-white p-8 rounded-3xl border border-gray-100 shadow-lg">
                 <div>
-                    <h2 className="text-2xl font-black text-[#111111] tracking-tighter uppercase">User Management</h2>
-                    <p className="text-[10px] font-bold text-gray-400 tracking-widest uppercase mt-1">Manage admin accounts</p>
+                    <h2 className="text-2xl font-bold text-[#111111] tracking-tight">User Management</h2>
+                    <p className="text-xs font-bold text-gray-400 mt-1">Manage admin accounts</p>
                 </div>
                 <button
                     onClick={() => handleOpenModal()}
-                    className="flex items-center bg-blue-600 text-white px-5 py-2.5 rounded-2xl shadow-lg shadow-blue-600/20 hover:bg-blue-700 transition-all font-black text-[10px] tracking-widest uppercase"
+                    className="flex items-center bg-blue-600 text-white px-5 py-2.5 rounded-2xl shadow-lg shadow-blue-600/20 hover:bg-blue-700 transition-all font-bold text-xs"
                 >
                     <UserPlus className="h-4 w-4 mr-2" /> Add User
                 </button>
@@ -145,12 +145,12 @@ const UserManager = () => {
 
                         <div className="space-y-6">
                             <div>
-                                <div className="text-[10px] font-black text-gray-400 tracking-widest uppercase mb-1.5">Username</div>
-                                <h3 className="text-2xl font-black text-[#111111] tracking-tighter uppercase italic leading-none">{user.username}</h3>
+                                <div className="text-xs font-bold text-gray-400 mb-1.5">Username</div>
+                                <h3 className="text-2xl font-bold text-[#111111] tracking-tight italic leading-none">{user.username}</h3>
                             </div>
                             <div>
-                                <div className="text-[10px] font-black text-gray-400 tracking-widest uppercase mb-1.5">Role</div>
-                                <div className={`inline-flex items-center px-4 py-1.5 rounded-xl text-[10px] font-black tracking-[0.2em] uppercase border transition-all ${user.role === 'admin' ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-600/20' :
+                                <div className="text-xs font-bold text-gray-400 mb-1.5">Role</div>
+                                <div className={`inline-flex items-center px-4 py-1.5 rounded-xl text-xs font-bold   border transition-all ${user.role === 'admin' ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-600/20' :
                                     user.role === 'editor' ? 'bg-[#111111] border-[#111111] text-white shadow-lg shadow-gray-900/10' :
                                         'bg-gray-100 border-gray-200 text-gray-400'
                                     }`}>
@@ -161,7 +161,7 @@ const UserManager = () => {
                                     {user.mfaEnabled && <button type="button" onClick={() => resetMfa(user)} className="min-h-8 font-semibold text-emerald-800 underline">Reset</button>}
                                 </p>
                             </div>
-                            <div className="flex items-center text-[12px] font-bold text-gray-500 pt-6 border-t border-gray-50 uppercase tracking-widest italic opacity-80">
+                            <div className="flex items-center text-xs font-bold text-gray-500 pt-6 border-t border-gray-50 italic opacity-80">
                                 <Mail className="h-3.5 w-3.5 mr-3 text-gray-300" /> {user.email}
                             </div>
                         </div>
@@ -186,8 +186,8 @@ const UserManager = () => {
                                         <Key className="h-5 w-5" />
                                     </div>
                                     <div>
-                                        <h3 className="text-lg font-black text-[#111111] tracking-tight uppercase leading-none">{editingUser ? 'Edit User' : 'Add User'}</h3>
-                                        <p className="text-[10px] font-bold text-gray-400 tracking-widest uppercase mt-0.5">Account Management</p>
+                                        <h3 className="text-lg font-bold text-[#111111] tracking-tight leading-none">{editingUser ? 'Edit User' : 'Add User'}</h3>
+                                        <p className="text-xs font-bold text-gray-400 mt-0.5">Account Management</p>
                                     </div>
                                 </div>
                                 <button onClick={() => setIsModalOpen(false)} className="h-9 w-9 bg-gray-50 border border-gray-100 rounded-xl flex items-center justify-center text-gray-400 hover:text-[#111111] hover:bg-white transition-all">
@@ -199,7 +199,7 @@ const UserManager = () => {
                             <div className="px-8 py-7 space-y-6">
                                 <div className="grid grid-cols-2 gap-5">
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase">Username</label>
+                                        <label className="text-xs font-bold text-gray-400">Username</label>
                                         <input
                                             type="text"
                                             value={formData.username}
@@ -209,7 +209,7 @@ const UserManager = () => {
                                         />
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase">Email</label>
+                                        <label className="text-xs font-bold text-gray-400">Email</label>
                                         <input
                                             type="email"
                                             value={formData.email}
@@ -221,13 +221,13 @@ const UserManager = () => {
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase">Role</label>
+                                    <label className="text-xs font-bold text-gray-400">Role</label>
                                     <div className="flex gap-3">
                                         {(['admin', 'editor', 'guest'] as UserRole[]).map((r) => (
                                             <button
                                                 key={r}
                                                 onClick={() => setFormData({ ...formData, role: r })}
-                                                className={`flex-1 py-3 rounded-2xl border-2 text-[11px] font-black uppercase tracking-widest transition-all ${
+                                                className={`flex-1 py-3 rounded-2xl border-2 text-xs font-bold   transition-all ${
                                                     formData.role === r
                                                         ? 'border-blue-600 bg-blue-600 text-white shadow-lg shadow-blue-600/20'
                                                         : 'border-gray-100 bg-gray-50 text-gray-400 hover:border-gray-200'
@@ -240,7 +240,7 @@ const UserManager = () => {
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase">
+                                    <label className="text-xs font-bold text-gray-400">
                                         {editingUser ? 'New Password' : 'Password'}
                                     </label>
                                     <input
@@ -255,7 +255,7 @@ const UserManager = () => {
                                 <button
                                     onClick={handleSave}
                                     disabled={isSaving}
-                                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black text-[11px] tracking-widest py-4 rounded-2xl shadow-lg shadow-blue-600/20 transition-all flex items-center justify-center uppercase disabled:opacity-60 gap-3"
+                                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-4 rounded-2xl shadow-lg shadow-blue-600/20 transition-all flex items-center justify-center disabled:opacity-60 gap-3"
                                 >
                                     {isSaving ? (
                                         <div className="h-4 w-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -285,20 +285,20 @@ const UserManager = () => {
                             <div className="h-16 w-16 bg-red-50 text-red-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-inner">
                                 <Trash2 className="h-7 w-7" />
                             </div>
-                            <h3 className="text-xl font-black text-[#111111] uppercase tracking-tight mb-3 leading-none">Delete User</h3>
+                            <h3 className="text-xl font-bold text-[#111111] tracking-tight mb-3 leading-none">Delete User</h3>
                             <p className="text-gray-400 text-sm font-bold leading-relaxed mb-8">
                                 This account will be permanently removed. This action cannot be undone.
                             </p>
                             <div className="flex flex-col gap-3">
                                 <button
                                     onClick={() => handleDelete(isDeleting)}
-                                    className="w-full py-4 bg-red-600 text-white rounded-2xl font-black text-[11px] tracking-widest uppercase transition-all hover:bg-red-700 shadow-lg shadow-red-600/20"
+                                    className="w-full py-4 bg-red-600 text-white rounded-2xl font-bold text-xs transition-all hover:bg-red-700 shadow-lg shadow-red-600/20"
                                 >
                                     Delete
                                 </button>
                                 <button
                                     onClick={() => setIsDeleting(null)}
-                                    className="w-full py-4 bg-gray-50 text-gray-400 rounded-2xl font-black text-[11px] tracking-widest uppercase transition-all hover:bg-gray-100"
+                                    className="w-full py-4 bg-gray-50 text-gray-400 rounded-2xl font-bold text-xs transition-all hover:bg-gray-100"
                                 >
                                     Cancel
                                 </button>

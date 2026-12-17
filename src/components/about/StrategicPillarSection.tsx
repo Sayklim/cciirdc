@@ -66,20 +66,20 @@ const StrategicPillarSection = ({ content, pillars = [] }: Props) => {
                         className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gray-50 border border-gray-100 mb-8"
                     >
                         <span className="h-2 w-2 bg-[#c5a059] rounded-full" />
-                        <span className="font-technical text-xs text-[#003366] uppercase tracking-[0.2em]">
+                        <span className="font-technical text-xs text-[#003366]">
                             {isAmharic ? 'ስትራቴጂካዊ ራዕይ' : 'Strategic Vision'}
                         </span>
                     </motion.div>
 
                     <h2 className={cn(
-                        "text-4xl md:text-5xl font-black text-[#0a0a0a] uppercase tracking-tighter leading-[0.85] mb-4",
+                        "text-4xl md:text-5xl font-bold text-[#0a0a0a] tracking-tight leading-[0.85] mb-4",
                         isAmharic && "Amharic-font"
                     )}>
                         {isAmharic ? 'ተልዕኮ፣ ራዕይ' : 'Mission, Vision'}{' '}
                         <span className="text-[#003366]">{isAmharic ? 'እና እሴቶች' : '& Values'}</span>
                     </h2>
                     <p className={cn(
-                        "font-technical text-xs text-gray-400 uppercase tracking-widest font-black",
+                        "font-technical text-xs text-gray-400 font-bold",
                         isAmharic && "Amharic-font"
                     )}>
                         {isAmharic ? 'ተልዕኮ፣ ራዕይ እና እሴቶች' : 'Mission, Vision & Values Spectrum'}
@@ -97,7 +97,7 @@ const StrategicPillarSection = ({ content, pillars = [] }: Props) => {
                             className="group relative flex flex-col"
                         >
                             <div className="industrial-card p-12 h-full flex flex-col">
-                                <div className="absolute top-0 right-0 p-8 text-5xl font-black text-gray-50/50 group-hover:text-[#003366]/5 transition-colors pointer-events-none italic">
+                                <div className="absolute top-0 right-0 p-8 text-5xl font-bold text-gray-50/50 group-hover:text-[#003366]/5 transition-colors pointer-events-none italic">
                                     {(i + 1).toString().padStart(2, '0')}
                                 </div>
 
@@ -106,11 +106,11 @@ const StrategicPillarSection = ({ content, pillars = [] }: Props) => {
                                 </div>
 
                                 <div className="mb-6">
-                                    <span className="font-technical text-xs text-[#c5a059] uppercase tracking-[0.3em] mb-4 block font-black">
+                                    <span className="font-technical text-xs text-[#c5a059] mb-4 block font-bold">
                                         {pickLang(isAmharic, item.labelAm, item.label)}
                                     </span>
                                     <h3 className={cn(
-                                        "text-2xl font-black text-[#0a0a0a] leading-tight uppercase tracking-tight group-hover:text-[#003366] transition-colors duration-500",
+                                        "text-2xl font-bold text-[#0a0a0a] leading-tight tracking-tight group-hover:text-[#003366] transition-colors duration-500",
                                         isAmharic && "Amharic-font"
                                     )}>
                                         {pickLang(isAmharic, item.titleAm, item.title)}
@@ -126,7 +126,7 @@ const StrategicPillarSection = ({ content, pillars = [] }: Props) => {
 
                                 <div className="pt-8 border-t border-gray-50">
                                     <div className="flex items-center justify-between">
-                                        <span className="font-technical text-xs text-gray-300 uppercase tracking-widest font-black">
+                                        <span className="font-technical text-xs text-gray-300 font-bold">
                                             {item.ref}
                                         </span>
                                         <div className="h-2 w-2 bg-[#c5a059] rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -156,11 +156,11 @@ const StrategicPillarSection = ({ content, pillars = [] }: Props) => {
                                     className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gray-50 border border-gray-100 mb-8 w-fit"
                                 >
                                     <ShieldCheck className="h-3.5 w-3.5 text-[#c5a059]" />
-                                    <span className="font-technical text-xs text-[#003366] uppercase tracking-widest">STRATEGIC_PILLAR_ALPHA</span>
+                                    <span className="font-technical text-xs text-[#003366]">STRATEGIC_PILLAR_ALPHA</span>
                                 </motion.div>
 
                                 <h2 className={cn(
-                                    "text-4xl md:text-5xl font-black text-[#0a0a0a] uppercase tracking-tighter leading-none mb-8",
+                                    "text-4xl md:text-5xl font-bold text-[#0a0a0a] tracking-tight leading-none mb-8",
                                     isAmharic && "Amharic-font"
                                 )}>
                                     {pickLang(isAmharic, content.titleAm, content.title)}
@@ -184,7 +184,7 @@ const StrategicPillarSection = ({ content, pillars = [] }: Props) => {
                                                 <CheckCircle2 className="h-3 w-3" />
                                             </div>
                                             <span className={cn(
-                                                "text-xs font-black tracking-widest uppercase text-[#0a0a0a] group-hover:text-[#003366] transition-colors",
+                                                "text-xs font-bold text-[#0a0a0a] group-hover:text-[#003366] transition-colors",
                                                 isAmharic && "Amharic-font"
                                             )}>
                                                 {point}

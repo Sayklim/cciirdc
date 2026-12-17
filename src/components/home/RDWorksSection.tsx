@@ -77,7 +77,7 @@ const RDWorksSection = ({ content }: { content: HomeContent | null }) => {
                         className="badge-green mb-6"
                     >
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font text-xs')}>
+                        <span className={cn('font-mono text-xs', isAmharic && 'Amharic-font text-xs')}>
                             {isAmharic
                                 ? (content?.labels?.rdBadgeAm || 'ኢንዱስትሪ ምርምርና ልማት')
                                 : (content?.labels?.rdBadge   || 'Research & Development')}
@@ -90,7 +90,7 @@ const RDWorksSection = ({ content }: { content: HomeContent | null }) => {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             className={cn(
-                                'font-black text-slate-900 leading-tight max-w-2xl',
+                                'font-bold text-slate-900 leading-tight max-w-2xl',
                                 isAmharic
                                     ? 'Amharic-font text-4xl md:text-5xl'
                                     : 'text-4xl md:text-5xl lg:text-6xl'
@@ -139,7 +139,7 @@ const RDWorksSection = ({ content }: { content: HomeContent | null }) => {
                             >
                                 {/* Large background number */}
                                 <div className={cn(
-                                    'absolute top-4 right-6 text-[80px] font-black leading-none pointer-events-none select-none transition-all duration-500',
+                                    'absolute top-4 right-6 text-[80px] font-bold leading-none pointer-events-none select-none transition-all duration-500',
                                     accent.num
                                 )}>
                                     {(idx + 1).toString().padStart(2, '0')}
@@ -157,7 +157,7 @@ const RDWorksSection = ({ content }: { content: HomeContent | null }) => {
                                     {/* Label + Title */}
                                     <div className="mb-5">
                                         <span className={cn(
-                                            'block text-xs font-mono uppercase tracking-widest text-slate-500 mb-2',
+                                            'block text-xs font-mono text-slate-500 mb-2',
                                             isAmharic && 'Amharic-font'
                                         )}>
                                             {pickLang(isAmharic, work.tagAm, work.tag)}
@@ -171,7 +171,7 @@ const RDWorksSection = ({ content }: { content: HomeContent | null }) => {
                                     </div>
 
                                     <p className={cn(
-                                        'text-slate-600 text-[15px] leading-relaxed mb-8 flex-grow',
+                                        'text-slate-600 text-base leading-relaxed mb-8 flex-grow',
                                         isAmharic && 'Amharic-font text-[1.05rem] leading-[1.6]'
                                     )}>
                                         {pickLang(isAmharic, work.descriptionAm, work.description)}
@@ -180,7 +180,7 @@ const RDWorksSection = ({ content }: { content: HomeContent | null }) => {
                                     <div className="pt-5 border-t border-black/[0.06]">
                                         <Link to="/services">
                                             <button className={cn(
-                                                'flex items-center gap-2 text-[12px] font-semibold text-slate-500 group-hover:text-emerald-700 transition-colors',
+                                                'flex items-center gap-2 text-xs font-semibold text-slate-500 group-hover:text-emerald-700 transition-colors',
                                                 isAmharic && 'Amharic-font'
                                             )}>
                                                 {pickLang(isAmharic, content.viewProjectTextAm, content.viewProjectText)}

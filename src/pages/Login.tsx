@@ -72,13 +72,13 @@ const LoginPage = () => {
                             <div className="absolute -inset-2 bg-emerald-500/10 blur-xl rounded-full" />
                         </div>
                         
-                        <h1 className="text-lg font-black text-slate-900 tracking-tight uppercase mb-2 flex flex-col items-center leading-tight">
+                        <h1 className="text-lg font-bold text-slate-900 tracking-tight mb-2 flex flex-col items-center leading-tight">
                             <span className="text-emerald-800">የኬሚካል እና ኮንስትራክሽን ግብዓቶች ኢንዱስትሪ</span>
                             <span className="text-amber-700">ምርምርና ልማት ማዕከል</span>
                         </h1>
                         <div className="badge-green mx-auto mb-2 py-1">
                             <ShieldCheck className="h-3 w-3 text-emerald-600" />
-                            <span className="font-mono text-xs uppercase tracking-widest font-bold">Staff sign-in</span>
+                            <span className="font-mono text-xs font-bold">Staff sign-in</span>
                         </div>
                     </div>
 

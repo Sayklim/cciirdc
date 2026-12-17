@@ -61,14 +61,14 @@ const Gallery = () => {
                         >
                             <div className="badge-green mb-8">
                                 <Camera className="h-3 w-3 text-emerald-700" />
-                                <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font text-xs')}>
+                                <span className={cn('font-mono text-xs', isAmharic && 'Amharic-font text-xs')}>
                                     {isAmharic ? 'የጋለሪ መረጃዎች' : 'Institutional Media Archive'}
                                 </span>
                             </div>
 
                             <h1 className={cn(
-                                "font-black text-slate-900 leading-tight mb-10",
-                                isAmharic ? "Amharic-font text-4xl md:text-6xl lg:text-7xl leading-[1.2]" : "text-5xl md:text-7xl lg:text-8xl tracking-tighter"
+                                "font-bold text-slate-900 leading-tight mb-10",
+                                isAmharic ? "Amharic-font text-4xl md:text-6xl lg:text-7xl leading-[1.2]" : "text-5xl md:text-7xl lg:text-8xl tracking-tight"
                             )}>
                                 {isReady ? (pickLang(isAmharic, content.header.titleAm, content.header.title)) : "Visual Gallery"}
                             </h1>
@@ -89,7 +89,7 @@ const Gallery = () => {
                                     transition={{ delay: i * 0.05 }}
                                     onClick={() => setActiveFilter(cat.id)}
                                     className={cn(
-                                        "px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest transition-all",
+                                        "px-6 py-2.5 rounded-xl text-xs font-bold transition-all",
                                         activeFilter === cat.id
                                             ? "bg-emerald-700 text-white shadow-lg"
                                             : "bg-white text-slate-500 border border-slate-100 hover:text-emerald-700 hover:border-emerald-200",
@@ -142,15 +142,15 @@ const Gallery = () => {
                                                 <div className="absolute inset-0 p-8 flex flex-col justify-end">
                                                     <div className="flex items-center gap-3 mb-4">
                                                         <span className={cn(
-                                                            "px-3 py-1 bg-amber-500 text-amber-950 font-mono text-xs font-black uppercase tracking-widest rounded-lg",
+                                                            "px-3 py-1 bg-amber-500 text-amber-950 font-mono text-xs font-bold rounded-lg",
                                                             isAmharic && "Amharic-font"
                                                         )}>
                                                             {categories.find(c => c.id === item.category)?.[isAmharic ? 'labelAm' : 'label']}
                                                         </span>
-                                                        <span className="font-mono text-xs text-white/50 uppercase tracking-widest font-bold">{item.date}</span>
+                                                        <span className="font-mono text-xs text-white/50 font-bold">{item.date}</span>
                                                     </div>
                                                     <h2 className={cn(
-                                                        "text-xl lg:text-2xl font-black text-white mb-2 leading-tight group-hover:text-amber-400 transition-colors",
+                                                        "text-xl lg:text-2xl font-bold text-white mb-2 leading-tight group-hover:text-amber-400 transition-colors",
                                                         isAmharic && "Amharic-font"
                                                     )}>
                                                         {pickLang(isAmharic, item.titleAm, item.title)}
@@ -185,8 +185,8 @@ const Gallery = () => {
                             <div className="h-20 w-20 bg-emerald-50 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-sm border border-emerald-100">
                                 <Camera className="h-8 w-8 text-emerald-200" />
                             </div>
-                            <h3 className="text-2xl font-black text-slate-500 uppercase tracking-tight">{isAmharic ? 'ምንም ምስል አልተገኘም' : 'Archive Empty'}</h3>
-                            <p className="font-mono text-xs text-slate-500 mt-4 uppercase tracking-[0.4em] font-black">{isAmharic ? 'የፍለጋ ውጤት የለም' : 'No visual records match filter'}</p>
+                            <h3 className="text-2xl font-bold text-slate-500 tracking-tight">{isAmharic ? 'ምንም ምስል አልተገኘም' : 'Archive Empty'}</h3>
+                            <p className="font-mono text-xs text-slate-500 mt-4 font-bold">{isAmharic ? 'የፍለጋ ውጤት የለም' : 'No visual records match filter'}</p>
                         </div>
                     )}
                 </div>
@@ -225,7 +225,7 @@ const Gallery = () => {
                                 />
                                 <div className="absolute top-10 left-10 flex items-center gap-4">
                                     <div className="h-1 lg:w-16 bg-emerald-500 rounded-full" />
-                                    <span className="font-mono text-xs text-emerald-400 font-bold uppercase tracking-widest">CCIIRDC Archive</span>
+                                    <span className="font-mono text-xs text-emerald-400 font-bold">CCIIRDC Archive</span>
                                 </div>
                             </div>
 
@@ -241,16 +241,16 @@ const Gallery = () => {
                                             <Shield className="h-6 w-6 text-emerald-400" />
                                         </div>
                                         <div>
-                                            <div className="font-mono text-xs text-white/30 uppercase tracking-widest mb-1 font-bold">Scientific Category</div>
-                                            <span className={cn("text-xs font-black text-amber-500 uppercase tracking-widest", isAmharic && "Amharic-font")}>
+                                            <div className="font-mono text-xs text-white/30 mb-1 font-bold">Scientific Category</div>
+                                            <span className={cn("text-xs font-bold text-amber-500", isAmharic && "Amharic-font")}>
                                                 {categories.find(c => c.id === selectedImage.category)?.[isAmharic ? 'labelAm' : 'label']}
                                             </span>
                                         </div>
                                     </div>
 
                                     <h2 className={cn(
-                                        "font-black text-white mb-10 leading-tight",
-                                        isAmharic ? "Amharic-font text-3xl md:text-4xl" : "text-4xl md:text-5xl lg:text-6xl tracking-tighter"
+                                        "font-bold text-white mb-10 leading-tight",
+                                        isAmharic ? "Amharic-font text-3xl md:text-4xl" : "text-4xl md:text-5xl lg:text-6xl tracking-tight"
                                     )}>
                                         {pickLang(isAmharic, selectedImage.titleAm, selectedImage.title)}
                                     </h2>
@@ -258,12 +258,12 @@ const Gallery = () => {
                                     <div className="space-y-6 mb-12 px-8 border-l-4 border-emerald-600">
                                         <div className="flex items-center gap-5">
                                             <Calendar className="h-5 w-5 text-emerald-500" />
-                                            <span className="font-mono text-[13px] font-bold text-white/70 tracking-widest uppercase">{selectedImage.date}</span>
+                                            <span className="font-mono text-sm font-bold text-white/70">{selectedImage.date}</span>
                                         </div>
                                         {selectedImage.location && (
                                             <div className="flex items-center gap-5">
                                                 <MapPin className="h-5 w-5 text-emerald-500" />
-                                                <span className={cn("text-[15px] font-black text-white/70 uppercase tracking-widest", isAmharic && "Amharic-font")}>
+                                                <span className={cn("text-base font-bold text-white/70", isAmharic && "Amharic-font")}>
                                                     {isAmharic && selectedImage.locationAm ? selectedImage.locationAm : selectedImage.location}
                                                 </span>
                                             </div>
@@ -279,7 +279,7 @@ const Gallery = () => {
 
                                     <div className="pt-10 border-t border-white/5">
                                         <div className="flex items-center gap-4 mb-6">
-                                            <p className="font-mono text-xs font-black text-emerald-500 tracking-widest uppercase">Institutional Media Verification</p>
+                                            <p className="font-mono text-xs font-bold text-emerald-500">Institutional Media Verification</p>
                                         </div>
                                         <div className="flex gap-2">
                                             {[1,2,3,4].map(i => (

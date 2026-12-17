@@ -34,7 +34,7 @@ const Home = () => {
     }, []);
 
     if (error) {
-        return <div className="p-20 text-center font-bold text-red-500 uppercase tracking-widest">{error}</div>;
+        return <div className="p-20 text-center font-bold text-red-500">{error}</div>;
     }
     return (
         <div className="flex flex-col min-h-screen">

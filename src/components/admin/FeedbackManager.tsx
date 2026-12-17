@@ -53,20 +53,20 @@ const FeedbackManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                 <div className="relative z-10">
                     <div className="flex items-center space-x-3 text-blue-500 mb-4">
                         <Shield className="h-4 w-4" />
-                        <span className="text-[10px] font-black uppercase tracking-[0.3em]">Content Editor</span>
+                        <span className="text-xs font-bold">Content Editor</span>
                     </div>
-                    <h1 className="text-4xl font-black text-white italic tracking-tighter uppercase leading-none">Feedback <span className="text-blue-600">Archive</span></h1>
+                    <h1 className="text-4xl font-bold text-white italic tracking-tight leading-none">Feedback <span className="text-blue-600">Archive</span></h1>
                 </div>
 
                 <div className="relative z-10 flex flex-wrap gap-4">
                     <div className="bg-white/5 border border-white/10 backdrop-blur-md px-6 py-4 rounded-2xl flex flex-col min-w-[120px]">
-                        <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Total Entries</span>
-                        <span className="text-2xl font-black text-white">{feedbacks.length}</span>
+                        <span className="text-xs font-bold text-gray-400 mb-1">Total Entries</span>
+                        <span className="text-2xl font-bold text-white">{feedbacks.length}</span>
                     </div>
                     <div className="bg-white/5 border border-white/10 backdrop-blur-md px-6 py-4 rounded-2xl flex flex-col min-w-[120px]">
-                        <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Avg Rating</span>
+                        <span className="text-xs font-bold text-gray-400 mb-1">Avg Rating</span>
                         <div className="flex items-center space-x-2">
-                            <span className="text-2xl font-black text-blue-500">{averageRating}</span>
+                            <span className="text-2xl font-bold text-blue-500">{averageRating}</span>
                             <Star className="h-4 w-4 text-yellow-500 fill-current" />
                         </div>
                     </div>
@@ -104,8 +104,8 @@ const FeedbackManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                     <User className="h-5 w-5 text-blue-600" />
                                                 </div>
                                                 <div>
-                                                    <h3 className="font-black text-[#111111] uppercase tracking-tight text-sm">{f.name}</h3>
-                                                    <div className="flex items-center space-x-2 text-[10px] font-bold text-gray-400">
+                                                    <h3 className="font-bold text-[#111111] tracking-tight text-sm">{f.name}</h3>
+                                                    <div className="flex items-center space-x-2 text-xs font-bold text-gray-400">
                                                         <Mail className="h-3 w-3" />
                                                         <span>{f.email}</span>
                                                     </div>
@@ -127,7 +127,7 @@ const FeedbackManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     </div>
 
                                     <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                                        <div className="flex items-center space-x-2 text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                                        <div className="flex items-center space-x-2 text-xs font-bold text-gray-400">
                                             <Calendar className="h-3 w-3" />
                                             <span>{f.created_at ? new Date(f.created_at).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }) : 'Recently'}</span>
                                         </div>

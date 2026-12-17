@@ -134,26 +134,26 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             {/* Header */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 bg-white p-8 rounded-3xl border border-gray-100 shadow-lg">
                 <div>
-                    <h2 className="text-2xl font-black text-[#111111] tracking-tighter uppercase">Services Editor</h2>
-                    <p className="text-[10px] font-bold text-gray-400 tracking-widest uppercase mt-1">Content Editor</p>
+                    <h2 className="text-2xl font-bold text-[#111111] tracking-tight">Services Editor</h2>
+                    <p className="text-xs font-bold text-gray-400 mt-1">Content Editor</p>
                 </div>
                 <div className="flex items-center gap-4 flex-wrap">
                     <div className="flex bg-gray-100 p-1 rounded-2xl">
-                        <button onClick={() => setActiveSection('items')} className={`px-5 py-2 rounded-xl text-[10px] font-black tracking-widest transition-all uppercase ${activeSection === 'items' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>Services</button>
-                        <button onClick={() => setActiveSection('header')} className={`px-5 py-2 rounded-xl text-[10px] font-black tracking-widest transition-all uppercase ${activeSection === 'header' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>Page Header</button>
+                        <button onClick={() => setActiveSection('items')} className={`px-5 py-2 rounded-xl text-xs font-bold  transition-all  ${activeSection === 'items' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>Services</button>
+                        <button onClick={() => setActiveSection('header')} className={`px-5 py-2 rounded-xl text-xs font-bold  transition-all  ${activeSection === 'header' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>Page Header</button>
                     </div>
                     {!readOnly ? (
                         <div className="flex items-center gap-3">
-                            <button onClick={handleSave} disabled={isSaving} className="flex items-center bg-white border border-gray-200 hover:border-blue-600 text-gray-600 hover:text-blue-600 px-5 py-2.5 rounded-2xl font-black text-[10px] tracking-widest gap-2 transition-all uppercase">
+                            <button onClick={handleSave} disabled={isSaving} className="flex items-center bg-white border border-gray-200 hover:border-blue-600 text-gray-600 hover:text-blue-600 px-5 py-2.5 rounded-2xl font-bold text-xs gap-2 transition-all">
                                 {isSaving ? <div className="h-3.5 w-3.5 border-2 border-gray-300 border-t-blue-600 rounded-full animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                                 {isSaving ? 'Saving...' : 'Save Header'}
                             </button>
-                            <button onClick={() => handleOpenModal()} className="flex items-center bg-blue-600 text-white px-5 py-2.5 rounded-2xl shadow-lg shadow-blue-600/20 hover:bg-blue-700 transition-all font-black text-[10px] tracking-widest uppercase">
+                            <button onClick={() => handleOpenModal()} className="flex items-center bg-blue-600 text-white px-5 py-2.5 rounded-2xl shadow-lg shadow-blue-600/20 hover:bg-blue-700 transition-all font-bold text-xs">
                                 <Plus className="h-4 w-4 mr-2" /> Add Service
                             </button>
                         </div>
                     ) : (
-                        <div className="flex items-center gap-2 bg-gray-50 text-gray-400 px-6 py-3 rounded-2xl border border-gray-100 font-black text-[10px] tracking-widest uppercase">
+                        <div className="flex items-center gap-2 bg-gray-50 text-gray-400 px-6 py-3 rounded-2xl border border-gray-100 font-bold text-xs">
                             <Shield className="h-4 w-4 opacity-50" /> Read-Only
                         </div>
                     )}
@@ -170,7 +170,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         className="bg-white p-12 rounded-3xl border border-slate-100 shadow-xl relative overflow-hidden"
                     >
                                                 <div className="flex justify-between items-center bg-slate-50 p-8 rounded-3xl border border-slate-100 relative z-10 mb-12">
-                            <h3 className="text-[11px] font-black uppercase text-slate-400 tracking-[0.4em] flex items-center">
+                            <h3 className="text-xs font-bold text-slate-400 flex items-center">
                                 <Layout className="h-4 w-4 mr-4" /> Page Header Metadata
                             </h3>
                             <div className="flex bg-white p-1 rounded-xl shadow-sm border border-slate-100">
@@ -178,7 +178,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     <button
                                         key={l}
                                         onClick={() => setActiveLangTab(l as typeof activeLangTab)}
-                                        className={`px-6 py-2 rounded-lg text-[10px] font-black transition-all ${activeLangTab === l ? 'bg-[#111111] text-white' : 'text-slate-400 hover:text-slate-600'}`}
+                                        className={`px-6 py-2 rounded-lg text-xs font-bold transition-all ${activeLangTab === l ? 'bg-[#111111] text-white' : 'text-slate-400 hover:text-slate-600'}`}
                                     >
                                         {l}
                                     </button>
@@ -188,16 +188,16 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                         <div className="grid grid-cols-1 gap-8">
                             <div className="space-y-6">
-                                <label className="text-[11px] font-black text-slate-400 tracking-[0.4em] uppercase ml-1">Display Title</label>
+                                <label className="text-xs font-bold text-slate-400 ml-1">Display Title</label>
                                 <input
                                     type="text"
                                     value={activeLangTab === 'EN' ? content.header.title : content.header.titleAm}
                                     onChange={(e) => handleHeaderUpdate(activeLangTab === 'EN' ? 'title' : 'titleAm', e.target.value)}
-                                    className={`w-full bg-slate-50 border border-slate-100 rounded-2xl p-8 text-3xl font-black text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none transition-all ${activeLangTab === 'AM' ? 'Amharic-font' : ''}`}
+                                    className={`w-full bg-slate-50 border border-slate-100 rounded-2xl p-8 text-3xl font-bold text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none transition-all ${activeLangTab === 'AM' ? 'Amharic-font' : ''}`}
                                 />
                             </div>
                             <div className="space-y-6">
-                                <label className="text-[11px] font-black text-slate-400 tracking-[0.4em] uppercase ml-1">Subtitle</label>
+                                <label className="text-xs font-bold text-slate-400 ml-1">Subtitle</label>
                                 <textarea
                                     rows={4}
                                     value={activeLangTab === 'EN' ? content.header.subtitle : content.header.subtitleAm}
@@ -230,7 +230,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                                         <div className="mb-2"><StatusBadge status={service.status} /></div>
                                         <div className="flex justify-between items-start mb-4">
-                                            <div className="text-[10px] font-black text-blue-500 tracking-[0.4em] uppercase line-clamp-1">{service.category}</div>
+                                            <div className="text-xs font-bold text-blue-500 line-clamp-1">{service.category}</div>
                                             <div className="flex space-x-2 -mt-1">
                                                 <button
                                                     onClick={() => handleOpenModal(service)}
@@ -247,14 +247,14 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             </div>
                                         </div>
 
-                                        <h3 className="text-xl font-black mb-3 text-slate-900 uppercase tracking-tighter line-clamp-1 leading-none group-hover:text-blue-600 transition-colors uppercase">{service.title}</h3>
-                                        <p className="text-slate-400 font-bold text-[12px] leading-relaxed mb-8 line-clamp-2 opacity-80">
+                                        <h3 className="text-xl font-bold mb-3 text-slate-900 tracking-tight line-clamp-1 leading-none group-hover:text-blue-600 transition-colors">{service.title}</h3>
+                                        <p className="text-slate-400 font-bold text-xs leading-relaxed mb-8 line-clamp-2 opacity-80">
                                             {service.description}
                                         </p>
                                     </div>
 
                                     <div className="pt-6 border-t border-slate-50">
-                                        <div className="flex items-center space-x-4 text-[9px] font-black text-slate-300 tracking-[0.3em] uppercase font-technical">
+                                        <div className="flex items-center space-x-4 text-xs font-bold text-slate-300 font-technical">
                                             <div className="h-1.5 w-1.5 rounded-full bg-blue-600 shadow-[0_0_8px_rgba(37,99,235,0.5)]"></div>
                                             <span>{service.tag}</span>
                                         </div>
@@ -286,10 +286,10 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             <div className="h-12 w-12 bg-[#c5a059] rounded-2xl flex items-center justify-center text-[#0a0a0a]">
                                                 <Settings className="h-6 w-6" />
                                             </div>
-                                            <div className="text-[10px] font-black text-[#c5a059] tracking-[0.5em] uppercase font-technical italic">Protocol_v2.0</div>
+                                            <div className="text-xs font-bold text-[#c5a059] font-technical italic">Protocol_v2.0</div>
                                         </div>
                                         
-                                        <h3 className="text-4xl font-black tracking-tighter uppercase leading-[0.85] italic opacity-95 mb-8">
+                                        <h3 className="text-4xl font-bold tracking-tight leading-[0.85] italic opacity-95 mb-8">
                                             {editingItem ? 'Revise Institutional Asset' : 'Register New Capability'}
                                         </h3>
                                         <p className="text-sm text-white/40 font-medium leading-relaxed mb-12 italic">
@@ -301,7 +301,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                 <button
                                                     key={l}
                                                     onClick={() => setActiveLangTab(l as typeof activeLangTab)}
-                                                    className={`px-8 py-3 rounded-xl text-[10px] font-black transition-all ${activeLangTab === l ? 'bg-[#c5a059] text-[#0a0a0a] shadow-xl' : 'text-white/30 hover:text-white/60'}`}
+                                                    className={`px-8 py-3 rounded-xl text-xs font-bold transition-all ${activeLangTab === l ? 'bg-[#c5a059] text-[#0a0a0a] shadow-xl' : 'text-white/30 hover:text-white/60'}`}
                                                 >
                                                     {l}
                                                 </button>
@@ -310,11 +310,11 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     </div>
                                     
                                     <div className="relative z-10 p-8 rounded-2xl bg-white/5 border border-white/5 font-technical">
-                                        <div className="text-[9px] font-black text-white/30 uppercase tracking-[0.3em] mb-4 flex items-center justify-between">
+                                        <div className="text-xs font-bold text-white/30 mb-4 flex items-center justify-between">
                                             <span>Encryption_Active</span>
                                             <ShieldCheck className="h-3 w-3 text-green-500" />
                                         </div>
-                                        <div className="text-[10px] text-white/50 leading-relaxed font-bold uppercase italic">
+                                        <div className="text-xs text-white/50 leading-relaxed font-bold italic">
                                             System_ID: {formData.id || 'SRV_PENDING'}
                                         </div>
                                     </div>
@@ -326,7 +326,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     <div className="flex justify-between items-center pb-8 border-b border-gray-100">
                                         <div className="flex items-center gap-4">
                                             <Layout className="h-5 w-5 text-gray-400" />
-                                            <span className="font-technical text-[10px] font-black text-gray-400 uppercase tracking-widest italic">Core_Descriptor_Matrix</span>
+                                            <span className="font-technical text-xs font-bold text-gray-400 italic">Core_Descriptor_Matrix</span>
                                         </div>
                                         <button onClick={() => setIsModalOpen(false)} className="h-12 w-12 bg-white rounded-2xl flex items-center justify-center text-gray-400 hover:text-[#0a0a0a] hover:shadow-xl transition-all border border-gray-100 shadow-sm group">
                                             <X className="h-6 w-6 group-hover:rotate-90 transition-transform" />
@@ -335,22 +335,22 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                                     <div className="grid grid-cols-2 gap-10">
                                         <div className="space-y-4">
-                                            <label className="text-[10px] font-black text-gray-400 tracking-[0.4em] uppercase ml-1 italic font-technical">Display_Title</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1 italic font-technical">Display_Title</label>
                                             <input
                                                 type="text"
                                                 value={activeLangTab === 'EN' ? formData.title : (formData.titleAm || '')}
                                                 onChange={(e) => setFormData({ ...formData, [activeLangTab === 'EN' ? 'title' : 'titleAm']: e.target.value })}
-                                                className={`w-full bg-white border border-gray-100 rounded-2xl px-8 py-5 text-base font-black text-[#0a0a0a] focus:ring-2 focus:ring-[#003366]/10 focus:border-[#003366] transition-all outline-none shadow-sm ${activeLangTab === 'AM' ? 'Amharic-font' : ''}`}
+                                                className={`w-full bg-white border border-gray-100 rounded-2xl px-8 py-5 text-base font-bold text-[#0a0a0a] focus:ring-2 focus:ring-[#003366]/10 focus:border-[#003366] transition-all outline-none shadow-sm ${activeLangTab === 'AM' ? 'Amharic-font' : ''}`}
                                                 placeholder="e.g. Chemical Engineering Audit"
                                             />
                                         </div>
                                         <div className="space-y-4">
-                                            <label className="text-[10px] font-black text-gray-400 tracking-[0.4em] uppercase ml-1 italic font-technical">Operational_Tag</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1 italic font-technical">Operational_Tag</label>
                                             <div className="relative">
                                                 <select
                                                     value={formData.tag}
                                                     onChange={(e) => setFormData({ ...formData, tag: e.target.value })}
-                                                    className="w-full bg-white border border-gray-100 rounded-2xl px-8 py-5 text-sm font-black text-[#0a0a0a] focus:ring-2 focus:ring-[#003366]/10 focus:border-[#003366] transition-all appearance-none outline-none shadow-sm uppercase tracking-widest italic"
+                                                    className="w-full bg-white border border-gray-100 rounded-2xl px-8 py-5 text-sm font-bold text-[#0a0a0a] focus:ring-2 focus:ring-[#003366]/10 focus:border-[#003366] transition-all appearance-none outline-none shadow-sm italic"
                                                 >
                                                     {['R&D', 'Technical', 'Capacity', 'Support'].map(t => (
                                                         <option key={t} value={t}>{t}_PROTO</option>
@@ -362,18 +362,18 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     </div>
 
                                     <div className="space-y-4">
-                                        <label className="text-[10px] font-black text-gray-400 tracking-[0.4em] uppercase ml-1 italic font-technical">System_Classification</label>
+                                        <label className="text-xs font-bold text-gray-400 ml-1 italic font-technical">System_Classification</label>
                                         <input
                                             type="text"
                                             value={formData.category}
                                             onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                                            className="w-full bg-white border border-gray-100 rounded-2xl px-8 py-5 text-sm font-black text-[#003366] focus:ring-2 focus:ring-[#003366]/10 focus:border-[#003366] transition-all uppercase tracking-[0.3em] outline-none shadow-sm font-technical"
+                                            className="w-full bg-white border border-gray-100 rounded-2xl px-8 py-5 text-sm font-bold text-[#003366] focus:ring-2 focus:ring-[#003366]/10 focus:border-[#003366] transition-all outline-none shadow-sm font-technical"
                                             placeholder="LEVEL_ALPHA_CORE"
                                         />
                                     </div>
 
                                     <div className="space-y-4">
-                                        <label className="text-[10px] font-black text-gray-400 tracking-[0.4em] uppercase ml-1 italic font-technical">Abstract_Brief</label>
+                                        <label className="text-xs font-bold text-gray-400 ml-1 italic font-technical">Abstract_Brief</label>
                                         <textarea
                                             rows={2}
                                             value={activeLangTab === 'EN' ? formData.description : (formData.descriptionAm || '')}
@@ -384,7 +384,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     </div>
 
                                     <div className="space-y-4">
-                                        <label className="text-[10px] font-black text-gray-400 tracking-[0.4em] uppercase ml-1 italic font-technical">Technical_Matrix_Intel</label>
+                                        <label className="text-xs font-bold text-gray-400 ml-1 italic font-technical">Technical_Matrix_Intel</label>
                                         <textarea
                                             rows={6}
                                             value={activeLangTab === 'EN' ? formData.details : (formData.detailsAm || '')}
@@ -399,7 +399,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             <div className="h-8 w-8 bg-gray-50 rounded-lg flex items-center justify-center text-[#c5a059]">
                                                 <Activity className="h-4 w-4" />
                                             </div>
-                                            <span className="font-technical text-[10px] font-black uppercase text-gray-400 tracking-widest">Visual_Asset_Deployment</span>
+                                            <span className="font-technical text-xs font-bold text-gray-400">Visual_Asset_Deployment</span>
                                         </div>
                                         <ImageUploader
                                             label="Service Image"
@@ -411,7 +411,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     <div className="pt-10 flex justify-end sticky bottom-0 bg-gray-50/50 backdrop-blur-xl -mx-16 px-16 pb-8 border-t border-gray-100">
                                         <button
                                             onClick={handleSaveItem}
-                                            className="bg-[#0a0a0a] text-white font-black text-[11px] tracking-[0.5em] px-16 py-6 rounded-2xl shadow-2xl hover:bg-[#c5a059] hover:text-[#0a0a0a] transition-all flex items-center uppercase group btn-haptic"
+                                            className="bg-[#0a0a0a] text-white font-bold text-xs px-16 py-6 rounded-2xl shadow-2xl hover:bg-[#c5a059] hover:text-[#0a0a0a] transition-all flex items-center group btn-haptic"
                                         >
                                             <Save className="h-5 w-5 mr-4 group-hover:scale-125 transition-transform" /> {editingItem ? 'COMMIT_CHANGES' : 'REGISTER_CAPABILITY'}
                                         </button>
@@ -439,20 +439,20 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             <div className="h-24 w-24 bg-red-50 text-red-500 rounded-3xl flex items-center justify-center mx-auto mb-10 shadow-inner group">
                                 <Trash2 className="h-10 w-10 group-hover:shake" />
                             </div>
-                            <h3 className="text-3xl font-black text-[#0a0a0a] uppercase tracking-tighter mb-6 italic leading-none">Terminate Service</h3>
-                            <p className="text-gray-400 text-[11px] font-bold leading-relaxed mb-12 uppercase tracking-[0.2em] px-6 italic">
+                            <h3 className="text-3xl font-bold text-[#0a0a0a] tracking-tight mb-6 italic leading-none">Terminate Service</h3>
+                            <p className="text-gray-400 text-xs font-bold leading-relaxed mb-12 px-6 italic">
                                 This action will permanently decommission this institutional asset. Confirm termination sequence.
                             </p>
                             <div className="flex flex-col gap-4">
                                 <button
                                     onClick={() => handleDelete(isDeleting)}
-                                    className="w-full py-6 bg-red-600 text-white rounded-2xl font-black text-[11px] tracking-[0.4em] uppercase transition-all hover:bg-red-700 shadow-2xl shadow-red-600/30 btn-haptic"
+                                    className="w-full py-6 bg-red-600 text-white rounded-2xl font-bold text-xs transition-all hover:bg-red-700 shadow-2xl shadow-red-600/30 btn-haptic"
                                 >
                                     TERMINATE
                                 </button>
                                 <button
                                     onClick={() => setIsDeleting(null)}
-                                    className="w-full py-6 bg-gray-50 text-gray-400 rounded-2xl font-black text-[11px] tracking-[0.4em] uppercase transition-all hover:bg-gray-100 font-technical italic"
+                                    className="w-full py-6 bg-gray-50 text-gray-400 rounded-2xl font-bold text-xs transition-all hover:bg-gray-100 font-technical italic"
                                 >
                                     ABORT
                                 </button>

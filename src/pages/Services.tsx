@@ -68,14 +68,14 @@ const Services = () => {
                             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                         >
                             <div className="badge-green mb-10">
-                                <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font text-xs')}>
+                                <span className={cn('font-mono text-xs', isAmharic && 'Amharic-font text-xs')}>
                                     {isAmharic ? 'የአገልግሎት ማዕቀፍ' : 'Technical Service Overview'}
                                 </span>
                             </div>
 
                             <h1 className={cn(
-                                "font-black text-slate-900 leading-tight mb-10",
-                                isAmharic ? "Amharic-font text-4xl md:text-6xl lg:text-7xl leading-[1.2]" : "text-6xl md:text-8xl lg:text-9xl tracking-tighter"
+                                "font-bold text-slate-900 leading-tight mb-10",
+                                isAmharic ? "Amharic-font text-4xl md:text-6xl lg:text-7xl leading-[1.2]" : "text-6xl md:text-8xl lg:text-9xl tracking-tight"
                             )}>
                                 {isReady ? (pickLang(isAmharic, content.header.titleAm, content.header.title)) : "Institutional Services"}
                             </h1>
@@ -90,7 +90,7 @@ const Services = () => {
                             <motion.button
                                 whileHover={{ scale: 1.05, y: -4 }}
                                 whileTap={{ scale: 0.95 }}
-                                className="btn-primary text-[13px] font-semibold px-12 py-5"
+                                className="btn-primary text-sm font-semibold px-12 py-5"
                                 onClick={() => document.getElementById('matrix')?.scrollIntoView({ behavior: 'smooth' })}
                             >
                                 {isAmharic ? "አገልግሎቶችን ያስሱ" : "Explore Matrix"}
@@ -116,13 +116,13 @@ const Services = () => {
                                     )}>
                                         {stat.icon}
                                     </div>
-                                    <div className={cn("font-mono text-xs text-slate-500 uppercase tracking-[0.3em] mb-4 font-black", isAmharic && "Amharic-font")}>
+                                    <div className={cn("font-mono text-xs text-slate-500 mb-4 font-bold", isAmharic && "Amharic-font")}>
                                         {stat.label}
                                     </div>
-                                    <div className="text-2xl font-black text-slate-900 tracking-tight mb-1 uppercase">
+                                    <div className="text-2xl font-bold text-slate-900 tracking-tight mb-1">
                                         {stat.val}
                                     </div>
-                                    <div className="text-xs font-bold text-emerald-700 tracking-widest uppercase">
+                                    <div className="text-xs font-bold text-emerald-700">
                                         {stat.sub}
                                     </div>
                                 </motion.div>
@@ -137,12 +137,12 @@ const Services = () => {
                 <div className="compact-container relative z-10">
                     <header className="mb-24 text-center max-w-2xl mx-auto">
                         <div className="badge-green mx-auto mb-6">
-                            <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font text-xs')}>
+                            <span className={cn('font-mono text-xs', isAmharic && 'Amharic-font text-xs')}>
                                 {isAmharic ? "አገልግሎቶች" : "Our Services"}
                             </span>
                         </div>
                          <h2 className={cn(
-                            "font-black text-slate-900 leading-tight mb-6",
+                            "font-bold text-slate-900 leading-tight mb-6",
                             isAmharic ? "Amharic-font text-4xl md:text-5xl leading-[1.2]" : "text-4xl md:text-5xl lg:text-6xl tracking-tight"
                         )}>
                             {isAmharic ? "ተቋማዊ የአገልግሎት ማውጫ" : "Institutional Service Portfolio"}
@@ -181,7 +181,7 @@ const Services = () => {
                                     </div>
                                     <div className="absolute bottom-6 left-6 z-20">
                                         <span className={cn(
-                                            "inline-block px-4 py-1.5 rounded-xl bg-emerald-700 text-white font-mono text-xs uppercase tracking-widest font-bold shadow-lg",
+                                            "inline-block px-4 py-1.5 rounded-xl bg-emerald-700 text-white font-mono text-xs font-bold shadow-lg",
                                             isAmharic && "Amharic-font"
                                         )}>
                                             {service.category}
@@ -197,21 +197,21 @@ const Services = () => {
                                     </div>
 
                                     <h3 className={cn(
-                                        "font-black text-slate-900 leading-tight group-hover:text-emerald-700 transition-colors mb-6",
+                                        "font-bold text-slate-900 leading-tight group-hover:text-emerald-700 transition-colors mb-6",
                                         isAmharic ? "Amharic-font text-2xl" : "text-3xl tracking-tight"
                                     )}>
                                         {pickLang(isAmharic, service.titleAm, service.title)}
                                     </h3>
 
                                     <p className={cn(
-                                        "text-[15px] text-slate-500 font-medium leading-relaxed mb-8 line-clamp-3",
+                                        "text-base text-slate-500 font-medium leading-relaxed mb-8 line-clamp-3",
                                         isAmharic && "Amharic-font text-lg leading-relaxed"
                                     )}>
                                         {pickLang(isAmharic, service.descriptionAm, service.description)}
                                     </p>
 
                                     <div className="mt-auto pt-6 border-t border-slate-50 flex items-center justify-between">
-                                        <span className={cn("font-mono text-xs text-emerald-700 font-black uppercase tracking-widest", isAmharic && "Amharic-font")}>
+                                        <span className={cn("font-mono text-xs text-emerald-700 font-bold", isAmharic && "Amharic-font")}>
                                             {service.tag}
                                         </span>
                                     </div>
@@ -239,14 +239,14 @@ const Services = () => {
                             <div className="lg:w-1/2 p-12 md:p-20 flex flex-col justify-center bg-white">
                                 <div className="badge-green mb-10 w-fit">
                                     <ShieldCheck className="h-4 w-4 text-emerald-700" />
-                                    <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font text-xs')}>
+                                    <span className={cn('font-mono text-xs', isAmharic && 'Amharic-font text-xs')}>
                                         {isAmharic ? 'የጥያቄ ፕሮቶኮል' : 'Technical Inquiry'}
                                     </span>
                                 </div>
 
                                 <h2 className={cn(
-                                    "font-black text-slate-900 leading-[0.9] mb-10",
-                                    isAmharic ? "Amharic-font text-4xl md:text-6xl" : "text-5xl md:text-7xl lg:text-8xl tracking-tighter"
+                                    "font-bold text-slate-900 leading-[0.9] mb-10",
+                                    isAmharic ? "Amharic-font text-4xl md:text-6xl" : "text-5xl md:text-7xl lg:text-8xl tracking-tight"
                                 )}>
                                     {isAmharic ? "የቴክኒክ ጥያቄ" : "Technical Inquiry"} <br /><span className="text-emerald-700">{isAmharic ? "ያቅርቡ" : "Submission"}</span>
                                 </h2>
@@ -259,7 +259,7 @@ const Services = () => {
                                         <div className="h-12 w-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-700 border border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-md">
                                             <Shield className="h-5 w-5" />
                                         </div>
-                                        <span className={cn("font-mono text-xs text-slate-800 font-black uppercase tracking-widest", isAmharic && "Amharic-font")}>
+                                        <span className={cn("font-mono text-xs text-slate-800 font-bold", isAmharic && "Amharic-font")}>
                                             {isAmharic ? 'ደህንነቱ የተጠበቀ' : 'SECURE CHANNEL'}
                                         </span>
                                     </div>
@@ -267,7 +267,7 @@ const Services = () => {
                                         <div className="h-12 w-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-700 border border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-md">
                                             <Database className="h-5 w-5" />
                                         </div>
-                                        <span className={cn("font-mono text-xs text-slate-800 font-black uppercase tracking-widest", isAmharic && "Amharic-font")}>
+                                        <span className={cn("font-mono text-xs text-slate-800 font-bold", isAmharic && "Amharic-font")}>
                                             {isAmharic ? 'መረጃ ጥበቃ' : 'DATA PROTECTION'}
                                         </span>
                                     </div>

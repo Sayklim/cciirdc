@@ -62,26 +62,26 @@ const Footer = () => {
                             </div>
                             <div>
                                 <h2 className={cn(
-                                    'text-white font-black text-xl leading-tight',
+                                    'text-white font-bold text-xl leading-tight',
                                     isAmharic ? 'Amharic-font text-lg' : 'tracking-tight'
                                 )}>
                                 {isAmharic ? (content?.companyNameAm || 'የኬሚካል እና ኮንስትራክሽን ግብዓቶች') : (content?.companyName || 'CCIIRDC')}
                             </h2>
                             <p className={cn(
                                 'text-emerald-400 text-xs mt-1 font-semibold',
-                                isAmharic ? 'Amharic-font text-[13px] leading-[1.3]' : 'uppercase tracking-widest'
+                                isAmharic ? 'Amharic-font text-sm leading-[1.3]' : ' '
                             )}>
                                 {isAmharic ? (content?.taglineAm || 'ኢንዱስትሪ ምርምርና ልማት ማዕከል') : (content?.tagline || 'Research & Development Center')}
                             </p>
-                                <p className="text-xs text-white/30 mt-0.5 uppercase tracking-widest font-mono">
+                                <p className="text-xs text-white/30 mt-0.5 font-mono">
                                     {isAmharic ? (content?.parentOrgAm || 'የኢንዱስትሪ ሚኒስቴር') : (content?.parentOrg || 'Ministry of Industry')} • {isAmharic ? (content?.countryAm || 'ኢትዮጵያ') : (content?.country || 'Ethiopia')}
                                 </p>
                             </div>
                         </div>
 
                         <p className={cn(
-                            'text-slate-300 text-[15px] leading-relaxed border-l-2 border-emerald-700/50 pl-5',
-                            isAmharic && 'Amharic-font text-[16px] leading-[1.65]'
+                            'text-slate-300 text-base leading-relaxed border-l-2 border-emerald-700/50 pl-5',
+                            isAmharic && 'Amharic-font text-base leading-[1.65]'
                         )}>
                             {description}
                         </p>
@@ -93,7 +93,7 @@ const Footer = () => {
                                     key={i}
                                     className={cn(
                                         'px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/50 text-xs',
-                                        isAmharic ? 'Amharic-font text-[12px]' : 'font-mono uppercase tracking-wide'
+                                        isAmharic ? 'Amharic-font text-xs' : 'font-mono'
                                     )}
                                 >
                                     {isAmharic ? p.am : p.en}
@@ -106,8 +106,8 @@ const Footer = () => {
                     <div className="lg:col-span-4 grid grid-cols-2 gap-8 lg:gap-12">
                         <div>
                             <h3 className={cn(
-                                'text-[12px] text-emerald-400 uppercase tracking-[0.15em] font-bold mb-8 font-mono',
-                                isAmharic && 'Amharic-font text-[14px] tracking-normal leading-[1.4]'
+                                'text-xs text-emerald-400 font-bold mb-8 font-mono',
+                                isAmharic && 'Amharic-font text-sm tracking-normal leading-[1.4]'
                             )}>
                                 {isAmharic ? 'ማህበራዊ ሚዲያ' : 'Social Media'}
                             </h3>
@@ -119,7 +119,7 @@ const Footer = () => {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className={cn(
-                                                'group flex items-center gap-3 text-slate-400 hover:text-white transition-colors text-[14px] font-medium',
+                                                'group flex items-center gap-3 text-slate-400 hover:text-white transition-colors text-sm font-medium',
                                                 isAmharic && 'Amharic-font'
                                             )}
                                         >
@@ -134,8 +134,8 @@ const Footer = () => {
                         </div>
                         <div>
                             <h3 className={cn(
-                                'text-[12px] text-amber-400 uppercase tracking-[0.15em] font-bold mb-8 font-mono',
-                                isAmharic && 'Amharic-font text-[14px] tracking-normal leading-[1.4]'
+                                'text-xs text-amber-400 font-bold mb-8 font-mono',
+                                isAmharic && 'Amharic-font text-sm tracking-normal leading-[1.4]'
                             )}>
                                 {content ? (pickLang(isAmharic, content.externalLinksHeadAm, content.externalLinksHead)) : (isAmharic ? 'ውጫዊ አገናኞች' : 'External Links')}
                             </h3>
@@ -147,7 +147,7 @@ const Footer = () => {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className={cn(
-                                                'group flex items-center gap-3 text-slate-400 hover:text-white transition-colors text-[14px] font-medium',
+                                                'group flex items-center gap-3 text-slate-400 hover:text-white transition-colors text-sm font-medium',
                                                 isAmharic && 'Amharic-font'
                                             )}
                                         >
@@ -165,8 +165,8 @@ const Footer = () => {
                     {/* ── Contact ── */}
                     <div className="lg:col-span-4">
                         <h3 className={cn(
-                            'text-[12px] text-teal-400 uppercase tracking-[0.15em] font-bold mb-8 font-mono',
-                            isAmharic && 'Amharic-font text-[14px] tracking-normal leading-[1.4]'
+                            'text-xs text-teal-400 font-bold mb-8 font-mono',
+                            isAmharic && 'Amharic-font text-sm tracking-normal leading-[1.4]'
                         )}>
                             {t('footer.contact_head')}
                         </h3>
@@ -176,8 +176,8 @@ const Footer = () => {
                                     <MapPin className="h-4 w-4 text-emerald-400" />
                                 </div>
                                 <div>
-                                    <p className={cn('text-white text-[14px] font-semibold', isAmharic && 'Amharic-font text-[15px]')}>{locationText}</p>
-                                    <p className="text-slate-400 text-xs mt-1 uppercase tracking-widest font-semibold">{locationSub}</p>
+                                    <p className={cn('text-white text-sm font-semibold', isAmharic && 'Amharic-font text-base')}>{locationText}</p>
+                                    <p className="text-slate-400 text-xs mt-1 font-semibold">{locationSub}</p>
                                 </div>
                             </div>
 
@@ -185,14 +185,14 @@ const Footer = () => {
                                 <div className="h-9 w-9 rounded-xl bg-emerald-900/40 border border-emerald-800/50 flex items-center justify-center shrink-0 group-hover:border-emerald-600/60 transition-colors">
                                     <Phone className="h-4 w-4 text-emerald-400" />
                                 </div>
-                                <span className="text-white text-[14px] font-medium tabular-nums group-hover:text-emerald-300 transition-colors">{phone}</span>
+                                <span className="text-white text-sm font-medium tabular-nums group-hover:text-emerald-300 transition-colors">{phone}</span>
                             </a>
 
                             <a href={`mailto:${email}`} className="flex items-center gap-4 group">
                                 <div className="h-9 w-9 rounded-xl bg-emerald-900/40 border border-emerald-800/50 flex items-center justify-center shrink-0 group-hover:border-emerald-600/60 transition-colors">
                                     <Mail className="h-4 w-4 text-emerald-400" />
                                 </div>
-                                <span className="text-white text-[14px] font-medium group-hover:text-emerald-300 transition-colors">{email}</span>
+                                <span className="text-white text-sm font-medium group-hover:text-emerald-300 transition-colors">{email}</span>
                             </a>
                         </div>
                     </div>
@@ -204,14 +204,14 @@ const Footer = () => {
                 {/* Bottom bar */}
                 <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                     <p className={cn(
-                        'text-slate-500 text-[13px] text-center md:text-left',
+                        'text-slate-500 text-sm text-center md:text-left',
                         isAmharic && 'Amharic-font'
                     )}>
                         &copy; {new Date().getFullYear()}{' '}
                         {isAmharic ? 'የኬሚካል እና ኮንስትራክሽን ግብዓቶች ኢንዱስትሪ ምርምርና ልማት ማዕከል' : 'CCIIRDC'}.{' '}
                         {rights}
                     </p>
-                    <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-slate-600">
+                    <div className="flex items-center gap-2 text-xs font-mono text-slate-600">
                         <span>developed by</span>
                         <a 
                             href="https://www.linkedin.com/in/milkyas-yosef-59343311b/" 

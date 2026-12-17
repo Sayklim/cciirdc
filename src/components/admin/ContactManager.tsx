@@ -64,8 +64,8 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             {/* Control Header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 bg-white p-10 rounded-3xl border border-gray-100 shadow-xl relative overflow-hidden">
                                 <div className="relative z-10">
-                    <h2 className="text-3xl font-black text-[#111111] tracking-tighter uppercase mb-2">Contact Page Editor</h2>
-                    <p className="text-[10px] font-bold text-gray-400 tracking-[0.3em] flex items-center uppercase">
+                    <h2 className="text-3xl font-bold text-[#111111] tracking-tight mb-2">Contact Page Editor</h2>
+                    <p className="text-xs font-bold text-gray-400 flex items-center">
                         <Activity className="h-3 w-3 mr-2 text-blue-600" /> Content Editor
                     </p>
                 </div>
@@ -73,13 +73,13 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                     <div className="flex bg-gray-50 p-1.5 rounded-2xl border border-gray-100 shadow-inner">
                         <button
                             onClick={() => setActiveLang('EN')}
-                            className={`px-6 py-2.5 rounded-xl text-[10px] font-black transition-all uppercase ${activeLang === 'EN' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}
+                            className={`px-6 py-2.5 rounded-xl text-xs font-bold transition-all  ${activeLang === 'EN' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}
                         >
                             EN
                         </button>
                         <button
                             onClick={() => setActiveLang('AM')}
-                            className={`px-6 py-2.5 rounded-xl text-[10px] font-black transition-all uppercase ${activeLang === 'AM' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}
+                            className={`px-6 py-2.5 rounded-xl text-xs font-bold transition-all  ${activeLang === 'AM' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}
                         >
                             AM
                         </button>
@@ -88,7 +88,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         <button
                             onClick={handleSave}
                             disabled={isSaving}
-                            className="bg-[#111111] hover:bg-blue-600 text-white px-8 py-4 rounded-2xl font-black text-[11px] tracking-widest flex items-center shadow-xl transition-all uppercase group"
+                            className="bg-[#111111] hover:bg-blue-600 text-white px-8 py-4 rounded-2xl font-bold text-xs flex items-center shadow-xl transition-all group"
                         >
                             {isSaving ? (
                                 <div className="h-4 w-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-3"></div>
@@ -98,7 +98,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             {isSaving ? 'Saving...' : 'Save Changes'}
                         </button>
                     ) : (
-                        <div className="flex items-center bg-gray-50 text-gray-400 px-8 py-4 rounded-2xl border border-gray-100 font-black text-[10px] tracking-[0.2em] uppercase">
+                        <div className="flex items-center bg-gray-50 text-gray-400 px-8 py-4 rounded-2xl border border-gray-100 font-bold text-xs">
                             <Shield className="h-4 w-4 mr-3 opacity-50" /> Read-Only
                         </div>
                     )}
@@ -121,7 +121,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             {tab.icon}
                         </div>
                         <div className="text-left">
-                            <h3 className={`text-[11px] font-black uppercase tracking-[0.3em] ${activeSection === tab.id ? 'text-[#111111]' : 'text-gray-400'}`}>{tab.label}</h3>
+                            <h3 className={`text-xs font-bold   ${activeSection === tab.id ? 'text-[#111111]' : 'text-gray-400'}`}>{tab.label}</h3>
                             <div className={`h-1 w-8 rounded-full mt-3 transition-all ${activeSection === tab.id ? 'bg-blue-600' : 'bg-transparent'}`}></div>
                         </div>
                     </button>
@@ -140,16 +140,16 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                     {activeSection === 'header' && (
                         <div className="space-y-8">
                             <div className="space-y-6">
-                                <label className="text-[11px] font-black text-gray-400 tracking-[0.4em] uppercase ml-1">Page Title</label>
+                                <label className="text-xs font-bold text-gray-400 ml-1">Page Title</label>
                                 <input
                                     type="text"
                                     value={isAmharic ? content.header.titleAm : content.header.title}
                                     onChange={(e) => updateField('header', isAmharic ? 'titleAm' : 'title', e.target.value)}
-                                    className={`w-full bg-gray-50 border border-gray-100 rounded-2xl p-8 text-3xl font-black text-[#111111] leading-none focus:ring-1 focus:ring-blue-600/30 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
+                                    className={`w-full bg-gray-50 border border-gray-100 rounded-2xl p-8 text-3xl font-bold text-[#111111] leading-none focus:ring-1 focus:ring-blue-600/30 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                 />
                             </div>
                             <div className="space-y-6">
-                                <label className="text-[11px] font-black text-gray-400 tracking-[0.4em] uppercase ml-1">Subtitle</label>
+                                <label className="text-xs font-bold text-gray-400 ml-1">Subtitle</label>
                                 <textarea
                                     rows={4}
                                     value={isAmharic ? content.header.subtitleAm : content.header.subtitle}
@@ -168,14 +168,14 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         <div className="h-10 w-10 bg-white rounded-xl flex items-center justify-center shadow-sm border border-gray-100 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all">
                                             <MapPin className="h-5 w-5" />
                                         </div>
-                                        <h3 className="text-[11px] font-black uppercase text-[#111111] tracking-[0.3em]">Office</h3>
+                                        <h3 className="text-xs font-bold text-[#111111]">Office</h3>
                                     </div>
                                     <input
                                         type="text"
                                         placeholder="Label"
                                         value={isAmharic ? content.details.hq.titleAm : content.details.hq.title}
                                         onChange={(e) => updateNestedField('details', 'hq', isAmharic ? 'titleAm' : 'title', e.target.value)}
-                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-[10px] font-black text-gray-400 uppercase tracking-widest focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-gray-400   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                     />
                                     <input
                                         type="text"
@@ -191,13 +191,13 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         <div className="h-10 w-10 bg-white rounded-xl flex items-center justify-center shadow-sm border border-gray-100 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-all">
                                             <Phone className="h-5 w-5" />
                                         </div>
-                                        <h3 className="text-[11px] font-black uppercase text-[#111111] tracking-[0.3em]">Phone</h3>
+                                        <h3 className="text-xs font-bold text-[#111111]">Phone</h3>
                                     </div>
                                     <input
                                         type="text"
                                         value={isAmharic ? content.details.hotline.titleAm : content.details.hotline.title}
                                         onChange={(e) => updateNestedField('details', 'hotline', isAmharic ? 'titleAm' : 'title', e.target.value)}
-                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-[10px] font-black text-gray-400 uppercase tracking-widest focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-gray-400   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                     />
                                     <input
                                         type="text"
@@ -212,13 +212,13 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         <div className="h-10 w-10 bg-white rounded-xl flex items-center justify-center shadow-sm border border-gray-100 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all">
                                             <Mail className="h-5 w-5" />
                                         </div>
-                                        <h3 className="text-[11px] font-black uppercase text-[#111111] tracking-[0.3em]">Email</h3>
+                                        <h3 className="text-xs font-bold text-[#111111]">Email</h3>
                                     </div>
                                     <input
                                         type="text"
                                         value={isAmharic ? content.details.email.titleAm : content.details.email.title}
                                         onChange={(e) => updateNestedField('details', 'email', isAmharic ? 'titleAm' : 'title', e.target.value)}
-                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-[10px] font-black text-gray-400 uppercase tracking-widest focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-gray-400   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                     />
                                     <input
                                         type="text"
@@ -233,13 +233,13 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         <div className="h-10 w-10 bg-white rounded-xl flex items-center justify-center shadow-sm border border-gray-100 text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-all">
                                             <Globe className="h-5 w-5" />
                                         </div>
-                                        <h3 className="text-[11px] font-black uppercase text-[#111111] tracking-[0.3em]">Website</h3>
+                                        <h3 className="text-xs font-bold text-[#111111]">Website</h3>
                                     </div>
                                     <input
                                         type="text"
                                         value={isAmharic ? content.details.digital.titleAm : content.details.digital.title}
                                         onChange={(e) => updateNestedField('details', 'digital', isAmharic ? 'titleAm' : 'title', e.target.value)}
-                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-[10px] font-black text-gray-400 uppercase tracking-widest focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-gray-400   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                     />
                                     <input
                                         type="text"
@@ -256,20 +256,20 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 <div className="relative z-10 space-y-10">
                                     <div className="flex items-center space-x-4">
                                         <div className="h-1 w-10 bg-blue-600"></div>
-                                        <h3 className="text-xs font-black uppercase tracking-[0.5em] text-blue-500">Call-to-Action Banner</h3>
+                                        <h3 className="text-xs font-bold text-blue-500">Call-to-Action Banner</h3>
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                                         <div className="space-y-4">
-                                            <label className="text-[10px] font-black text-white/30 tracking-[0.3em] uppercase ml-1">Heading</label>
+                                            <label className="text-xs font-bold text-white/30 ml-1">Heading</label>
                                             <input
                                                 type="text"
                                                 value={isAmharic ? content.directAccess.titleAm : content.directAccess.title}
                                                 onChange={(e) => updateField('directAccess', isAmharic ? 'titleAm' : 'title', e.target.value)}
-                                                className={`w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-base font-black text-white focus:ring-1 focus:ring-blue-600/40 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
+                                                className={`w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-base font-bold text-white focus:ring-1 focus:ring-blue-600/40 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                             />
                                         </div>
                                         <div className="space-y-4">
-                                            <label className="text-[10px] font-black text-white/30 tracking-[0.3em] uppercase ml-1">Description</label>
+                                            <label className="text-xs font-bold text-white/30 ml-1">Description</label>
                                             <textarea
                                                 rows={2}
                                                 value={isAmharic ? content.directAccess.descAm : content.directAccess.desc}
@@ -279,12 +279,12 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         </div>
                                     </div>
                                     <div className="space-y-4">
-                                        <label className="text-[10px] font-black text-white/30 tracking-[0.3em] uppercase ml-1">Button Label</label>
+                                        <label className="text-xs font-bold text-white/30 ml-1">Button Label</label>
                                         <input
                                             type="text"
                                             value={isAmharic ? content.directAccess.ctaAm : content.directAccess.cta}
                                             onChange={(e) => updateField('directAccess', isAmharic ? 'ctaAm' : 'cta', e.target.value)}
-                                            className={`w-full max-w-sm bg-white text-[#111111] border-none rounded-xl px-6 py-4 text-[10px] font-black tracking-[0.3em] uppercase hover:bg-blue-600 hover:text-white transition-all ${isAmharic ? 'Amharic-font' : ''}`}
+                                            className={`w-full max-w-sm bg-white text-[#111111] border-none rounded-xl px-6 py-4 text-xs font-bold   hover:bg-blue-600 hover:text-white transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                         />
                                     </div>
                                 </div>
@@ -295,24 +295,24 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                     {activeSection === 'form' && (
                         <div className="space-y-8">
                             <div className="space-y-6">
-                                <label className="text-[11px] font-black text-gray-400 tracking-[0.4em] uppercase ml-1">Form Title</label>
+                                <label className="text-xs font-bold text-gray-400 ml-1">Form Title</label>
                                 <input
                                     type="text"
                                     value={isAmharic ? content.form.titleAm : content.form.title}
                                     onChange={(e) => updateField('form', isAmharic ? 'titleAm' : 'title', e.target.value)}
-                                    className={`w-full bg-gray-50 border border-gray-100 rounded-2xl px-8 py-6 text-2xl font-black text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
+                                    className={`w-full bg-gray-50 border border-gray-100 rounded-2xl px-8 py-6 text-2xl font-bold text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                 />
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                                 <div className="p-10 bg-gray-50/50 rounded-3xl border border-gray-100 space-y-8 relative overflow-hidden group hover:bg-white hover:shadow-2xl transition-all duration-500">
                                     <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600/[0.03] blur-3xl"></div>
-                                    <h3 className="text-[11px] font-black uppercase text-blue-600 tracking-[0.4em] flex items-center">
+                                    <h3 className="text-xs font-bold text-blue-600 flex items-center">
                                         <div className="h-1 w-6 bg-blue-600 mr-3"></div> Field Labels
                                     </h3>
                                     {Object.keys(content.form.labels).filter(k => !k.endsWith('Am')).map(labelKey => (
                                         <div key={labelKey} className="space-y-3">
-                                            <label className="text-[10px] font-black text-gray-400 tracking-[0.3em] uppercase ml-1">{labelKey}</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1">{labelKey}</label>
                                             <input
                                                 type="text"
                                                 value={(content.form.labels as Record<string, string>)[isAmharic ? `${labelKey}Am` : labelKey]}
@@ -325,12 +325,12 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                                 <div className="p-10 bg-gray-50/50 rounded-3xl border border-gray-100 space-y-8 relative overflow-hidden group hover:bg-white hover:shadow-2xl transition-all duration-500">
                                     <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-600/[0.03] blur-3xl"></div>
-                                    <h3 className="text-[11px] font-black uppercase text-indigo-600 tracking-[0.4em] flex items-center">
+                                    <h3 className="text-xs font-bold text-indigo-600 flex items-center">
                                         <div className="h-1 w-6 bg-indigo-600 mr-3"></div> Placeholders
                                     </h3>
                                     {Object.keys(content.form.placeholders).filter(k => !k.endsWith('Am')).map(pk => (
                                         <div key={pk} className="space-y-3">
-                                            <label className="text-[10px] font-black text-gray-400 tracking-[0.3em] uppercase ml-1">{pk}</label>
+                                            <label className="text-xs font-bold text-gray-400 ml-1">{pk}</label>
                                             <input
                                                 type="text"
                                                 value={(content.form.placeholders as Record<string, string>)[isAmharic ? `${pk}Am` : pk]}

@@ -52,7 +52,7 @@ const PartnerAlliance = ({ content }: { content: HomeContent | null }) => {
                             className="badge-green mb-5"
                         >
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                            <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font')}>
+                            <span className={cn('font-mono text-xs', isAmharic && 'Amharic-font')}>
                                 {isAmharic ? (content.alliancesTitleAm || 'የአጋርነት ትስስር') : (content.alliancesTitle || 'Alliance Network')}
                             </span>
                         </motion.div>
@@ -63,7 +63,7 @@ const PartnerAlliance = ({ content }: { content: HomeContent | null }) => {
                             viewport={{ once: true }}
                             transition={{ delay: 0.08 }}
                             className={cn(
-                                'font-black text-slate-900 leading-tight',
+                                'font-bold text-slate-900 leading-tight',
                                 isAmharic
                                     ? 'Amharic-font text-2xl md:text-3xl leading-[1.3]'
                                     : 'text-2xl md:text-3xl'
@@ -98,7 +98,7 @@ const PartnerAlliance = ({ content }: { content: HomeContent | null }) => {
                                     </div>
                                     <span className={cn(
                                         'text-xs font-bold text-slate-600 group-hover/item:text-slate-900 transition-colors text-center max-w-[88px] leading-tight',
-                                        isAmharic ? 'Amharic-font text-[13px] leading-[1.2]' : 'uppercase tracking-widest font-mono'
+                                        isAmharic ? 'Amharic-font text-sm leading-[1.2]' : 'font-mono'
                                     )}>
                                         {partner.name}
                                     </span>

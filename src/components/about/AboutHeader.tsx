@@ -36,11 +36,11 @@ const AboutHeader = ({ content }: { content: AboutContent['header'] | null }) =>
                             className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gray-50 border border-gray-100 mb-8"
                         >
                             <span className="h-2 w-2 bg-[#c5a059] rounded-full" />
-                            <span className="font-technical text-xs text-[#003366] uppercase tracking-[0.2em]">{isAmharic ? 'ስለ እኛ' : 'Institutional Overview'}</span>
+                            <span className="font-technical text-xs text-[#003366]">{isAmharic ? 'ስለ እኛ' : 'Institutional Overview'}</span>
                         </motion.div>
 
                         <h1 className={cn(
-                            "text-5xl md:text-7xl font-black text-[#0a0a0a] uppercase tracking-tighter leading-[0.85] mb-12",
+                            "text-5xl md:text-7xl font-bold text-[#0a0a0a] tracking-tight leading-[0.85] mb-12",
                             isAmharic && "Amharic-font"
                         )}>
                             {pickLang(isAmharic, content.titleAm, content.title)}
@@ -75,9 +75,9 @@ const AboutHeader = ({ content }: { content: AboutContent['header'] | null }) =>
                                 alt="Institutional Precision" 
                             />
                             <div className="absolute inset-x-0 bottom-0 p-12 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent">
-                                <div className="text-5xl font-black text-white italic tracking-tighter mb-2">{content.stats.value}</div>
+                                <div className="text-5xl font-bold text-white italic tracking-tight mb-2">{content.stats.value}</div>
                                 <div className={cn(
-                                    "font-technical text-xs text-[#c5a059] uppercase tracking-widest font-black",
+                                    "font-technical text-xs text-[#c5a059] font-bold",
                                     isAmharic && "Amharic-font"
                                 )}>
                                     {pickLang(isAmharic, content.stats.labelAm, content.stats.label)}

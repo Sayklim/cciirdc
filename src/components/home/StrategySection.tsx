@@ -85,13 +85,13 @@ const StrategySection = ({ content }: { content: HomeContent['strategy'] | undef
                             className="badge-green mb-8"
                         >
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                            <span className={cn('font-mono uppercase tracking-widest text-xs', isAmharic && 'Amharic-font text-xs')}>
+                            <span className={cn('font-mono text-xs', isAmharic && 'Amharic-font text-xs')}>
                                 {pickLang(isAmharic, content.missionDirectiveAm, content.missionDirective)}
                             </span>
                         </motion.div>
 
                         <h2 className={cn(
-                            'font-black text-slate-900 mb-6 leading-tight',
+                            'font-bold text-slate-900 mb-6 leading-tight',
                             isAmharic
                                 ? 'Amharic-font text-4xl md:text-5xl leading-[1.2]'
                                 : 'text-4xl md:text-5xl lg:text-6xl tracking-tight'
@@ -127,20 +127,20 @@ const StrategySection = ({ content }: { content: HomeContent['strategy'] | undef
                                             <Icon className={cn('h-5 w-5', card.iconColor)} />
                                         </div>
                                         <span className={cn(
-                                            'block text-xs font-mono uppercase tracking-widest text-slate-500 mb-2',
+                                            'block text-xs font-mono text-slate-500 mb-2',
                                             isAmharic && 'Amharic-font'
                                         )}>
                                             {isAmharic ? card.labelKey.am : card.labelKey.en}
                                         </span>
                                         <h3 className={cn(
-                                            'font-bold text-slate-900 text-[15px] mb-2',
-                                            isAmharic && 'Amharic-font text-[16px]'
+                                            'font-bold text-slate-900 text-base mb-2',
+                                            isAmharic && 'Amharic-font text-base'
                                         )}>
                                             {isAmharic ? card.titleKey.am : card.titleKey.en}
                                         </h3>
                                         <p className={cn(
-                                            'text-slate-600 text-[13px] leading-relaxed',
-                                            isAmharic && 'Amharic-font text-[14px] leading-[1.5]'
+                                            'text-slate-600 text-sm leading-relaxed',
+                                            isAmharic && 'Amharic-font text-sm leading-[1.5]'
                                         )}>
                                             {isAmharic ? card.descKey.am : card.descKey.en}
                                         </p>
@@ -153,7 +153,7 @@ const StrategySection = ({ content }: { content: HomeContent['strategy'] | undef
                             <motion.button
                                 whileHover={{ scale: 1.03, y: -2 }}
                                 whileTap={{ scale: 0.97 }}
-                                className="btn-primary text-[13px] font-semibold"
+                                className="btn-primary text-sm font-semibold"
                             >
                                 <span className={cn(isAmharic && 'Amharic-font')}>
                                     {pickLang(isAmharic, content.exploreRoadmapTextAm, content.exploreRoadmapText)}
@@ -185,12 +185,12 @@ const StrategySection = ({ content }: { content: HomeContent['strategy'] | undef
                             <div className="absolute bottom-0 inset-x-0 p-8">
                                 <div className="flex items-center justify-between mb-3">
                                     <span className={cn(
-                                        'text-white/80 text-[12px] font-semibold',
+                                        'text-white/80 text-xs font-semibold',
                                         isAmharic && 'Amharic-font'
                                     )}>
                                         {pickLang(isAmharic, content.phaseLabelAm, content.phaseLabel)}
                                     </span>
-                                    <span className="text-emerald-300 text-[12px] font-mono font-semibold">
+                                    <span className="text-emerald-300 text-xs font-mono font-semibold">
                                         {content.phaseProgress}% {isAmharic ? 'ተጠናቋል' : 'Complete'}
                                     </span>
                                 </div>
@@ -218,10 +218,10 @@ const StrategySection = ({ content }: { content: HomeContent['strategy'] | undef
                                     <Leaf className="h-6 w-6 text-white" />
                                 </div>
                                 <div>
-                                    <div className="text-3xl font-black text-slate-900 leading-none">2030</div>
+                                    <div className="text-3xl font-bold text-slate-900 leading-none">2030</div>
                                     <div className={cn(
                                         'text-xs text-emerald-600 mt-1 font-semibold',
-                                        isAmharic ? 'Amharic-font text-xs' : 'uppercase tracking-widest'
+                                        isAmharic ? 'Amharic-font text-xs' : ' '
                                     )}>
                                         {isAmharic ? 'ሀገራዊ ግብ' : 'National Goal'}
                                     </div>
