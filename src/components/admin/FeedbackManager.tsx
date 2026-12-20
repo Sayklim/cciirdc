@@ -133,7 +133,7 @@ const FeedbackManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         </div>
 
                                         {!readOnly && (
-                                            <button
+                                            <button aria-label="Delete"
                                                 onClick={() => handleDelete(f.id)}
                                                 disabled={isDeleting === f.id}
                                                 className="h-9 w-9 bg-red-50 text-red-600 rounded-xl flex items-center justify-center hover:bg-red-600 hover:text-white transition-all shadow-sm border border-red-100"

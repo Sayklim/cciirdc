@@ -58,10 +58,10 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
     );
 
     const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
-        <div className="space-y-2">
-            <label className="text-xs font-bold text-gray-400 ml-1">{label}</label>
+        <label className="block space-y-2">
+            <span className="text-xs font-bold text-gray-400 ml-1">{label}</span>
             {children}
-        </div>
+        </label>
     );
 
     const inputClass = (amharic = false) =>
@@ -120,7 +120,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                 {/* Brand & Description */}
                 <SectionCard title="Brand & Description" icon={<Globe className="h-4 w-4" />} delay={0}>
                     <Field label="Description">
-                        <textarea
+                        <textarea aria-label="Enter footer description..."
                             rows={4}
                             value={isAm ? content.descriptionAm : content.description}
                             onChange={(e) => handleChange(isAm ? 'descriptionAm' : 'description', e.target.value)}
@@ -129,7 +129,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         />
                     </Field>
                     <Field label="Copyright Text">
-                        <input
+                        <input aria-label="© 2026 CCIIRDC. All rights reserved."
                             type="text"
                             value={isAm ? content.rightsAm : content.rights}
                             onChange={(e) => handleChange(isAm ? 'rightsAm' : 'rights', e.target.value)}
@@ -191,7 +191,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                     <div className="space-y-4">
                         <Field label="Facebook">
                             <div className="relative">
-                                <input
+                                <input aria-label="https://facebook.com/..."
                                     type="text"
                                     value={content.facebook}
                                     onChange={(e) => handleChange('facebook', e.target.value)}
@@ -203,7 +203,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         </Field>
                         <Field label="X (Twitter)">
                             <div className="relative">
-                                <input
+                                <input aria-label="https://x.com/..."
                                     type="text"
                                     value={content.twitter}
                                     onChange={(e) => handleChange('twitter', e.target.value)}
@@ -215,7 +215,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         </Field>
                         <Field label="LinkedIn">
                             <div className="relative">
-                                <input
+                                <input aria-label="https://linkedin.com/..."
                                     type="text"
                                     value={content.linkedin}
                                     onChange={(e) => handleChange('linkedin', e.target.value)}
@@ -231,7 +231,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                 {/* External Links */}
                 <SectionCard title="External Links" icon={<Link className="h-4 w-4" />} delay={0.15}>
                     <Field label="Section Heading">
-                        <input
+                        <input aria-label="External Resources"
                             type="text"
                             value={isAm ? content.externalLinksHeadAm : content.externalLinksHead}
                             onChange={(e) => handleChange(isAm ? 'externalLinksHeadAm' : 'externalLinksHead', e.target.value)}
@@ -264,7 +264,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     <div className="flex-grow grid grid-cols-2 gap-3">
                                         <div>
                                             <p className="text-xs font-bold text-gray-400 mb-1.5 ml-1">Label ({activeLangTab})</p>
-                                            <input
+                                            <input aria-label="Label"
                                                 type="text"
                                                 value={isAm ? link.titleAm : link.title}
                                                 onChange={(e) => {
@@ -278,7 +278,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         </div>
                                         <div>
                                             <p className="text-xs font-bold text-gray-400 mb-1.5 ml-1">URL</p>
-                                            <input
+                                            <input aria-label="URL"
                                                 type="text"
                                                 value={link.url}
                                                 onChange={(e) => {
@@ -291,7 +291,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         </div>
                                     </div>
                                     {!readOnly && (
-                                        <button
+                                        <button aria-label="Delete"
                                             onClick={() => {
                                                 const newLinks = content.externalLinks.filter((_, i) => i !== index);
                                                 handleChange('externalLinks', newLinks);
@@ -317,7 +317,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                 <SectionCard title="Institutional Affiliation" icon={<Shield className="h-4 w-4" />} delay={0.2}>
                     <div className="grid grid-cols-2 gap-4">
                         <Field label="Parent Organization">
-                            <input
+                            <input aria-label="Ministry of Industry"
                                 type="text"
                                 value={isAm ? (content.parentOrgAm || '') : (content.parentOrg || '')}
                                 onChange={(e) => handleChange(isAm ? 'parentOrgAm' : 'parentOrg', e.target.value)}
@@ -326,7 +326,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             />
                         </Field>
                         <Field label="Country">
-                            <input
+                            <input aria-label="Ethiopia"
                                 type="text"
                                 value={isAm ? (content.countryAm || '') : (content.country || '')}
                                 onChange={(e) => handleChange(isAm ? 'countryAm' : 'country', e.target.value)}
@@ -356,7 +356,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             {(content.footerPillars || []).map((pillar, index) => (
                                 <div key={index} className="flex items-center gap-3 p-4 bg-gray-50 rounded-2xl border border-gray-100 group hover:bg-white hover:shadow-md transition-all">
                                     <div className="flex-grow grid grid-cols-2 gap-3">
-                                        <input
+                                        <input aria-label="EN Label"
                                             type="text"
                                             value={pillar.en}
                                             onChange={(e) => {
@@ -367,7 +367,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             className="w-full bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-xs font-semibold text-[#111111] outline-none"
                                             placeholder="EN Label"
                                         />
-                                        <input
+                                        <input aria-label="AM Label"
                                             type="text"
                                             value={pillar.am}
                                             onChange={(e) => {
@@ -379,7 +379,7 @@ const FooterManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             placeholder="AM Label"
                                         />
                                     </div>
-                                    <button
+                                    <button aria-label="Delete"
                                         onClick={() => {
                                             const newPillars = content.footerPillars.filter((_, i) => i !== index);
                                             handleChange('footerPillars', newPillars);

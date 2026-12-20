@@ -12,10 +12,10 @@ import ImageUpload from '../common/ImageUpload';
 const ICON_OPTIONS = ['Dna', 'Zap', 'Layers', 'Palette', 'Beaker', 'FlaskConical', 'Microscope', 'Factory', 'Cpu', 'BookOpen', 'Globe', 'TrendingUp'];
 
 const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
-    <div className="space-y-2">
-        <label className="text-xs font-bold text-gray-400">{label}</label>
+    <label className="block space-y-2">
+        <span className="text-xs font-bold text-gray-400">{label}</span>
         {children}
-    </div>
+    </label>
 );
 
 const inputCls = (am = false) =>
@@ -201,12 +201,12 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             </Field>
                             <div className="grid grid-cols-2 gap-6 p-6 bg-gray-50 rounded-2xl border border-gray-100">
                                 <Field label="Stat Value">
-                                    <input type="text" value={content.header.stats.value}
+                                    <input aria-label="e.g. 25+" type="text" value={content.header.stats.value}
                                         onChange={(e) => updateHeader('stats', { ...content.header.stats, value: e.target.value })}
                                         className={inputCls() + 'text-2xl font-bold'} placeholder="e.g. 25+" />
                                 </Field>
                                 <Field label="Stat Label">
-                                    <input type="text" value={am ? content.header.stats.labelAm : content.header.stats.label}
+                                    <input aria-label="e.g. Patents Filed" type="text" value={am ? content.header.stats.labelAm : content.header.stats.label}
                                         onChange={(e) => updateHeader('stats', { ...content.header.stats, [am ? 'labelAm' : 'label']: e.target.value })}
                                         className={inputCls(am)} placeholder="e.g. Patents Filed" />
                                 </Field>
@@ -272,7 +272,7 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     </Field>
                                 </div>
                                 <Field label="Focus Points (comma-separated)">
-                                    <input type="text"
+                                    <input aria-label="Point A, Point B, Point C..." type="text"
                                         value={am ? content.strategicPillar.pointsAm.join(', ') : content.strategicPillar.points.join(', ')}
                                         onChange={(e) => {
                                             const pts = e.target.value.split(',').map(p => p.trim());
@@ -309,7 +309,7 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             <div className="flex justify-between items-center">
                                                 <span className="text-xs font-bold text-gray-400">Area {i + 1}</span>
                                                 {!readOnly && (
-                                                    <button onClick={() => deleteSubsector(sub.id)}
+                                                    <button aria-label="Delete" onClick={() => deleteSubsector(sub.id)}
                                                         className="h-8 w-8 bg-white border border-gray-100 text-gray-300 hover:text-red-500 hover:border-red-200 rounded-xl flex items-center justify-center transition-all">
                                                         <Trash2 className="h-3.5 w-3.5" />
                                                     </button>
@@ -345,7 +345,7 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 <div className="grid grid-cols-1 gap-8">
                                     {(content.leaders || []).map((leader) => (
                                         <div key={leader.id} className="relative p-8 bg-gray-50 rounded-2xl border border-gray-100 group hover:bg-white hover:shadow-lg transition-all duration-300">
-                                            <button onClick={() => deleteLeader(leader.id)} className="absolute top-6 right-6 h-9 w-9 bg-white text-gray-300 hover:text-red-500 hover:border-red-200 rounded-xl flex items-center justify-center border border-gray-100 opacity-0 group-hover:opacity-100 transition-all"><Trash2 className="h-4 w-4" /></button>
+                                            <button aria-label="Delete" onClick={() => deleteLeader(leader.id)} className="absolute top-6 right-6 h-9 w-9 bg-white text-gray-300 hover:text-red-500 hover:border-red-200 rounded-xl flex items-center justify-center border border-gray-100 opacity-0 group-hover:opacity-100 transition-all"><Trash2 className="h-4 w-4" /></button>
                                             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                                                 <div className="lg:col-span-3 text-center space-y-4">
                                                     <img src={leader.image} className="w-28 h-28 rounded-2xl mx-auto shadow-xl border-4 border-white object-cover" alt="Leader" />

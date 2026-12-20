@@ -223,7 +223,7 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         <div className="grid grid-cols-1 gap-8">
                             <div className="space-y-4">
                                 <label className="text-xs font-bold text-gray-400 ml-1">Display Title</label>
-                                <input
+                                <input aria-label="Display Title"
                                     type="text"
                                     value={activeLangTab === 'EN' ? content.header.title : content.header.titleAm}
                                     onChange={(e) => handleHeaderUpdate(activeLangTab === 'EN' ? 'title' : 'titleAm', e.target.value)}
@@ -232,7 +232,7 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             </div>
                             <div className="space-y-4">
                                 <label className="text-xs font-bold text-gray-400 ml-1">Subtitle</label>
-                                <textarea
+                                <textarea aria-label="Subtitle"
                                     rows={4}
                                     value={activeLangTab === 'EN' ? content.header.subtitle : content.header.subtitleAm}
                                     onChange={(e) => handleHeaderUpdate(activeLangTab === 'EN' ? 'subtitle' : 'subtitleAm', e.target.value)}
@@ -257,14 +257,14 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     {(content.header.categories || []).map((cat) => (
                                         <div key={cat.id} className="flex items-center space-x-4 bg-gray-50/50 p-4 rounded-2xl border border-gray-100 group hover:bg-white hover:shadow-lg transition-all">
                                             <div className="flex-grow grid grid-cols-2 gap-2">
-                                                <input
+                                                <input aria-label="EN"
                                                     type="text"
                                                     value={cat.label}
                                                     onChange={(e) => updateCategory(cat.id, 'label', e.target.value)}
                                                     className="bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-xs font-bold text-[#111111] outline-none"
                                                     placeholder="EN"
                                                 />
-                                                <input
+                                                <input aria-label="AM"
                                                     type="text"
                                                     value={cat.labelAm}
                                                     onChange={(e) => updateCategory(cat.id, 'labelAm', e.target.value)}
@@ -272,7 +272,7 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                     placeholder="AM"
                                                 />
                                             </div>
-                                            <button
+                                            <button aria-label="Delete"
                                                 onClick={() => deleteCategory(cat.id)}
                                                 className="h-10 w-10 bg-white text-red-500 rounded-xl flex items-center justify-center hover:bg-red-50 transition-all border border-gray-100 shadow-sm"
                                             >

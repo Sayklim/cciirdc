@@ -207,7 +207,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         <div className="grid grid-cols-1 gap-10 relative z-10">
                             <div className="space-y-4">
                                 <label className="text-xs font-bold text-gray-400 ml-1">Display Title</label>
-                                <input
+                                <input aria-label="Display Title"
                                     type="text"
                                     value={activeLangTab === 'EN' ? content.header.title : content.header.titleAm}
                                     onChange={(e) => handleHeaderUpdate(activeLangTab === 'EN' ? 'title' : 'titleAm', e.target.value)}
@@ -216,7 +216,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             </div>
                             <div className="space-y-4">
                                 <label className="text-xs font-bold text-gray-400 ml-1">Executive Summary</label>
-                                <textarea
+                                <textarea aria-label="Executive Summary"
                                     rows={4}
                                     value={activeLangTab === 'EN' ? content.header.subtitle : content.header.subtitleAm}
                                     onChange={(e) => handleHeaderUpdate(activeLangTab === 'EN' ? 'subtitle' : 'subtitleAm', e.target.value)}

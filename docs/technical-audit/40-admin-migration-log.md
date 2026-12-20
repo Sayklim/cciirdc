@@ -17,3 +17,9 @@ A temporary local admin account `u4_check` was created in the LOCAL development 
 - Save in the edit dialogs does not validate required fields or show field errors (old behaviour kept).
 - Escape closes an edit dialog without a "discard changes?" question.
 - Not tested: mobile width of the dialogs, Amharic tab typing, saving edits to existing items, Resources/Services/Gallery/Users save flows (only open/cancel were exercised), the workflow panel inside the dialog for editors, axe in admin.
+
+## Part 2 (2026-12-20): remaining managers
+Scope decision: these screens are large forms with many one-off fields, so instead of rewriting their layout I gave every control an accessible name and kept the existing look.
+- **Home, About, Contact, Footer, Feedback (and the Page Header tabs of News, Resources, Services, Gallery):** shared `Field` wrappers now wrap their control in the `<label>`; controls that relied on a placeholder or on a nearby text now carry an `aria-label`; the Contact detail cards, the form-settings fields, the Home strategy cards, the Footer link rows and the phase slider were labelled by hand; icon-only buttons (delete, add, remove, edit) got names.
+- **Check (local browser, scripted):** for all eight managers, every tab/sub-section that could be opened by a non-destructive button was scanned: 0 form controls without an accessible name and 0 unnamed buttons (before: Home 7, Contact 15, Footer 16, Gallery 14 plus 6 buttons, others 2). Lint, typecheck, 76 frontend tests pass.
+- **Not done:** layout and styling of these screens are unchanged (old rounded/blue admin style, no Dialog for their inline editors); labels such as the `Field Labels` keys come from data key names, not translated text; Feedback Inbox had no inputs; "tabs tried" excludes buttons with names containing delete/remove/save/add, so those states were not scanned; no screen-reader test; the accessible names are English only.

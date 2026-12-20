@@ -141,7 +141,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         <div className="space-y-8">
                             <div className="space-y-6">
                                 <label className="text-xs font-bold text-gray-400 ml-1">Page Title</label>
-                                <input
+                                <input aria-label="Page Title"
                                     type="text"
                                     value={isAmharic ? content.header.titleAm : content.header.title}
                                     onChange={(e) => updateField('header', isAmharic ? 'titleAm' : 'title', e.target.value)}
@@ -150,7 +150,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             </div>
                             <div className="space-y-6">
                                 <label className="text-xs font-bold text-gray-400 ml-1">Subtitle</label>
-                                <textarea
+                                <textarea aria-label="Subtitle"
                                     rows={4}
                                     value={isAmharic ? content.header.subtitleAm : content.header.subtitle}
                                     onChange={(e) => updateField('header', isAmharic ? 'subtitleAm' : 'subtitle', e.target.value)}
@@ -170,14 +170,14 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         </div>
                                         <h3 className="text-xs font-bold text-[#111111]">Office</h3>
                                     </div>
-                                    <input
+                                    <input aria-label="Label"
                                         type="text"
                                         placeholder="Label"
                                         value={isAmharic ? content.details.hq.titleAm : content.details.hq.title}
                                         onChange={(e) => updateNestedField('details', 'hq', isAmharic ? 'titleAm' : 'title', e.target.value)}
                                         className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-gray-400   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                     />
-                                    <input
+                                    <input aria-label="Address"
                                         type="text"
                                         placeholder="Address"
                                         value={isAmharic ? content.details.hq.valueAm : content.details.hq.value}
@@ -193,13 +193,13 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         </div>
                                         <h3 className="text-xs font-bold text-[#111111]">Phone</h3>
                                     </div>
-                                    <input
+                                    <input aria-label="Phone title"
                                         type="text"
                                         value={isAmharic ? content.details.hotline.titleAm : content.details.hotline.title}
                                         onChange={(e) => updateNestedField('details', 'hotline', isAmharic ? 'titleAm' : 'title', e.target.value)}
                                         className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-gray-400   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                     />
-                                    <input
+                                    <input aria-label="Phone text"
                                         type="text"
                                         value={content.details.hotline.value}
                                         onChange={(e) => updateNestedField('details', 'hotline', 'value', e.target.value)}
@@ -214,13 +214,13 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         </div>
                                         <h3 className="text-xs font-bold text-[#111111]">Email</h3>
                                     </div>
-                                    <input
+                                    <input aria-label="Email title"
                                         type="text"
                                         value={isAmharic ? content.details.email.titleAm : content.details.email.title}
                                         onChange={(e) => updateNestedField('details', 'email', isAmharic ? 'titleAm' : 'title', e.target.value)}
                                         className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-gray-400   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                     />
-                                    <input
+                                    <input aria-label="Email text"
                                         type="text"
                                         value={content.details.email.value}
                                         onChange={(e) => updateNestedField('details', 'email', 'value', e.target.value)}
@@ -235,13 +235,13 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         </div>
                                         <h3 className="text-xs font-bold text-[#111111]">Website</h3>
                                     </div>
-                                    <input
+                                    <input aria-label="Website title"
                                         type="text"
                                         value={isAmharic ? content.details.digital.titleAm : content.details.digital.title}
                                         onChange={(e) => updateNestedField('details', 'digital', isAmharic ? 'titleAm' : 'title', e.target.value)}
                                         className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-gray-400   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                     />
-                                    <input
+                                    <input aria-label="Website text"
                                         type="text"
                                         value={content.details.digital.value}
                                         onChange={(e) => updateNestedField('details', 'digital', 'value', e.target.value)}
@@ -261,7 +261,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                                         <div className="space-y-4">
                                             <label className="text-xs font-bold text-white/30 ml-1">Heading</label>
-                                            <input
+                                            <input aria-label="Heading"
                                                 type="text"
                                                 value={isAmharic ? content.directAccess.titleAm : content.directAccess.title}
                                                 onChange={(e) => updateField('directAccess', isAmharic ? 'titleAm' : 'title', e.target.value)}
@@ -270,7 +270,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         </div>
                                         <div className="space-y-4">
                                             <label className="text-xs font-bold text-white/30 ml-1">Description</label>
-                                            <textarea
+                                            <textarea aria-label="Description"
                                                 rows={2}
                                                 value={isAmharic ? content.directAccess.descAm : content.directAccess.desc}
                                                 onChange={(e) => updateField('directAccess', isAmharic ? 'descAm' : 'desc', e.target.value)}
@@ -280,7 +280,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     </div>
                                     <div className="space-y-4">
                                         <label className="text-xs font-bold text-white/30 ml-1">Button Label</label>
-                                        <input
+                                        <input aria-label="Button Label"
                                             type="text"
                                             value={isAmharic ? content.directAccess.ctaAm : content.directAccess.cta}
                                             onChange={(e) => updateField('directAccess', isAmharic ? 'ctaAm' : 'cta', e.target.value)}
@@ -296,7 +296,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         <div className="space-y-8">
                             <div className="space-y-6">
                                 <label className="text-xs font-bold text-gray-400 ml-1">Form Title</label>
-                                <input
+                                <input aria-label="Form Title"
                                     type="text"
                                     value={isAmharic ? content.form.titleAm : content.form.title}
                                     onChange={(e) => updateField('form', isAmharic ? 'titleAm' : 'title', e.target.value)}
@@ -313,7 +313,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     {Object.keys(content.form.labels).filter(k => !k.endsWith('Am')).map(labelKey => (
                                         <div key={labelKey} className="space-y-3">
                                             <label className="text-xs font-bold text-gray-400 ml-1">{labelKey}</label>
-                                            <input
+                                            <input aria-label={`Field label: ${labelKey}`}
                                                 type="text"
                                                 value={(content.form.labels as Record<string, string>)[isAmharic ? `${labelKey}Am` : labelKey]}
                                                 onChange={(e) => updateNestedField('form', 'labels', isAmharic ? `${labelKey}Am` : labelKey, e.target.value)}
@@ -331,7 +331,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     {Object.keys(content.form.placeholders).filter(k => !k.endsWith('Am')).map(pk => (
                                         <div key={pk} className="space-y-3">
                                             <label className="text-xs font-bold text-gray-400 ml-1">{pk}</label>
-                                            <input
+                                            <input aria-label={`Placeholder: ${pk}`}
                                                 type="text"
                                                 value={(content.form.placeholders as Record<string, string>)[isAmharic ? `${pk}Am` : pk]}
                                                 onChange={(e) => updateNestedField('form', 'placeholders', isAmharic ? `${pk}Am` : pk, e.target.value)}
