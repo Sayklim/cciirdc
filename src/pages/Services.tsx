@@ -161,7 +161,7 @@ const Services = () => {
                                 transition={{ delay: (i % 3) * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                                 className="group sci-card p-0 flex flex-col hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 bg-white"
                             >
-                                <Link to={`/services/${service.id}`} className="absolute inset-0 z-30" />
+                                <Link to={`/services/${service.id}`} aria-label={pickLang(isAmharic, service.titleAm, service.title)} className="absolute inset-0 z-30" />
                                 
                                 <div className="h-72 relative overflow-hidden bg-slate-100">
                                     {service.imageUrl ? (

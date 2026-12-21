@@ -28,3 +28,8 @@ Other pages scored 100 for accessibility.
 1. Run `migrate_media.js` for real on a **copy** of the database first (it has a dry-run default and verifies files), then re-measure Home and Services. On production this must follow the backup/rollback plan (doc 25) and needs your approval.
 2. Fix the two accessibility findings above (small).
 3. Later: lazy-load/split the home content, and reduce JavaScript main-thread work.
+
+## Update: accessibility findings fixed (2026-12-21)
+- Service card overlay links now carry the service title as their accessible name (`Services.tsx`).
+- The language button's accessible name now starts with its visible text ("EN" / "አማ") (`Navbar.tsx`); a unit test checks this.
+- Re-measured with Lighthouse (accessibility category only, same method): Services 96 → **100**, News 100; no failing audits. Other pages were not re-run.

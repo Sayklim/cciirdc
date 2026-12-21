@@ -56,3 +56,12 @@ describe('Footer', () => {
         expect(screen.getByRole('link', { name: 'openData.title' })).toHaveAttribute('href', '/en/open-data');
     });
 });
+
+describe('Language button name', () => {
+    it('starts with the visible text so voice control can say what it sees', () => {
+        renderNav();
+        for (const b of screen.getAllByRole('button', { name: /a11y\.language/ })) {
+            expect(b.getAttribute('aria-label')?.startsWith(b.textContent?.trim() ?? '#')).toBe(true);
+        }
+    });
+});

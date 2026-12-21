@@ -191,7 +191,7 @@ const Navbar = () => {
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             onClick={toggleLanguage}
-                            aria-label={`${t('a11y.language')}: ${i18n.language === 'en' ? 'አማርኛ' : 'English'}`}
+                            aria-label={`${i18n.language === 'en' ? 'አማ' : 'EN'} - ${t('a11y.language')}: ${i18n.language === 'en' ? 'አማርኛ' : 'English'}`}
                             className="flex items-center gap-2 px-3.5 py-2 min-h-11 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors"
                         >
                             <Globe className="h-4 w-4" aria-hidden="true" />
@@ -226,7 +226,7 @@ const Navbar = () => {
                         </Link>
                         <button
                             onClick={toggleLanguage}
-                            aria-label={`${t('a11y.language')}: ${i18n.language === 'en' ? 'አማርኛ' : 'English'}`}
+                            aria-label={`${i18n.language === 'en' ? 'አማ' : 'EN'} - ${t('a11y.language')}: ${i18n.language === 'en' ? 'አማርኛ' : 'English'}`}
                             className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold"
                         >
                             <Globe className="h-4 w-4" aria-hidden="true" />
