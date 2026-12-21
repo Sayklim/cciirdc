@@ -108,7 +108,7 @@ const NewsDetail = () => {
                         >
 
                             <div className="flex flex-wrap items-center gap-6 mb-10">
-                                <span className="inline-block px-5 py-1.5 bg-emerald-600 text-white font-mono text-xs font-bold rounded-full shadow-lg">
+                                <span className="inline-block px-5 py-1.5 bg-emerald-800 text-white text-sm font-semibold rounded-full">
                                     {item.category}
                                 </span>
                                 <div className="h-px w-16 bg-white/20 hidden sm:block" />
@@ -198,13 +198,13 @@ const NewsDetail = () => {
                                 className="sci-card py-4 px-10 flex items-center gap-4 group bg-white border-emerald-50 hover:border-emerald-200 transition-all"
                             >
                                 <Share2 className="h-4 w-4 text-emerald-700 group-hover:text-amber-500 transition-colors" />
-                                <span className="font-mono text-xs font-bold text-emerald-900">{copied ? 'Link Copied' : 'Share Article'}</span>
+                                <span className="font-mono text-xs font-bold text-emerald-900">{copied ? t('ui.linkCopied') : t('ui.shareArticle')}</span>
                             </motion.button>
                             
                             <Link
                                 to="/news"
                                 className={cn(
-                                    "flex items-center gap-4 font-mono text-xs font-bold text-slate-500 hover:text-emerald-700 transition-all group",
+                                    "flex min-h-11 items-center gap-3 text-sm font-semibold text-slate-700 hover:text-emerald-700 transition-colors group",
                                     isAmharic && "Amharic-font"
                                 )}
                             >
@@ -218,7 +218,7 @@ const NewsDetail = () => {
                             <div className="mt-40">
                                 <header className="flex items-center gap-6 mb-12">
                                     <div className="h-px w-12 bg-emerald-600" />
-                                    <h5 className="font-mono text-xs font-bold text-slate-500">Related News</h5>
+                                    <h2 className="text-sm font-bold text-slate-700">{t('ui.relatedNews')}</h2>
                                     <div className="h-px flex-grow bg-slate-50" />
                                 </header>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
@@ -234,12 +234,12 @@ const NewsDetail = () => {
                                                 </div>
                                                 <div className="p-8 pb-10 flex-grow">
                                                     <span className="font-mono text-xs font-bold text-amber-700 mb-4 block">{rel.category}</span>
-                                                    <h4 className={cn(
+                                                    <h3 className={cn(
                                                         "font-bold text-slate-900 text-xl leading-tight group-hover:text-emerald-700 transition-colors line-clamp-2 h-14",
                                                         isAmharic && "Amharic-font"
                                                     )}>
                                                         {isAmharic && rel.titleAm ? rel.titleAm : rel.title}
-                                                    </h4>
+                                                    </h3>
                                                 </div>
                                             </div>
                                         </Link>
@@ -266,12 +266,12 @@ const NewsDetail = () => {
                                     <div className="h-16 w-16 bg-emerald-800 rounded-2xl flex items-center justify-center mb-10 shadow-xl border border-emerald-700/50">
                                         <Sparkles className="h-8 w-8 text-emerald-400" />
                                     </div>
-                                    <h3 className={cn(
+                                    <h2 className={cn(
                                         "text-2xl font-bold text-white mb-6 leading-tight",
                                         isAmharic && "Amharic-font"
                                     )}>
                                         {t('pages.news.detail.request_briefing')}
-                                    </h3>
+                                    </h2>
                                     <p className={cn(
                                         "text-sm text-emerald-200/50 font-medium mb-10 leading-relaxed",
                                         isAmharic && "Amharic-font"
@@ -280,9 +280,9 @@ const NewsDetail = () => {
                                     </p>
                                     <Link
                                         to="/contact"
-                                        className="w-full bg-emerald-600 text-white py-5 rounded-2xl font-bold text-xs flex items-center justify-center group shadow-xl hover:bg-emerald-500 transition-all"
+                                        className="w-full min-h-12 bg-amber-500 text-emerald-950 py-4 rounded-2xl font-bold text-base flex items-center justify-center group hover:bg-amber-400 transition-all"
                                     >
-                                        <span>REQUISITION</span>
+                                        <span>{t('nav.request_service')}</span>
                                         <ArrowRight className="ml-4 h-4 w-4 group-hover:translate-x-3 transition-transform" />
                                     </Link>
                                 </div>
@@ -294,20 +294,18 @@ const NewsDetail = () => {
                                     <div className="h-8 w-8 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-700">
                                         <FlaskConical className="h-4 w-4" />
                                     </div>
-                                    <h4 className="font-mono text-xs font-bold text-slate-500">Article Details</h4>
+                                    <h2 className="text-sm font-bold text-slate-700">{t('ui.articleDetails')}</h2>
                                 </div>
                                 <div className="space-y-4">
                                     {[
-                                        { label: 'Classification', value: item.category.toUpperCase(), accent: true },
-                                        { label: 'Origin', value: 'CCIIRDC HQ', accent: false },
-                                        { label: 'Release Date', value: item.date, accent: false },
-                                        { label: 'Status', value: 'OFFICIAL', accent: true },
+                                        { label: t('ui.category'), value: item.category, accent: true },
+                                        { label: t('ui.releaseDate'), value: item.date, accent: false },
                                     ].map(({ label, value, accent }) => (
                                         <div key={label} className="flex items-center justify-between py-4 border-b border-slate-50 last:border-0">
-                                            <span className={cn("text-xs font-bold text-slate-500", isAmharic && "Amharic-font")}>{label}</span>
+                                            <span className={cn("text-sm font-semibold text-slate-600", isAmharic && "Amharic-font")}>{label}</span>
                                             <span className={cn(
-                                                "font-mono text-xs font-bold",
-                                                accent ? 'text-emerald-700' : 'text-slate-500'
+                                                "text-sm font-semibold",
+                                                accent ? 'text-emerald-800' : 'text-slate-700'
                                             )}>
                                                 {value}
                                             </span>
@@ -319,9 +317,9 @@ const NewsDetail = () => {
                             <div className="p-8 rounded-[2.5rem] bg-emerald-50/50 border border-emerald-100/50">
                                 <div className="flex items-center gap-4 mb-4">
                                     <div className="h-2 w-2 bg-emerald-500 rounded-full opacity-60" />
-                                    <span className="font-mono text-xs font-bold text-emerald-800">Official Institutional Release</span>
+                                    <span className="text-sm font-semibold text-emerald-900">{t('ui.officialRelease')}</span>
                                 </div>
-                                <p className="font-mono text-xs text-emerald-700/60 italic leading-loose">
+                                <p className="text-sm leading-relaxed text-emerald-900">
                                     CCIIRDC Headquarters <br/>
                                     Ministry of Industry
                                 </p>

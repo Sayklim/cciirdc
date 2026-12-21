@@ -23,3 +23,12 @@ Date: 2026-12-21. Scope: three public pages that need no new content or database
 
 ## Not done in U5 (still open)
 Services (sector filter, richer detail with "who it is for / steps / documents"), News list filters and related items, Gallery albums and previous/next in the viewer, Contact map and working hours, Downloads file-type filter and PDF size beyond the stored text. Several need new content fields or answers in doc 32.
+
+## Re-check (2026-12-21, same day)
+Method: local server, scripted measurements in the in-app browser (Downloads, Gallery, one news article) at 360, 768 and 1280 px in English (360 only) and Amharic; Lighthouse 13.9.1 mobile profile (accessibility, SEO, best practices) through the header-stripping proxy.
+- **Layout:** no horizontal scroll, no text under 12 px, no small controls on Downloads and Gallery at all three widths in Amharic (360 px also in English). Header is 65 px high at 768 px.
+- **Lighthouse:** Downloads and Gallery 100 / 100 / 100 (accessibility / SEO / best practices). The news article first scored accessibility 94 (low contrast of two 12 px texts and a white-on-green button; a skipped heading level: h5 after h1).
+- **Fixed in `NewsDetail.tsx`:** heading order (side panels and "Related news" are h2, related titles h3); text contrast (category badge now dark green with 14 px text, issuer note and detail labels darker, request button amber with dark text); the "back to archive" link is now 44 px high (was 16 px); English-only hard-coded labels ("Related News", "Article Details", "Share Article", "Link Copied", "REQUISITION", "Official Institutional Release") now come from translations; the invented "Origin: CCIIRDC HQ" and "Status: OFFICIAL" rows were removed (they were fixed text, not article data).
+- **After the fixes:** article accessibility **100**; news list 100. Tests: 14 files / 87 tests, lint and typecheck clean.
+- **Not covered:** English at 768/1280, Services/Contact/Home/Gallery-with-many-photos at these widths, real screen reader, local data has only one gallery item and two documents (long lists and the multi-row table were not exercised on screen).
+- New Amharic strings (`ui.relatedNews`, `articleDetails`, `releaseDate`, `officialRelease`, `shareArticle`, `linkCopied`) are my wording and need native review.
