@@ -134,7 +134,10 @@
             "table_capacity": "መጠን",
             "table_download": "አውርድ",
             "released": "ቀን",
-            "extended_search": "መረጃዎችን ፈልግ"
+            "extended_search": "መረጃዎችን ፈልግ",
+            "search_label": "ሰነዶችን በርዕስ ይፈልጉ",
+            "records_found": "{{count}} ሰነዶች ተገኝተዋል",
+            "download_file": "{{title}} አውርድ"
         },
         "services": {
             "title": "ቴክኒካዊ የአገልግሎት ማዕቀፍ",
@@ -204,6 +207,7 @@
         "menu": "ዝርዝር",
         "openMenu": "ዝርዝሩን ክፈት",
         "closeMenu": "ዝርዝሩን ዝጋ",
+        "close": "ዝጋ",
         "language": "ቋንቋ ቀይር",
         "switchTo": "ቀይር ወደ",
         "logoAlt": "የCCIIRDC አርማ",
@@ -261,6 +265,8 @@
         "next": "ቀጣይ",
         "page": "ገጽ {{n}}",
         "home": "መነሻ",
+        "minRead": "{{count}} ደቂቃ ንባብ",
+        "category": "ምድብ",
         "noResultsTitle": "ምንም አልተገኘም",
         "noResultsText": "ሌላ ፍለጋ ይሞክሩ ወይም ማጣሪያዎችን ያስወግዱ።",
         "clearFilters": "ማጣሪያዎችን አስወግድ",

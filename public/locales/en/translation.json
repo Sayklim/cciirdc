@@ -134,7 +134,10 @@
             "table_capacity": "Size",
             "table_download": "Download",
             "released": "Date",
-            "extended_search": "Search Resources"
+            "extended_search": "Search Resources",
+            "search_label": "Search documents by title",
+            "records_found": "{{count}} documents found",
+            "download_file": "Download {{title}}"
         },
         "services": {
             "title": "Technical Service Matrix",
@@ -204,6 +207,7 @@
         "menu": "Menu",
         "openMenu": "Open menu",
         "closeMenu": "Close menu",
+        "close": "Close",
         "language": "Switch language",
         "switchTo": "Switch to",
         "logoAlt": "CCIIRDC logo",
@@ -261,6 +265,8 @@
         "next": "Next",
         "page": "Page {{n}}",
         "home": "Home",
+        "minRead": "{{count}} min read",
+        "category": "Category",
         "noResultsTitle": "Nothing found",
         "noResultsText": "Try a different search or clear the filters.",
         "clearFilters": "Clear filters",

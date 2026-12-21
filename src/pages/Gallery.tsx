@@ -1,10 +1,11 @@
 import { pickLang } from '../lib/utils';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Camera, Calendar, MapPin, ZoomIn, X, Shield } from 'lucide-react';
+import { Camera, Calendar, MapPin, ZoomIn } from 'lucide-react';
 import { galleryService, type GalleryContent, type GalleryItem } from '../services/galleryService';
 import { Skeleton, LoadingRegion } from '../components/ui/Skeleton';
 import EmptyState from '../components/ui/EmptyState';
+import Dialog from '../components/ui/Dialog';
 import { useTranslation } from 'react-i18next';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -83,15 +84,14 @@ const Gallery = () => {
                         </motion.div>
 
                         <div className="flex flex-wrap items-center gap-2">
-                            {categories.map((cat, i) => (
-                                <motion.button
+                            {categories.map((cat) => (
+                                <button
                                     key={cat.id}
-                                    initial={{ opacity: 0, y: 10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: i * 0.05 }}
+                                    type="button"
+                                    aria-pressed={activeFilter === cat.id}
                                     onClick={() => setActiveFilter(cat.id)}
                                     className={cn(
-                                        "px-6 py-2.5 rounded-xl text-xs font-bold transition-all",
+                                        "min-h-11 px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors",
                                         activeFilter === cat.id
                                             ? "bg-emerald-700 text-white shadow-lg"
                                             : "bg-white text-slate-500 border border-slate-100 hover:text-emerald-700 hover:border-emerald-200",
@@ -99,7 +99,7 @@ const Gallery = () => {
                                     )}
                                 >
                                     {pickLang(isAmharic, cat.labelAm, cat.label)}
-                                </motion.button>
+                                </button>
                             ))}
                         </div>
                     </div>
@@ -129,14 +129,20 @@ const Gallery = () => {
                                         animate={{ opacity: 1, scale: 1 }}
                                         exit={{ opacity: 0, scale: 0.9 }}
                                         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                                        className={cn("group cursor-pointer", spanClass)}
-                                        onClick={() => setSelectedImage(item)}
+                                        className={cn("group", spanClass)}
                                     >
                                         <div className="sci-card p-0 h-full overflow-hidden border-emerald-50 bg-slate-900 transition-all duration-700 shadow-lg hover:shadow-2xl">
                                             <div className="relative h-full overflow-hidden">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setSelectedImage(item)}
+                                                    aria-haspopup="dialog"
+                                                    aria-label={pickLang(isAmharic, item.titleAm, item.title)}
+                                                    className="absolute inset-0 z-20 rounded-[inherit]"
+                                                />
                                                 <img loading="lazy" decoding="async"
                                                     src={item.imageUrl}
-                                                    alt={item.title}
+                                                    alt=""
                                                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110 opacity-70 group-hover:opacity-100"
                                                 />
                                                 <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/80 via-transparent to-transparent opacity-90" />
@@ -192,114 +198,39 @@ const Gallery = () => {
                 </div>
             </section>
 
-            {/* ── Lightbox ── */}
-            <AnimatePresence>
+            {/* ── Viewer (shared accessible dialog: Escape closes, focus stays inside, focus returns to the tile) ── */}
+            <Dialog
+                open={!!selectedImage}
+                title={selectedImage ? pickLang(isAmharic, selectedImage.titleAm, selectedImage.title) : ''}
+                onClose={() => setSelectedImage(null)}
+                closeLabel={t('a11y.close')}
+                size="xl"
+            >
                 {selectedImage && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[100] bg-emerald-950/98 flex items-center justify-center p-6 lg:p-12"
-                    >
-                        <motion.button
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            onClick={() => setSelectedImage(null)}
-                            className="absolute top-8 right-8 h-14 w-14 bg-white/10 hover:bg-amber-500 text-white hover:text-amber-950 rounded-2xl flex items-center justify-center transition-all z-20"
-                        >
-                            <X className="h-7 w-7" />
-                        </motion.button>
-
-                        <div className="relative w-full max-w-7xl h-full flex flex-col lg:flex-row bg-emerald-950 rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl">
-                            <div className="absolute inset-0 dot-grid opacity-10 pointer-events-none" />
-                            
-                            {/* Image Section */}
-                            <div className="lg:w-3/5 h-[45vh] lg:h-full relative overflow-hidden bg-black/20 flex items-center justify-center">
-                                <motion.img
-                                    initial={{ scale: 0.9, opacity: 0 }}
-                                    animate={{ scale: 1, opacity: 1 }}
-                                    transition={{ duration: 0.5 }}
-                                    src={selectedImage.imageUrl}
-                                    alt={selectedImage.title}
-                                    className="w-full h-full object-contain p-8 lg:p-12"
-                                />
-                                <div className="absolute top-10 left-10 flex items-center gap-4">
-                                    <div className="h-1 lg:w-16 bg-emerald-500 rounded-full" />
-                                    <span className="font-mono text-xs text-emerald-400 font-bold">CCIIRDC Archive</span>
-                                </div>
-                            </div>
-
-                            {/* Detail Section */}
-                            <div className="lg:w-2/5 p-10 lg:p-16 flex flex-col justify-center bg-emerald-950 relative border-l border-white/5">
-                                <motion.div
-                                    initial={{ opacity: 0, x: 20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: 0.3 }}
-                                >
-                                    <div className="flex items-center gap-6 mb-10">
-                                        <div className="h-12 w-12 bg-emerald-800 rounded-2xl flex items-center justify-center shadow-xl border border-white/5">
-                                            <Shield className="h-6 w-6 text-emerald-400" />
-                                        </div>
-                                        <div>
-                                            <div className="font-mono text-xs text-white/30 mb-1 font-bold">Scientific Category</div>
-                                            <span className={cn("text-xs font-bold text-amber-500", isAmharic && "Amharic-font")}>
-                                                {categories.find(c => c.id === selectedImage.category)?.[isAmharic ? 'labelAm' : 'label']}
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    <h2 className={cn(
-                                        "font-bold text-white mb-10 leading-tight",
-                                        isAmharic ? "Amharic-font text-3xl md:text-4xl" : "text-4xl md:text-5xl lg:text-6xl tracking-tight"
-                                    )}>
-                                        {pickLang(isAmharic, selectedImage.titleAm, selectedImage.title)}
-                                    </h2>
-
-                                    <div className="space-y-6 mb-12 px-8 border-l-4 border-emerald-600">
-                                        <div className="flex items-center gap-5">
-                                            <Calendar className="h-5 w-5 text-emerald-500" />
-                                            <span className="font-mono text-sm font-bold text-white/70">{selectedImage.date}</span>
-                                        </div>
-                                        {selectedImage.location && (
-                                            <div className="flex items-center gap-5">
-                                                <MapPin className="h-5 w-5 text-emerald-500" />
-                                                <span className={cn("text-base font-bold text-white/70", isAmharic && "Amharic-font")}>
-                                                    {isAmharic && selectedImage.locationAm ? selectedImage.locationAm : selectedImage.location}
-                                                </span>
-                                            </div>
-                                        )}
-                                    </div>
-
-                                    <p className={cn(
-                                        "text-white/70 font-medium text-lg leading-relaxed mb-16",
-                                        isAmharic && "Amharic-font text-[1.1rem] leading-[1.6]"
-                                    )}>
-                                        {pickLang(isAmharic, selectedImage.descriptionAm, selectedImage.description)}
-                                    </p>
-
-                                    <div className="pt-10 border-t border-white/5">
-                                        <div className="flex items-center gap-4 mb-6">
-                                            <p className="font-mono text-xs font-bold text-emerald-500">Institutional Media Verification</p>
-                                        </div>
-                                        <div className="flex gap-2">
-                                            {[1,2,3,4].map(i => (
-                                                <div key={i} className="h-1 w-full rounded-full bg-white/5 overflow-hidden">
-                                                    <motion.div 
-                                                        initial={{ x: '-100%' }}
-                                                        animate={{ x: '0%' }}
-                                                        transition={{ delay: 0.5 + i * 0.1, duration: 1 }}
-                                                        className="h-full bg-emerald-500" 
-                                                    />
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </motion.div>
-                            </div>
-                        </div>
-                    </motion.div>
+                    <div className="space-y-4">
+                        <img
+                            src={selectedImage.imageUrl}
+                            alt={pickLang(isAmharic, selectedImage.titleAm, selectedImage.title)}
+                            className="max-h-[60vh] w-full rounded-xl bg-slate-100 object-contain"
+                        />
+                        <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-slate-700">
+                            <span className="inline-flex items-center gap-1.5"><Calendar className="h-4 w-4 text-emerald-700" aria-hidden="true" />{selectedImage.date}</span>
+                            {selectedImage.location && (
+                                <span className={cn('inline-flex items-center gap-1.5', isAmharic && 'Amharic-font')}>
+                                    <MapPin className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                                    {isAmharic && selectedImage.locationAm ? selectedImage.locationAm : selectedImage.location}
+                                </span>
+                            )}
+                            <span className={cn('font-semibold text-emerald-800', isAmharic && 'Amharic-font')}>
+                                {categories.find(c => c.id === selectedImage.category)?.[isAmharic ? 'labelAm' : 'label']}
+                            </span>
+                        </p>
+                        <p className={cn('max-w-prose text-base leading-relaxed text-slate-700', isAmharic && 'Amharic-font leading-[1.7]')}>
+                            {pickLang(isAmharic, selectedImage.descriptionAm, selectedImage.description)}
+                        </p>
+                    </div>
                 )}
-            </AnimatePresence>
+            </Dialog>
         </div>
     );
 };

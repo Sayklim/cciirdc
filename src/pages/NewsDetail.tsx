@@ -158,20 +158,20 @@ const NewsDetail = () => {
                             <div className="flex items-center gap-3 text-slate-500">
                                 <Clock className="h-4 w-4 text-emerald-700" />
                                 <span className="font-mono text-xs font-bold text-slate-500">
-                                    {Math.max(1, Math.ceil(paragraphs.join(' ').split(' ').length / 200))} MIN READ
+                                    {t('ui.minRead', { count: Math.max(1, Math.ceil(paragraphs.join(' ').split(' ').length / 200)) })}
                                 </span>
                             </div>
                             <div className="flex items-center gap-3 text-slate-500">
                                 <Tag className="h-4 w-4 text-emerald-700" />
                                 <span className={cn("font-mono text-xs font-bold text-emerald-700", isAmharic && "Amharic-font")}>
-                                    CATEGORY: {item.category.toUpperCase()}
+                                    {t('ui.category')}: {item.category}
                                 </span>
                             </div>
                             <div className="hidden sm:block flex-grow h-px bg-slate-50" />
                         </div>
 
                         {/* Body Paragraphs */}
-                        <div className="space-y-12">
+                        <div className="max-w-[70ch] space-y-6">
                             {paragraphs.map((para, i) => (
                                 <motion.p
                                     key={i}
@@ -180,8 +180,8 @@ const NewsDetail = () => {
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
                                     className={cn(
-                                        "text-slate-800 leading-relaxed text-lg md:text-xl font-medium",
-                                        isAmharic ? "Amharic-font" : "font-sans"
+                                        "text-slate-800 leading-relaxed text-lg",
+                                        isAmharic ? "Amharic-font leading-[1.8]" : "font-sans"
                                     )}
                                 >
                                     {para}
