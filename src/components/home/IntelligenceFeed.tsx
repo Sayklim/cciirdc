@@ -80,7 +80,7 @@ const IntelligenceFeed = ({ newsItems: initialItems, title, titleAm }: Intellige
     }
 
     return (
-        <section className="py-28 relative overflow-hidden" style={{ background: 'linear-gradient(180deg, #F0FDF9 0%, #ffffff 100%)' }}>
+        <section className="py-16 lg:py-20 relative overflow-hidden" style={{ background: 'linear-gradient(180deg, #F0FDF9 0%, #ffffff 100%)' }}>
             {/* Background decoration */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full opacity-30 pointer-events-none"
                 style={{ background: 'radial-gradient(circle, rgba(6,95,70,0.08) 0%, transparent 70%)' }} />

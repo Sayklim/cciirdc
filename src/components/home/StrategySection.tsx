@@ -19,7 +19,7 @@ const StrategySection = ({ content }: { content: HomeContent['strategy'] | undef
 
     if (!content) {
         return (
-            <section className="py-28 bg-white">
+            <section className="py-16 lg:py-20 bg-white">
                 <div className="compact-container">
                     <SectionHeaderSkeleton />
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
@@ -61,7 +61,7 @@ const StrategySection = ({ content }: { content: HomeContent['strategy'] | undef
     ];
 
     return (
-        <section className="py-28 bg-white relative overflow-hidden">
+        <section className="py-16 lg:py-20 bg-white relative overflow-hidden">
             {/* Subtle dot grid */}
             <div className="absolute inset-0 dot-grid opacity-60 pointer-events-none" />
             {/* Top-left green glow */}
@@ -84,7 +84,7 @@ const StrategySection = ({ content }: { content: HomeContent['strategy'] | undef
                             viewport={{ once: true }}
                             className="badge-green mb-8"
                         >
-                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                             <span className={cn('font-mono text-xs', isAmharic && 'Amharic-font text-xs')}>
                                 {pickLang(isAmharic, content.missionDirectiveAm, content.missionDirective)}
                             </span>
@@ -207,27 +207,6 @@ const StrategySection = ({ content }: { content: HomeContent['strategy'] | undef
                             </div>
                         </div>
 
-                        {/* Floating stat card */}
-                        <motion.div
-                            animate={{ y: [0, -10, 0] }}
-                            transition={{ duration: 5, repeat: Infinity }}
-                            className="absolute -top-8 -left-8 bg-white rounded-2xl p-6 shadow-[0_12px_40px_rgba(6,95,70,0.15)] border border-emerald-100 hidden md:block"
-                        >
-                            <div className="flex items-center gap-4">
-                                <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 flex items-center justify-center">
-                                    <Leaf className="h-6 w-6 text-white" />
-                                </div>
-                                <div>
-                                    <div className="text-3xl font-bold text-slate-900 leading-none">2030</div>
-                                    <div className={cn(
-                                        'text-xs text-emerald-600 mt-1 font-semibold',
-                                        isAmharic ? 'Amharic-font text-xs' : ' '
-                                    )}>
-                                        {isAmharic ? 'ሀገራዊ ግብ' : 'National Goal'}
-                                    </div>
-                                </div>
-                            </div>
-                        </motion.div>
                     </motion.div>
                 </div>
             </div>

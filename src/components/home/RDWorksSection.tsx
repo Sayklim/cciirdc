@@ -38,7 +38,7 @@ const RDWorksSection = ({ content }: { content: HomeContent | null }) => {
 
     if (!content) {
         return (
-            <section className="py-28 bg-white">
+            <section className="py-16 lg:py-20 bg-white">
                 <div className="compact-container">
                     <SectionHeaderSkeleton />
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -62,7 +62,7 @@ const RDWorksSection = ({ content }: { content: HomeContent | null }) => {
     };
 
     return (
-        <section className="py-32 bg-white relative overflow-hidden">
+        <section className="py-16 lg:py-20 bg-white relative overflow-hidden">
             <div className="absolute inset-0 dot-grid opacity-50 pointer-events-none" />
             <div className="absolute top-[-10%] right-[-5%] w-[700px] h-[700px] rounded-full pointer-events-none"
                 style={{ background: 'radial-gradient(circle, rgba(6,95,70,0.06) 0%, transparent 70%)' }} />
@@ -76,7 +76,7 @@ const RDWorksSection = ({ content }: { content: HomeContent | null }) => {
                         viewport={{ once: true }}
                         className="badge-green mb-6"
                     >
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                         <span className={cn('font-mono text-xs', isAmharic && 'Amharic-font text-xs')}>
                             {isAmharic
                                 ? (content?.labels?.rdBadgeAm || 'ኢንዱስትሪ ምርምርና ልማት')

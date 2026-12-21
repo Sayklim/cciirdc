@@ -2,7 +2,7 @@ import { pickLang } from '../../lib/utils';
 import { Link } from '../common/LocalizedLink';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, CheckCircle2, TrendingUp } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { Skeleton, ImageSkeleton } from '../common/Skeleton';
@@ -27,7 +27,7 @@ const EthiopiaTamritSection = ({ content }: EthiopiaTamritProps) => {
 
     if (!content) {
         return (
-            <section className="py-32 bg-white">
+            <section className="py-16 lg:py-20 bg-white">
                 <div className="compact-container">
                     <div className="flex flex-col lg:flex-row items-center gap-24">
                         <ImageSkeleton className="lg:w-1/2 h-[560px]" />
@@ -53,7 +53,7 @@ const EthiopiaTamritSection = ({ content }: EthiopiaTamritProps) => {
     ];
 
     return (
-        <section className="py-32 relative overflow-hidden" style={{ background: 'linear-gradient(160deg, #F0FDF9 0%, #ffffff 50%, #FAFFF9 100%)' }}>
+        <section className="py-16 lg:py-20 relative overflow-hidden" style={{ background: 'linear-gradient(160deg, #F0FDF9 0%, #ffffff 50%, #FAFFF9 100%)' }}>
             {/* Decorative elements */}
             <div className="absolute inset-0 dot-grid opacity-50 pointer-events-none" />
             <div className="absolute -bottom-32 -left-32 w-[600px] h-[600px] rounded-full bg-emerald-50 blur-[100px] opacity-60 pointer-events-none" />
@@ -86,30 +86,6 @@ const EthiopiaTamritSection = ({ content }: EthiopiaTamritProps) => {
                             </div>
                         </div>
 
-                        {/* Floating card */}
-                        <motion.div
-                            animate={{ y: [0, -12, 0] }}
-                            transition={{ duration: 5, repeat: Infinity }}
-                            className="absolute -bottom-8 -right-8 bg-white rounded-2xl p-5 shadow-[0_12px_40px_rgba(6,95,70,0.15)] border border-emerald-100 hidden md:flex items-center gap-4"
-                        >
-                            <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 flex items-center justify-center shrink-0">
-                                <TrendingUp className="h-6 w-6 text-white" />
-                            </div>
-                            <div>
-                                <p className={cn(
-                                    'text-xs text-slate-500 mb-0.5',
-                                    isAmharic ? 'Amharic-font text-xs' : 'font-mono font-semibold'
-                                )}>
-                                    {isAmharic ? 'ፈጣን ዕድገት' : 'Industry Growth'}
-                                </p>
-                                <p className={cn(
-                                    'font-bold text-slate-900 text-[17px]',
-                                    isAmharic && 'Amharic-font text-[18px]'
-                                )}>
-                                    {isAmharic ? 'የምርት ማዕከል' : 'Production Hub'}
-                                </p>
-                            </div>
-                        </motion.div>
                     </motion.div>
 
                     {/* ── Right: Content ── */}

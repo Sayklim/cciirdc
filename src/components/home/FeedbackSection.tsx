@@ -59,7 +59,7 @@ const FeedbackSection = ({ content }: { content: HomeContent['feedback'] | undef
     };
 
     return (
-        <section className="py-32 relative overflow-hidden" style={{ background: 'linear-gradient(160deg, #F0FDF9 0%, #ffffff 60%)' }}>
+        <section className="py-16 lg:py-20 relative overflow-hidden" style={{ background: 'linear-gradient(160deg, #F0FDF9 0%, #ffffff 60%)' }}>
             <div className="absolute inset-0 dot-grid opacity-50 pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full opacity-30 pointer-events-none"
                 style={{ background: 'radial-gradient(circle, rgba(6,95,70,0.1) 0%, transparent 70%)' }} />
