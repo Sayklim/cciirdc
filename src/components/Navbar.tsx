@@ -45,15 +45,29 @@ const Navbar = () => {
         if (!isPrivatePath(location.pathname)) navigate(localize(currentPath, newLang) + location.search + location.hash);
     };
 
+    // Six main items; the logo is the link home on desktop. The phone menu keeps an explicit Home entry.
     const navLinks = [
-        { name: t('nav.home'),      path: '/' },
         { name: t('nav.about'),     path: '/about' },
         { name: t('nav.services'),  path: '/services' },
         { name: t('nav.news'),      path: '/news' },
-        { name: t('nav.gallery'),   path: '/gallery' },
         { name: t('nav.downloads'), path: '/downloads' },
+        { name: t('nav.gallery'),   path: '/gallery' },
         { name: t('nav.contact'),   path: '/contact' },
     ];
+    const mobileLinks = [{ name: t('nav.home'), path: '/' }, ...navLinks];
+
+    // Full-screen phone menu: close on Escape and stop the page behind from scrolling
+    useEffect(() => {
+        if (!isOpen) return;
+        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpenPath(null); };
+        document.addEventListener('keydown', onKey);
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.removeEventListener('keydown', onKey);
+            document.body.style.overflow = previous;
+        };
+    }, [isOpen]);
 
     return (
         <header className={cn(
@@ -64,14 +78,14 @@ const Navbar = () => {
         )}
             style={{ backdropFilter: 'blur(16px)' }}
         >
-            <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12">
+            <div className="max-w-[1400px] mx-auto px-4 sm:px-6 xl:px-12">
                 <div className={cn(
                     'flex items-center justify-between transition-all duration-500',
-                    scrolled ? 'h-16' : 'h-20 lg:h-24'
+                    scrolled ? 'h-16' : 'h-16 lg:h-24'
                 )}>
 
                     {/* ── Brand ── */}
-                    <Link to="/" className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3 lg:flex-none lg:gap-4 group">
+                    <Link to="/" className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3 lg:max-w-[220px] lg:flex-none lg:gap-4 xl:max-w-none group">
                         <motion.div
                             whileHover={{ scale: 1.05 }}
                             className={cn(
@@ -96,15 +110,15 @@ const Navbar = () => {
                             {isAmharic ? (
                                 <>
                                     <span className={cn(
-                                        'line-clamp-2 font-bold leading-tight transition-all duration-500 Amharic-font',
+                                        'line-clamp-2 font-bold leading-tight! transition-all duration-500 Amharic-font',
                                         'text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 to-emerald-600',
-                                        scrolled ? 'text-base' : 'text-[17px] lg:text-[19px]'
+                                        scrolled ? 'text-sm lg:text-base' : 'text-sm sm:text-base lg:text-[19px]'
                                     )}>
                                         {brand?.companyNameAm || 'የኬሚካል እና ኮንስትራክሽን ግብዓቶች'}
                                     </span>
                                     <span className={cn(
-                                        'truncate font-bold text-amber-600 leading-tight Amharic-font transition-all duration-500',
-                                        scrolled ? 'text-xs' : 'text-sm lg:text-base'
+                                        'truncate font-bold text-amber-600 leading-tight! Amharic-font transition-all duration-500',
+                                        'text-xs lg:text-base'
                                     )}>
                                         {brand?.taglineAm || 'ኢንዱስትሪ ምርምርና ልማት ማዕከል'}
                                     </span>
@@ -147,7 +161,7 @@ const Navbar = () => {
                                     to={link.path}
                                     aria-current={isActive ? 'page' : undefined}
                                     className={cn(
-                                        'relative px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200',
+                                        'relative px-2 xl:px-3 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200',
                                         isAmharic && 'Amharic-font text-sm font-semibold',
                                         isActive
                                             ? 'text-emerald-700 font-bold'
@@ -184,10 +198,20 @@ const Navbar = () => {
                             <span lang={i18n.language === 'en' ? 'am' : 'en'}>{i18n.language === 'en' ? 'አማ' : 'EN'}</span>
                         </motion.button>
 
+                        <Link
+                            to="/contact"
+                            className={cn(
+                                'inline-flex min-h-11 items-center whitespace-nowrap rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-800',
+                                isAmharic && 'Amharic-font'
+                            )}
+                        >
+                            {t('nav.request_service')}
+                        </Link>
+
                         {user && (
                             <Link
                                 to="/admin"
-                                className="ml-1 flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-emerald-700 to-emerald-600 text-white shadow-[0_4px_12px_rgba(6,95,70,0.3)] hover:shadow-[0_6px_20px_rgba(6,95,70,0.4)] transition-all"
+                                className="ml-1 flex min-h-11 items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border border-emerald-200 text-emerald-800 hover:bg-emerald-50 transition-colors"
                             >
                                 <LayoutDashboard className="h-3.5 w-3.5" />
                                 {t('nav.admin')}
@@ -231,59 +255,61 @@ const Navbar = () => {
                 {isOpen && (
                     <motion.div
                         id="mobile-menu"
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                        className="lg:hidden overflow-hidden border-t border-slate-100 bg-white"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.15 }}
+                        className="lg:hidden absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-100 bg-white"
                     >
-                        <div className="px-4 py-4 space-y-1">
-                            {navLinks.map((link, idx) => {
-                                const isActive = currentPath === link.path;
-                                return (
-                                    <motion.div
-                                        key={link.path}
-                                        initial={{ opacity: 0, x: -12 }}
-                                        animate={{ opacity: 1, x: 0 }}
-                                        transition={{ delay: idx * 0.04 }}
-                                    >
-                                        <Link
-                                            to={link.path}
-                                            aria-current={isActive ? 'page' : undefined}
-                                            onClick={() => setIsOpen(false)}
-                                            className={cn(
-                                                'flex items-center justify-between px-5 py-4 rounded-2xl text-base font-semibold transition-all',
-                                                isAmharic && 'Amharic-font',
-                                                isActive
-                                                    ? 'bg-gradient-to-r from-emerald-700 to-emerald-600 text-white shadow-[0_4px_12px_rgba(6,95,70,0.25)]'
-                                                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                                            )}
-                                        >
-                                            {link.name}
-                                            <ChevronRight className={cn('h-4 w-4', isActive ? 'text-white/70' : 'text-slate-300')} />
-                                        </Link>
-                                    </motion.div>
-                                );
-                            })}
+                        <nav aria-label={t('a11y.menu')} className="px-4 pt-3">
+                            <ul className="divide-y divide-slate-100">
+                                {mobileLinks.map((link) => {
+                                    const isActive = currentPath === link.path;
+                                    return (
+                                        <li key={link.path}>
+                                            <Link
+                                                to={link.path}
+                                                aria-current={isActive ? 'page' : undefined}
+                                                onClick={() => setIsOpen(false)}
+                                                className={cn(
+                                                    'flex min-h-14 items-center justify-between px-2 text-lg font-semibold',
+                                                    isAmharic && 'Amharic-font',
+                                                    isActive ? 'text-emerald-700' : 'text-slate-800'
+                                                )}
+                                            >
+                                                {link.name}
+                                                <ChevronRight className={cn('h-5 w-5', isActive ? 'text-emerald-600' : 'text-slate-400')} aria-hidden="true" />
+                                            </Link>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </nav>
 
+                        <div className="space-y-3 px-4 pb-8 pt-5">
+                            <Link
+                                to="/contact"
+                                onClick={() => setIsOpen(false)}
+                                className={cn(
+                                    'flex min-h-12 items-center justify-center rounded-xl bg-emerald-700 text-base font-semibold text-white',
+                                    isAmharic && 'Amharic-font'
+                                )}
+                            >
+                                {t('nav.request_service')}
+                            </Link>
                             {user && (
                                 <Link
                                     to="/admin"
                                     onClick={() => setIsOpen(false)}
-                                    className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-amber-50 text-amber-700 text-base font-semibold border border-amber-100 mt-2"
+                                    className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-emerald-200 text-base font-semibold text-emerald-800"
                                 >
-                                    <LayoutDashboard className="h-5 w-5" />
+                                    <LayoutDashboard className="h-5 w-5" aria-hidden="true" />
                                     {t('nav.admin')}
                                 </Link>
                             )}
-                        </div>
-                        {/* Mini footer in mobile menu */}
-                        <div className="px-4 pb-4">
-                            <div className="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-100">
-                                <p className="text-xs font-mono text-emerald-600">
-                                    {isAmharic ? (brand?.parentOrgAm || 'የኢንዱስትሪ ሚኒስቴር') : (brand?.parentOrg || 'Ministry of Industry')} • {isAmharic ? (brand?.countryAm || 'ኢትዮጵያ') : (brand?.country || 'Ethiopia')}
-                                </p>
-                            </div>
+                            <p className="pt-2 text-center text-sm text-slate-600">
+                                {isAmharic ? (brand?.parentOrgAm || 'የኢንዱስትሪ ሚኒስቴር') : (brand?.parentOrg || 'Ministry of Industry')} • {isAmharic ? (brand?.countryAm || 'ኢትዮጵያ') : (brand?.country || 'Ethiopia')}
+                            </p>
                         </div>
                     </motion.div>
                 )}

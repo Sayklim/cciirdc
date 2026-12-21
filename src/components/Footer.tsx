@@ -2,6 +2,7 @@ import { pickLang } from '../lib/utils';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, ArrowUpRight } from 'lucide-react';
+import { Link } from './common/LocalizedLink';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { footerService, type FooterContent } from '../services/footerService';
@@ -39,189 +40,171 @@ const Footer = () => {
         { en: 'Quality Standards',       am: 'የጥራት ደረጃዎች' },
     ];
 
+    const colHead = cn('mb-4 text-sm font-bold text-white', isAmharic && 'Amharic-font');
+    const linkClass = cn(
+        'inline-flex min-h-11 items-center text-sm text-slate-300 transition-colors hover:text-white',
+        isAmharic && 'Amharic-font'
+    );
+
+    const aboutLinks = [
+        { name: t('nav.about'), path: '/about' },
+        { name: t('nav.news'), path: '/news' },
+        { name: t('nav.gallery'), path: '/gallery' },
+    ];
+    const serviceLinks = [
+        { name: t('footer.all_services'), path: '/services' },
+        { name: t('nav.request_service'), path: '/contact' },
+        { name: t('search.title'), path: '/search' },
+    ];
+    const resourceLinks = [
+        { name: t('nav.downloads'), path: '/downloads' },
+        { name: t('openData.title'), path: '/open-data' },
+    ];
+    const externalLinks = content?.externalLinks || [];
+
     return (
-        <footer className="relative overflow-hidden" style={{ background: 'linear-gradient(160deg, #0A2A1E 0%, #0F172A 60%, #0A2A1E 100%)' }}>
-            {/* Background decorations */}
-            <div className="absolute inset-0 dot-grid opacity-30 pointer-events-none" />
-            <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-emerald-700/10 rounded-full blur-[120px] pointer-events-none" />
-            <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-teal-700/10 rounded-full blur-[120px] pointer-events-none" />
+        <footer className="bg-emerald-950 text-slate-300">
+            <div className="h-[3px] w-full bg-gradient-to-r from-emerald-700 via-emerald-500 to-amber-600" />
 
-            {/* Top accent line */}
-            <div className="h-[3px] w-full" style={{ background: 'linear-gradient(90deg, #065F46, #059669, #0891B2, #D97706, #065F46)' }} />
+            <div className="compact-container pt-14 pb-8 lg:pt-16">
+                <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
 
-            <div className="compact-container relative z-10 pt-16 pb-10 lg:pt-20 lg:pb-12">
-
-                {/* Main grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-16 mb-14">
-
-                    {/* ── Brand Column ── */}
-                    <div className="lg:col-span-4 space-y-8">
-                        <div className="flex items-start gap-4">
-                            <div className="h-14 w-14 bg-white/10 rounded-2xl flex items-center justify-center p-2 border border-white/10 shrink-0">
-                                <img loading="lazy" decoding="async" src="/logo.png" alt="CCIIRDC" className="w-full h-full object-contain" />
+                    {/* ── About ── */}
+                    <div>
+                        <div className="mb-5 flex items-start gap-3">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/10 p-2">
+                                <img loading="lazy" decoding="async" src="/logo.png" alt="" className="h-full w-full object-contain" />
                             </div>
-                            <div>
-                                <h2 className={cn(
-                                    'text-white font-bold text-xl leading-tight',
-                                    isAmharic ? 'Amharic-font text-lg' : 'tracking-tight'
-                                )}>
-                                {isAmharic ? (content?.companyNameAm || 'የኬሚካል እና ኮንስትራክሽን ግብዓቶች') : (content?.companyName || 'CCIIRDC')}
-                            </h2>
-                            <p className={cn(
-                                'text-emerald-400 text-xs mt-1 font-semibold',
-                                isAmharic ? 'Amharic-font text-sm leading-[1.3]' : ' '
-                            )}>
-                                {isAmharic ? (content?.taglineAm || 'ኢንዱስትሪ ምርምርና ልማት ማዕከል') : (content?.tagline || 'Research & Development Center')}
-                            </p>
-                                <p className="text-xs text-white/30 mt-0.5 font-mono">
+                            <div className="min-w-0">
+                                <p className={cn('text-base font-bold leading-tight text-white', isAmharic && 'Amharic-font')}>
+                                    {isAmharic ? (content?.companyNameAm || 'የኬሚካል እና ኮንስትራክሽን ግብዓቶች') : (content?.companyName || 'CCIIRDC')}
+                                </p>
+                                <p className={cn('mt-1 text-sm text-emerald-300', isAmharic && 'Amharic-font')}>
+                                    {isAmharic ? (content?.taglineAm || 'ኢንዱስትሪ ምርምርና ልማት ማዕከል') : (content?.tagline || 'Research & Development Center')}
+                                </p>
+                                <p className={cn('mt-0.5 text-sm text-slate-400', isAmharic && 'Amharic-font')}>
                                     {isAmharic ? (content?.parentOrgAm || 'የኢንዱስትሪ ሚኒስቴር') : (content?.parentOrg || 'Ministry of Industry')} • {isAmharic ? (content?.countryAm || 'ኢትዮጵያ') : (content?.country || 'Ethiopia')}
                                 </p>
                             </div>
                         </div>
-
-                        <p className={cn(
-                            'text-slate-300 text-base leading-relaxed border-l-2 border-emerald-700/50 pl-5',
-                            isAmharic && 'Amharic-font text-base leading-[1.65]'
-                        )}>
+                        <p className={cn('mb-4 text-sm leading-relaxed text-slate-300', isAmharic && 'Amharic-font leading-[1.7]')}>
                             {description}
                         </p>
-
-                        {/* Pillars */}
-                        <div className="flex flex-wrap gap-2">
-                            {footerPillars.map((p, i) => (
-                                <span
-                                    key={i}
-                                    className={cn(
-                                        'px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/50 text-xs',
-                                        isAmharic ? 'Amharic-font text-xs' : 'font-mono'
-                                    )}
-                                >
-                                    {isAmharic ? p.am : p.en}
-                                </span>
+                        <h2 className={colHead}>{t('footer.col_about')}</h2>
+                        <ul>
+                            {aboutLinks.map((l) => (
+                                <li key={l.path}><Link to={l.path} className={linkClass}>{l.name}</Link></li>
                             ))}
-                        </div>
+                        </ul>
                     </div>
 
-                    {/* ── Social & External Grid ── */}
-                    <div className="lg:col-span-4 grid grid-cols-2 gap-8 lg:gap-12">
-                        <div>
-                            <h3 className={cn(
-                                'text-xs text-emerald-400 font-bold mb-8 font-mono',
-                                isAmharic && 'Amharic-font text-sm tracking-normal leading-[1.4]'
-                            )}>
-                                {isAmharic ? 'ማህበራዊ ሚዲያ' : 'Social Media'}
-                            </h3>
-                            <ul className="space-y-4">
-                                {socialLinks.map(({ Icon, url, label }, i) => (
-                                    <li key={i}>
-                                        <a
-                                            href={url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className={cn(
-                                                'group flex items-center gap-3 text-slate-400 hover:text-white transition-colors text-sm font-medium',
-                                                isAmharic && 'Amharic-font'
-                                            )}
-                                        >
-                                            <div className="h-7 w-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-emerald-500/50 group-hover:bg-emerald-500/10 transition-all">
-                                                <Icon className="h-3.5 w-3.5 text-emerald-500/70 group-hover:text-emerald-400" />
-                                            </div>
-                                            {label}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 className={cn(
-                                'text-xs text-amber-400 font-bold mb-8 font-mono',
-                                isAmharic && 'Amharic-font text-sm tracking-normal leading-[1.4]'
-                            )}>
-                                {content ? (pickLang(isAmharic, content.externalLinksHeadAm, content.externalLinksHead)) : (isAmharic ? 'ውጫዊ አገናኞች' : 'External Links')}
-                            </h3>
-                            <ul className="space-y-4">
-                                {(content?.externalLinks || []).map((link, i: number) => (
-                                    <li key={`ext-${i}`}>
-                                        <a
-                                            href={link.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className={cn(
-                                                'group flex items-center gap-3 text-slate-400 hover:text-white transition-colors text-sm font-medium',
-                                                isAmharic && 'Amharic-font'
-                                            )}
-                                        >
-                                            <div className="h-7 w-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-amber-500/50 group-hover:bg-amber-500/10 transition-all">
-                                                <ArrowUpRight className="h-3.5 w-3.5 text-amber-500/70 group-hover:text-amber-400" />
-                                            </div>
-                                            {pickLang(isAmharic, link.titleAm, link.title)}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                    {/* ── Services ── */}
+                    <div>
+                        <h2 className={colHead}>{t('footer.col_services')}</h2>
+                        <ul>
+                            {serviceLinks.map((l) => (
+                                <li key={l.path}><Link to={l.path} className={linkClass}>{l.name}</Link></li>
+                            ))}
+                        </ul>
+                        <ul className="mt-4 flex flex-wrap gap-2" aria-label={t('footer.col_services')}>
+                            {footerPillars.map((p, i) => (
+                                <li
+                                    key={i}
+                                    className={cn('rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-slate-300', isAmharic && 'Amharic-font')}
+                                >
+                                    {isAmharic ? p.am : p.en}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* ── Resources ── */}
+                    <div>
+                        <h2 className={colHead}>{t('footer.col_resources')}</h2>
+                        <ul>
+                            {resourceLinks.map((l) => (
+                                <li key={l.path}><Link to={l.path} className={linkClass}>{l.name}</Link></li>
+                            ))}
+                        </ul>
+                        {externalLinks.length > 0 && (
+                            <>
+                                <h3 className={cn('mb-1 mt-5 text-sm font-semibold text-amber-300', isAmharic && 'Amharic-font')}>
+                                    {content ? pickLang(isAmharic, content.externalLinksHeadAm, content.externalLinksHead) : t('footer.col_resources')}
+                                </h3>
+                                <ul>
+                                    {externalLinks.map((link, i: number) => (
+                                        <li key={`ext-${i}`}>
+                                            <a href={link.url} target="_blank" rel="noopener noreferrer" className={cn(linkClass, 'gap-1.5')}>
+                                                {pickLang(isAmharic, link.titleAm, link.title)}
+                                                <ArrowUpRight className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </>
+                        )}
                     </div>
 
                     {/* ── Contact ── */}
-                    <div className="lg:col-span-4">
-                        <h3 className={cn(
-                            'text-xs text-teal-400 font-bold mb-8 font-mono',
-                            isAmharic && 'Amharic-font text-sm tracking-normal leading-[1.4]'
-                        )}>
-                            {t('footer.contact_head')}
-                        </h3>
-                        <div className="space-y-5">
-                            <div className="flex items-start gap-4">
-                                <div className="h-9 w-9 rounded-xl bg-emerald-900/40 border border-emerald-800/50 flex items-center justify-center shrink-0 mt-0.5">
-                                    <MapPin className="h-4 w-4 text-emerald-400" />
-                                </div>
+                    <div>
+                        <h2 className={colHead}>{t('footer.contact_head')}</h2>
+                        <ul className="space-y-4">
+                            <li className="flex items-start gap-3">
+                                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                                 <div>
-                                    <p className={cn('text-white text-sm font-semibold', isAmharic && 'Amharic-font text-base')}>{locationText}</p>
-                                    <p className="text-slate-400 text-xs mt-1 font-semibold">{locationSub}</p>
+                                    <p className={cn('text-sm font-semibold text-white', isAmharic && 'Amharic-font')}>{locationText}</p>
+                                    <p className={cn('text-sm text-slate-400', isAmharic && 'Amharic-font')}>{locationSub}</p>
                                 </div>
-                            </div>
-
-                            <a href={`tel:${phone}`} className="flex items-center gap-4 group">
-                                <div className="h-9 w-9 rounded-xl bg-emerald-900/40 border border-emerald-800/50 flex items-center justify-center shrink-0 group-hover:border-emerald-600/60 transition-colors">
-                                    <Phone className="h-4 w-4 text-emerald-400" />
-                                </div>
-                                <span className="text-white text-sm font-medium tabular-nums group-hover:text-emerald-300 transition-colors">{phone}</span>
-                            </a>
-
-                            <a href={`mailto:${email}`} className="flex items-center gap-4 group">
-                                <div className="h-9 w-9 rounded-xl bg-emerald-900/40 border border-emerald-800/50 flex items-center justify-center shrink-0 group-hover:border-emerald-600/60 transition-colors">
-                                    <Mail className="h-4 w-4 text-emerald-400" />
-                                </div>
-                                <span className="text-white text-sm font-medium group-hover:text-emerald-300 transition-colors">{email}</span>
-                            </a>
-                        </div>
+                            </li>
+                            <li>
+                                <a href={`tel:${phone}`} className="flex min-h-11 items-center gap-3 text-sm text-white tabular-nums hover:text-emerald-300">
+                                    <Phone className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                                    {phone}
+                                </a>
+                            </li>
+                            <li>
+                                <a href={`mailto:${email}`} className="flex min-h-11 items-center gap-3 break-all text-sm text-white hover:text-emerald-300">
+                                    <Mail className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                                    {email}
+                                </a>
+                            </li>
+                        </ul>
+                        <p className={cn('mb-2 mt-5 text-sm font-semibold text-white', isAmharic && 'Amharic-font')}>{t('footer.social')}</p>
+                        <ul className="flex gap-2">
+                            {socialLinks.map(({ Icon, url, label }) => (
+                                <li key={label}>
+                                    <a
+                                        href={url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={label}
+                                        className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-emerald-300 transition-colors hover:border-emerald-400 hover:text-white"
+                                    >
+                                        <Icon className="h-4 w-4" aria-hidden="true" />
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 </div>
 
-                {/* Divider */}
-                <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-8" />
-
-                {/* Bottom bar */}
-                <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <p className={cn(
-                        'text-slate-500 text-sm text-center md:text-left',
-                        isAmharic && 'Amharic-font'
-                    )}>
+                <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 md:flex-row">
+                    <p className={cn('text-center text-sm text-slate-400 md:text-left', isAmharic && 'Amharic-font')}>
                         &copy; {new Date().getFullYear()}{' '}
                         {isAmharic ? 'የኬሚካል እና ኮንስትራክሽን ግብዓቶች ኢንዱስትሪ ምርምርና ልማት ማዕከል' : 'CCIIRDC'}.{' '}
                         {rights}
                     </p>
-                    <div className="flex items-center gap-2 text-xs font-mono text-slate-600">
-                        <span>developed by</span>
-                        <a 
-                            href="https://www.linkedin.com/in/milkyas-yosef-59343311b/" 
-                            target="_blank" 
+                    <p className="text-sm text-slate-400">
+                        developed by{' '}
+                        <a
+                            href="https://www.linkedin.com/in/milkyas-yosef-59343311b/"
+                            target="_blank"
                             rel="noopener noreferrer"
-                            className="text-emerald-600 font-semibold hover:text-emerald-400 transition-colors"
+                            className="font-semibold text-emerald-300 hover:text-white"
                         >
                             Milkyas yosef
                         </a>
-                    </div>
+                    </p>
                 </div>
             </div>
         </footer>
