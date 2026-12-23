@@ -13,13 +13,13 @@ const ICON_OPTIONS = ['Dna', 'Zap', 'Layers', 'Palette', 'Beaker', 'FlaskConical
 
 const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
     <label className="block space-y-2">
-        <span className="text-xs font-bold text-gray-400">{label}</span>
+        <span className="text-xs font-bold text-slate-600">{label}</span>
         {children}
     </label>
 );
 
 const inputCls = (am = false) =>
-    `w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none transition-all placeholder:text-gray-300${am ? 'Amharic-font' : ''}`;
+    `w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-[#111111] focus:ring-1 focus:ring-blue-600/30 outline-none transition-all placeholder:text-slate-600${am ? 'Amharic-font' : ''}`;
 
 const textareaCls = (am = false) =>
     `w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-gray-600 leading-relaxed resize-none focus:ring-1 focus:ring-blue-600/30 outline-none transition-all${am ? 'Amharic-font' : ''}`;
@@ -140,12 +140,12 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 bg-white p-8 rounded-3xl border border-gray-100 shadow-lg">
                 <div>
                     <h2 className="text-2xl font-bold text-[#111111] tracking-tight">About Page Editor</h2>
-                    <p className="text-xs font-bold text-gray-400 mt-1">Content Editor</p>
+                    <p className="text-xs font-bold text-slate-600 mt-1">Content Editor</p>
                 </div>
                 <div className="flex items-center gap-4 flex-wrap">
                     <div className="flex bg-gray-100 p-1 rounded-2xl">
-                        <button onClick={() => setActiveLang('EN')} className={`px-4 py-2 rounded-xl text-xs font-bold  transition-all  ${activeLang === 'EN' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>EN</button>
-                        <button onClick={() => setActiveLang('AM')} className={`px-4 py-2 rounded-xl text-xs font-bold  transition-all  ${activeLang === 'AM' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>AM</button>
+                        <button onClick={() => setActiveLang('EN')} className={`px-4 py-2 rounded-xl text-xs font-bold  transition-all  ${activeLang === 'EN' ? 'bg-white text-blue-600 shadow-md' : 'text-slate-600 hover:text-gray-600'}`}>EN</button>
+                        <button onClick={() => setActiveLang('AM')} className={`px-4 py-2 rounded-xl text-xs font-bold  transition-all  ${activeLang === 'AM' ? 'bg-white text-blue-600 shadow-md' : 'text-slate-600 hover:text-gray-600'}`}>AM</button>
                     </div>
                     {!readOnly ? (
                         <button onClick={handleSave} disabled={isSaving} className="flex items-center bg-blue-600 text-white px-5 py-2.5 rounded-2xl shadow-lg shadow-blue-600/20 hover:bg-blue-700 font-bold text-xs transition-all">
@@ -153,7 +153,7 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             {isSaving ? 'Saving...' : 'Save Changes'}
                         </button>
                     ) : (
-                        <div className="flex items-center gap-2 bg-gray-50 text-gray-400 px-6 py-3 rounded-2xl border border-gray-100 font-bold text-xs">
+                        <div className="flex items-center gap-2 bg-gray-50 text-slate-600 px-6 py-3 rounded-2xl border border-gray-100 font-bold text-xs">
                             <Shield className="h-4 w-4 opacity-50" /> Read-Only
                         </div>
                     )}
@@ -166,7 +166,7 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                     <button
                         key={tab.id}
                         onClick={() => setActiveSection(tab.id as typeof activeSection)}
-                        className={`px-5 py-2 rounded-2xl text-xs font-bold  transition-all  ${activeSection === tab.id ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'bg-gray-100 text-gray-400 hover:text-gray-600'}`}
+                        className={`px-5 py-2 rounded-2xl text-xs font-bold  transition-all  ${activeSection === tab.id ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'bg-gray-100 text-slate-600 hover:text-gray-600'}`}
                     >
                         {tab.label}
                     </button>
@@ -307,10 +307,10 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     {(content.subsectors || []).map((sub, i) => (
                                         <div key={sub.id} className="relative p-8 bg-gray-50 rounded-2xl border border-gray-100 space-y-6 group">
                                             <div className="flex justify-between items-center">
-                                                <span className="text-xs font-bold text-gray-400">Area {i + 1}</span>
+                                                <span className="text-xs font-bold text-slate-600">Area {i + 1}</span>
                                                 {!readOnly && (
                                                     <button aria-label="Delete" onClick={() => deleteSubsector(sub.id)}
-                                                        className="h-8 w-8 bg-white border border-gray-100 text-gray-300 hover:text-red-500 hover:border-red-200 rounded-xl flex items-center justify-center transition-all">
+                                                        className="h-8 w-8 bg-white border border-gray-100 text-slate-600 hover:text-red-500 hover:border-red-200 rounded-xl flex items-center justify-center transition-all">
                                                         <Trash2 className="h-3.5 w-3.5" />
                                                     </button>
                                                 )}
@@ -345,7 +345,7 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 <div className="grid grid-cols-1 gap-8">
                                     {(content.leaders || []).map((leader) => (
                                         <div key={leader.id} className="relative p-8 bg-gray-50 rounded-2xl border border-gray-100 group hover:bg-white hover:shadow-lg transition-all duration-300">
-                                            <button aria-label="Delete" onClick={() => deleteLeader(leader.id)} className="absolute top-6 right-6 h-9 w-9 bg-white text-gray-300 hover:text-red-500 hover:border-red-200 rounded-xl flex items-center justify-center border border-gray-100 opacity-0 group-hover:opacity-100 transition-all"><Trash2 className="h-4 w-4" /></button>
+                                            <button aria-label="Delete" onClick={() => deleteLeader(leader.id)} className="absolute top-6 right-6 h-9 w-9 bg-white text-slate-600 hover:text-red-500 hover:border-red-200 rounded-xl flex items-center justify-center border border-gray-100 opacity-0 group-hover:opacity-100 transition-all"><Trash2 className="h-4 w-4" /></button>
                                             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                                                 <div className="lg:col-span-3 text-center space-y-4">
                                                     <img src={leader.image} className="w-28 h-28 rounded-2xl mx-auto shadow-xl border-4 border-white object-cover" alt="Leader" />
@@ -376,7 +376,7 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                             {/* Hero */}
                             <div className="p-6 bg-gray-50 rounded-2xl border border-gray-100 space-y-4">
-                                <p className="text-xs font-bold text-gray-400">Hero Section</p>
+                                <p className="text-xs font-bold text-slate-600">Hero Section</p>
                                 <div className="grid grid-cols-2 gap-4">
                                     <Field label="Badge (EN)"><input className={inputCls()} value={content.sectionMeta?.heroBadge ?? ''} onChange={e => updateMeta('heroBadge', e.target.value)} /></Field>
                                     <Field label="Badge (AM)"><input className={inputCls(true)} value={content.sectionMeta?.heroBadgeAm ?? ''} onChange={e => updateMeta('heroBadgeAm', e.target.value)} /></Field>
@@ -385,7 +385,7 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                             {/* Strategic Framework */}
                             <div className="p-6 bg-gray-50 rounded-2xl border border-gray-100 space-y-4">
-                                <p className="text-xs font-bold text-gray-400">Strategic Framework Section</p>
+                                <p className="text-xs font-bold text-slate-600">Strategic Framework Section</p>
                                 <div className="grid grid-cols-2 gap-4">
                                     <Field label="Badge (EN)"><input className={inputCls()} value={content.sectionMeta?.frameworkBadge ?? ''} onChange={e => updateMeta('frameworkBadge', e.target.value)} /></Field>
                                     <Field label="Badge (AM)"><input className={inputCls(true)} value={content.sectionMeta?.frameworkBadgeAm ?? ''} onChange={e => updateMeta('frameworkBadgeAm', e.target.value)} /></Field>
@@ -398,7 +398,7 @@ const AboutManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                             {/* Operations & Governance */}
                             <div className="p-6 bg-gray-50 rounded-2xl border border-gray-100 space-y-4">
-                                <p className="text-xs font-bold text-gray-400">Operations & Governance Section</p>
+                                <p className="text-xs font-bold text-slate-600">Operations & Governance Section</p>
                                 <div className="grid grid-cols-2 gap-4">
                                     <Field label="Badge (EN)"><input className={inputCls()} value={content.sectionMeta?.opsBadge ?? ''} onChange={e => updateMeta('opsBadge', e.target.value)} /></Field>
                                     <Field label="Badge (AM)"><input className={inputCls(true)} value={content.sectionMeta?.opsBadgeAm ?? ''} onChange={e => updateMeta('opsBadgeAm', e.target.value)} /></Field>

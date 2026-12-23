@@ -102,7 +102,7 @@ const UserManager = () => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 bg-white p-8 rounded-3xl border border-gray-100 shadow-lg">
                 <div>
                     <h2 className="text-2xl font-bold text-[#111111] tracking-tight">User Management</h2>
-                    <p className="text-xs font-bold text-gray-400 mt-1">Manage admin accounts</p>
+                    <p className="text-xs font-bold text-slate-600 mt-1">Manage admin accounts</p>
                 </div>
                 <button
                     onClick={() => handleOpenModal()}
@@ -126,7 +126,7 @@ const UserManager = () => {
                         <div className="flex justify-between items-start mb-10">
                             <div className={`h-16 w-16 rounded-2xl flex items-center justify-center shadow-inner border transition-colors duration-500 ${user.role === 'admin' ? 'bg-blue-50 border-blue-100 text-blue-600 group-hover:bg-blue-600 group-hover:text-white' :
                                 user.role === 'editor' ? 'bg-indigo-50 border-indigo-100 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white' :
-                                    'bg-gray-50 border-gray-100 text-gray-400 group-hover:bg-[#111111] group-hover:text-white'
+                                    'bg-gray-50 border-gray-100 text-slate-600 group-hover:bg-[#111111] group-hover:text-white'
                                 }`}>
                                 <Users className="h-8 w-8" />
                             </div>
@@ -134,14 +134,14 @@ const UserManager = () => {
                                 <button
                                     onClick={() => handleOpenModal(user)}
                                     aria-label={`Edit ${user.username}`}
-                                    className="h-10 w-10 rounded-xl bg-white text-gray-400 hover:text-blue-600 hover:shadow-xl transition-all flex items-center justify-center border border-gray-100"
+                                    className="h-10 w-10 rounded-xl bg-white text-slate-600 hover:text-blue-600 hover:shadow-xl transition-all flex items-center justify-center border border-gray-100"
                                 >
                                     <Edit2 className="h-4 w-4" />
                                 </button>
                                 <button
                                     onClick={() => setIsDeleting(user.id)}
                                     aria-label={`Delete ${user.username}`}
-                                    className="h-10 w-10 rounded-xl bg-white text-gray-400 hover:text-red-500 hover:shadow-xl transition-all flex items-center justify-center border border-gray-100"
+                                    className="h-10 w-10 rounded-xl bg-white text-slate-600 hover:text-red-500 hover:shadow-xl transition-all flex items-center justify-center border border-gray-100"
                                 >
                                     <Trash2 className="h-4 w-4" />
                                 </button>
@@ -150,14 +150,14 @@ const UserManager = () => {
 
                         <div className="space-y-6">
                             <div>
-                                <div className="text-xs font-bold text-gray-400 mb-1.5">Username</div>
+                                <div className="text-xs font-bold text-slate-600 mb-1.5">Username</div>
                                 <h3 className="text-2xl font-bold text-[#111111] tracking-tight italic leading-none">{user.username}</h3>
                             </div>
                             <div>
-                                <div className="text-xs font-bold text-gray-400 mb-1.5">Role</div>
+                                <div className="text-xs font-bold text-slate-600 mb-1.5">Role</div>
                                 <div className={`inline-flex items-center px-4 py-1.5 rounded-xl text-xs font-bold   border transition-all ${user.role === 'admin' ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-600/20' :
                                     user.role === 'editor' ? 'bg-[#111111] border-[#111111] text-white shadow-lg shadow-gray-900/10' :
-                                        'bg-gray-100 border-gray-200 text-gray-400'
+                                        'bg-gray-100 border-gray-200 text-slate-600'
                                     }`}>
                                     <Shield className="h-3 w-3 mr-2" /> {user.role}
                                 </div>
@@ -166,8 +166,8 @@ const UserManager = () => {
                                     {user.mfaEnabled && <button type="button" onClick={() => resetMfa(user)} className="min-h-8 font-semibold text-emerald-800 underline">Reset</button>}
                                 </p>
                             </div>
-                            <div className="flex items-center text-xs font-bold text-gray-500 pt-6 border-t border-gray-50 italic opacity-80">
-                                <Mail className="h-3.5 w-3.5 mr-3 text-gray-300" /> {user.email}
+                            <div className="flex items-center text-xs font-bold text-slate-600 pt-6 border-t border-gray-50 italic opacity-80">
+                                <Mail className="h-3.5 w-3.5 mr-3 text-slate-600" /> {user.email}
                             </div>
                         </div>
                     </motion.div>

@@ -2,7 +2,7 @@ import { pickLang } from '../lib/utils';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from '../components/common/LocalizedLink';
-import { Search, ArrowRight, Calendar, Sparkles, Binary } from 'lucide-react';
+import { ArrowRight, Calendar, Binary } from 'lucide-react';
 import { newsService, type NewsContent } from '../services/newsService';
 import { useTranslation } from 'react-i18next';
 import { clsx, type ClassValue } from 'clsx';
@@ -10,6 +10,7 @@ import { twMerge } from 'tailwind-merge';
 import Pagination from '../components/ui/Pagination';
 import EmptyState from '../components/ui/EmptyState';
 import Button from '../components/ui/Button';
+import { TextField, SelectField } from '../components/ui/Field';
 import { Skeleton, LoadingRegion } from '../components/ui/Skeleton';
 
 const PAGE_SIZE = 9;
@@ -24,6 +25,8 @@ const News = () => {
     const [content, setContent] = useState<NewsContent | null>(null);
     const [searchQuery, setSearchQuery] = useState('');
     const [page, setPage] = useState(1);
+    const [category, setCategory] = useState('ALL');
+    const [year, setYear] = useState('ALL');
 
     useEffect(() => {
         const fetchContent = async () => {
@@ -36,13 +39,19 @@ const News = () => {
 
     const isReady = !!content;
 
-    const filteredNews = content?.items.filter(item =>
-        item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (item.titleAm && item.titleAm.includes(searchQuery))
-    ) || [];
+    const yearOf = (d: string) => (d.match(/\b(19|20)\d{2}\b/) || [''])[0];
+    const q = searchQuery.trim().toLowerCase();
+    const categories = Array.from(new Set((content?.items ?? []).map(i => i.category).filter(Boolean)));
+    const years = Array.from(new Set((content?.items ?? []).map(i => yearOf(i.date)).filter(Boolean))).sort().reverse();
+    const filtersActive = !!q || category !== 'ALL' || year !== 'ALL';
+    const filteredNews = (content?.items ?? []).filter(item =>
+        (!q || item.title.toLowerCase().includes(q) || (item.titleAm ?? '').toLowerCase().includes(q)) &&
+        (category === 'ALL' || item.category === category) &&
+        (year === 'ALL' || yearOf(item.date) === year)
+    );
 
     const featuredNews = filteredNews[0];
-    const gridItems = filteredNews.slice(searchQuery ? 0 : 1);
+    const gridItems = filteredNews.slice(filtersActive ? 0 : 1);
     const pageCount = Math.max(1, Math.ceil(gridItems.length / PAGE_SIZE));
     const currentPage = Math.min(page, pageCount);
     const pageItems = gridItems.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
@@ -51,67 +60,58 @@ const News = () => {
     return (
         <div className="min-h-screen bg-white">
             
-            {/* ── News Header & Search ── */}
-            <section className="relative pt-24 pb-28 lg:pt-32 lg:pb-36 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-emerald-50/50 to-white" />
-                <div className="absolute inset-0 dot-grid opacity-50 z-0 pointer-events-none" />
-                <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-emerald-600/5 blur-[150px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
-                
-                <div className="compact-container relative z-10">
-                    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12">
-                        <motion.div
-                            initial={{ opacity: 0, x: -40 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.8 }}
-                            className="max-w-3xl"
-                        >
-                            <div className="badge-green mb-8">
-                                <Sparkles className="h-3 w-3 text-emerald-700" />
-                                <span className={cn('font-mono text-xs', isAmharic && 'Amharic-font text-xs')}>
-                                    {isAmharic ? 'ወቅታዊ መረጃዎች' : 'Institutional News Feed'}
-                                </span>
-                            </div>
-
-                            <h1 className={cn(
-                                "font-bold text-slate-900 leading-tight mb-10",
-                                isAmharic ? "Amharic-font text-4xl md:text-6xl lg:text-7xl leading-[1.2]" : "text-5xl md:text-7xl lg:text-8xl tracking-tight"
-                            )}>
-                                {isReady ? ((pickLang(isAmharic, content.header.titleAm, content.header.title)) || content.header.title || "Institutional News") : "Institutional News"}
-                            </h1>
-                            <p className={cn(
-                                "text-xl md:text-2xl text-slate-600 font-medium leading-relaxed max-w-xl border-l-4 border-emerald-600 pl-10",
-                                isAmharic && "Amharic-font"
-                            )}>
-                                {isReady ? (pickLang(isAmharic, content.header.subtitleAm, content.header.subtitle)) : "Stay informed with our latest research and updates."}
-                            </p>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            className="relative lg:w-[450px] group"
-                        >
-                            <div className="absolute inset-y-0 left-6 flex items-center pointer-events-none">
-                                <Search className="h-4 w-4 text-emerald-700 group-focus-within:scale-110 transition-transform" />
-                            </div>
-                            <input
-                                type="text"
-                                value={searchQuery}
-                                onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
-                                placeholder={t('pages.news.query')}
-                                className={cn(
-                                    "w-full bg-white border border-emerald-100 rounded-2xl pl-16 pr-8 py-5 text-slate-900 font-bold text-sm focus:ring-4 focus:ring-emerald-50 focus:border-emerald-600 outline-none transition-all shadow-sm",
-                                    isAmharic && "Amharic-font"
-                                )}
-                            />
-                        </motion.div>
+            {/* ── Header and filters ── */}
+            <section className="bg-emerald-50/60 pb-8 pt-28 lg:pb-10 lg:pt-36">
+                <div className="compact-container">
+                    <h1 className={cn(
+                        'mb-4 font-bold leading-tight text-slate-900',
+                        isAmharic ? 'Amharic-font text-3xl md:text-4xl lg:text-5xl' : 'text-4xl md:text-5xl tracking-tight'
+                    )}>
+                        {isReady ? (pickLang(isAmharic, content.header.titleAm, content.header.title) || content.header.title) : t('pages.news.title')}
+                    </h1>
+                    <p className={cn('mb-6 min-h-[3.75rem] max-w-2xl text-lg leading-relaxed text-slate-700', isAmharic && 'Amharic-font')}>
+                        {isReady ? pickLang(isAmharic, content.header.subtitleAm, content.header.subtitle) : '\u00a0'}
+                    </p>
+                    <div className="grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-[2fr_1fr]">
+                        <TextField
+                            label={t('pages.news.query')}
+                            type="search"
+                            value={searchQuery}
+                            onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
+                            placeholder={t('pages.news.query')}
+                        />
+                        {years.length > 1 && (
+                            <SelectField label={t('newsFilters.year')} value={year} onChange={(e) => { setYear(e.target.value); setPage(1); }}>
+                                <option value="ALL">{t('serviceDetail.all')}</option>
+                                {years.map(y => <option key={y} value={y}>{y}</option>)}
+                            </SelectField>
+                        )}
                     </div>
+                    {categories.length > 1 && (
+                        <div role="group" aria-label={t('newsFilters.category')} className="mt-4 flex flex-wrap gap-2">
+                            {['ALL', ...categories].map(c => (
+                                <button
+                                    key={c}
+                                    type="button"
+                                    aria-pressed={category === c}
+                                    onClick={() => { setCategory(c); setPage(1); }}
+                                    className={cn(
+                                        'min-h-11 rounded-xl border px-5 text-sm font-semibold transition-colors',
+                                        category === c ? 'border-emerald-700 bg-emerald-700 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300',
+                                        isAmharic && 'Amharic-font'
+                                    )}
+                                >
+                                    {c === 'ALL' ? t('serviceDetail.all') : c}
+                                </button>
+                            ))}
+                        </div>
+                    )}
                 </div>
             </section>
 
             <div className="compact-container py-24 relative z-10">
                 {/* ── Featured Story ── */}
-                {!searchQuery && (
+                {!filtersActive && (
                     isReady ? (
                         featuredNews && (
                             <motion.div
@@ -264,7 +264,7 @@ const News = () => {
                     <EmptyState
                         title={t('ui.noResultsTitle')}
                         description={t('ui.noResultsText')}
-                        action={searchQuery ? <Button variant="secondary" onClick={() => { setSearchQuery(''); setPage(1); }}>{t('ui.clearFilters')}</Button> : undefined}
+                        action={filtersActive ? <Button variant="secondary" onClick={() => { setSearchQuery(''); setCategory('ALL'); setYear('ALL'); setPage(1); }}>{t('ui.clearFilters')}</Button> : undefined}
                     />
                 )}
 

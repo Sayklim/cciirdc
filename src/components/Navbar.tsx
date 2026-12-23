@@ -94,7 +94,10 @@ const Navbar = () => {
                             )}
                         >
                             <img
-                                src={brand?.logoUrl || "/logo.png"}
+                                src={brand?.logoUrl || "/logo-96.png"}
+                                srcSet={brand?.logoUrl ? undefined : "/logo-96.png 1x, /logo-192.png 2x"}
+                                width={56}
+                                height={56}
                                 alt=""
                                 className="h-full w-full object-contain"
                             />

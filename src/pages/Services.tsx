@@ -3,10 +3,8 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from '../components/common/LocalizedLink';
 import {
-    Cpu,
     Shield,
     Database,
-    Binary,
     Activity,
     Settings,
     Zap,
@@ -30,6 +28,7 @@ const Services = () => {
     const { t, i18n } = useTranslation();
     const isAmharic = i18n.language === 'am';
     const [content, setContent] = useState<ServiceContent | null>(null);
+    const [activeTag, setActiveTag] = useState('ALL');
 
     useEffect(() => {
         const fetchContent = async () => {
@@ -51,90 +50,38 @@ const Services = () => {
     };
 
     const isReady = !!content;
+    const TAG_KEYS: Record<string, string> = { 'R&D': 'rd', Technical: 'technical', Capacity: 'capacity', Support: 'support' };
+    const presentTags = Array.from(new Set((content?.items ?? []).map(i => i.tag).filter(Boolean)));
+    const visibleItems = (content?.items ?? []).filter(i => activeTag === 'ALL' || i.tag === activeTag);
+    const tagLabel = (tag: string) => TAG_KEYS[tag] ? t(`serviceDetail.tags.${TAG_KEYS[tag]}`) : tag;
 
     return (
         <div className="min-h-screen bg-white">
             
-            {/* ── Hero Section ── */}
-            <section className="relative pt-24 pb-32 lg:pt-32 lg:pb-44 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-emerald-50/50 to-white" />
-                <div className="absolute inset-0 dot-grid opacity-50 z-0 pointer-events-none" />
-                <div className="absolute top-0 right-0 w-[1000px] h-[1000px] bg-emerald-600/5 blur-[150px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
-                
-                <div className="compact-container relative z-10">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-32 items-center">
-                        <motion.div
-                            initial={{ opacity: 0, x: -40 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                        >
-                            <div className="badge-green mb-10">
-                                <span className={cn('font-mono text-xs', isAmharic && 'Amharic-font text-xs')}>
-                                    {isAmharic ? 'የአገልግሎት ማዕቀፍ' : 'Technical Service Overview'}
-                                </span>
-                            </div>
-
-                            <h1 className={cn(
-                                "font-bold text-slate-900 leading-tight mb-10",
-                                isAmharic ? "Amharic-font text-4xl md:text-6xl lg:text-7xl leading-[1.2]" : "text-6xl md:text-8xl lg:text-9xl tracking-tight"
-                            )}>
-                                {isReady ? (pickLang(isAmharic, content.header.titleAm, content.header.title)) : "Institutional Services"}
-                            </h1>
-
-                            <p className={cn(
-                                "text-xl md:text-2xl text-slate-600 font-medium leading-relaxed mb-12 max-w-xl border-l-4 border-emerald-600 pl-10",
-                                isAmharic && "Amharic-font"
-                            )}>
-                                {isReady ? (pickLang(isAmharic, content.header.subtitleAm, content.header.subtitle)) : "Explore our range of specialized industrial solutions."}
-                            </p>
-
-                            <motion.button
-                                whileHover={{ scale: 1.05, y: -4 }}
-                                whileTap={{ scale: 0.95 }}
-                                className="btn-primary text-sm font-semibold px-12 py-5"
-                                onClick={() => document.getElementById('matrix')?.scrollIntoView({ behavior: 'smooth' })}
-                            >
-                                {isAmharic ? "አገልግሎቶችን ያስሱ" : "Explore Matrix"}
-                                <ChevronRight className="h-5 w-5" />
-                            </motion.button>
-                        </motion.div>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 relative">
-                            {[
-                                { icon: <Cpu className="h-10 w-10" />, label: isAmharic ? 'ተቋማዊ አቅም' : 'Core Capacity', val: "100%", sub: isAmharic ? 'ምርምር' : "RESEARCH", color: "from-emerald-600 to-teal-500" },
-                                { icon: <Binary className="h-10 w-10" />, label: isAmharic ? 'የዘርፉ ዕውቀት' : 'Sector Insights', val: "Level A", sub: isAmharic ? 'ፈጠራ' : "INNOVATION", color: "from-amber-500 to-orange-400" }
-                            ].map((stat, i) => (
-                                <motion.div
-                                    key={i}
-                                    initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                                    transition={{ delay: 0.4 + (i * 0.15), duration: 0.7 }}
-                                    className="sci-card p-10 flex flex-col justify-center text-center group bg-white border-emerald-50 shadow-lg"
-                                >
-                                    <div className={cn(
-                                        "mb-6 mx-auto h-20 w-20 rounded-2xl flex items-center justify-center text-white bg-gradient-to-br shadow-xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6",
-                                        stat.color
-                                    )}>
-                                        {stat.icon}
-                                    </div>
-                                    <div className={cn("font-mono text-xs text-slate-500 mb-4 font-bold", isAmharic && "Amharic-font")}>
-                                        {stat.label}
-                                    </div>
-                                    <div className="text-2xl font-bold text-slate-900 tracking-tight mb-1">
-                                        {stat.val}
-                                    </div>
-                                    <div className="text-xs font-bold text-emerald-700">
-                                        {stat.sub}
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
+            {/* ── Header ── */}
+            <section className="bg-emerald-50/60 pb-10 pt-28 lg:pb-14 lg:pt-36">
+                <div className="compact-container">
+                    <h1 className={cn(
+                        'mb-4 font-bold leading-tight text-slate-900',
+                        isAmharic ? 'Amharic-font text-3xl md:text-4xl lg:text-5xl' : 'text-4xl md:text-5xl tracking-tight'
+                    )}>
+                        {isReady ? pickLang(isAmharic, content.header.titleAm, content.header.title) : t('pages.services.title')}
+                    </h1>
+                    <p className={cn('mb-6 min-h-[3.75rem] max-w-2xl text-lg leading-relaxed text-slate-700', isAmharic && 'Amharic-font')}>
+                        {isReady ? pickLang(isAmharic, content.header.subtitleAm, content.header.subtitle) : '\u00a0'}
+                    </p>
+                    <Link
+                        to="/contact"
+                        className={cn('inline-flex min-h-12 items-center gap-2 rounded-xl bg-emerald-700 px-7 text-base font-semibold text-white hover:bg-emerald-800', isAmharic && 'Amharic-font')}
+                    >
+                        {t('nav.request_service')}
+                        <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                 </div>
             </section>
 
             {/* ── Service Matrix Grid ── */}
-            <section id="matrix" className="py-32 relative bg-slate-50/50">
+            <section id="matrix" className="py-12 lg:py-16 relative bg-slate-50/50">
                 <div className="compact-container relative z-10">
                     <header className="mb-24 text-center max-w-2xl mx-auto">
                         <div className="badge-green mx-auto mb-6">
@@ -151,8 +98,32 @@ const Services = () => {
                         <div className="h-1.5 w-20 bg-gradient-to-r from-emerald-600 to-teal-500 mx-auto rounded-full" />
                     </header>
 
+                    {!isReady && <div aria-hidden="true" className="mb-10 min-h-11" />}
+                    {isReady && presentTags.length > 1 && (
+                        <div role="group" aria-label={t('serviceDetail.filterLabel')} className="mb-10 flex flex-wrap justify-center gap-2">
+                            {['ALL', ...presentTags].map(tag => (
+                                <button
+                                    key={tag}
+                                    type="button"
+                                    aria-pressed={activeTag === tag}
+                                    onClick={() => setActiveTag(tag)}
+                                    className={cn(
+                                        'min-h-11 rounded-xl border px-5 text-sm font-semibold transition-colors',
+                                        activeTag === tag ? 'border-emerald-700 bg-emerald-700 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300',
+                                        isAmharic && 'Amharic-font'
+                                    )}
+                                >
+                                    {tag === 'ALL' ? t('serviceDetail.all') : tagLabel(tag)}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                    {isReady && (
+                        <p role="status" className="sr-only">{t('serviceDetail.count', { count: visibleItems.length })}</p>
+                    )}
+
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-                        {isReady ? content.items.map((service, i) => (
+                        {isReady ? visibleItems.map((service, i) => (
                             <motion.div
                                 key={service.id}
                                 initial={{ opacity: 0, y: 30 }}
@@ -228,7 +199,7 @@ const Services = () => {
             </section>
 
             {/* ── Requisition Briefing Section ── */}
-            <section className="py-32 relative overflow-hidden">
+            <section className="py-16 lg:py-20 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-emerald-50 blur-[100px] rounded-full translate-x-1/2 pointer-events-none" />
                 
                 <div className="compact-container relative z-10">

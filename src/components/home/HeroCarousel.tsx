@@ -20,6 +20,14 @@ const HeroCarousel = ({ content }: { content: HomeContent | null }) => {
     const [currentSlide, setCurrentSlide] = useState(0);
     const [paused, setPaused] = useState(true); // No autoplay by default (WCAG 2.2.2); the visitor can press play
     const isAmharic = i18n.language === 'am';
+    // The slide picture is a faint background: load it after the page has painted so it never competes with the headline
+    const [bgReady, setBgReady] = useState(false);
+    useEffect(() => {
+        const show = () => setBgReady(true);
+        if (document.readyState === 'complete') { const id = window.setTimeout(show, 300); return () => window.clearTimeout(id); }
+        window.addEventListener('load', show, { once: true });
+        return () => window.removeEventListener('load', show);
+    }, []);
 
     useEffect(() => {
         if (!content?.heroSlides?.length || paused) return;
@@ -56,11 +64,15 @@ const HeroCarousel = ({ content }: { content: HomeContent | null }) => {
                     transition={{ duration: 0.6 }}
                     className="absolute inset-0 z-0"
                 >
-                    <img
-                        src={slides[currentSlide].image}
-                        alt=""
-                        className="h-full w-full object-cover opacity-[0.15] mix-blend-luminosity"
-                    />
+                    {bgReady && (
+                        <img
+                            src={slides[currentSlide].image}
+                            alt=""
+                            decoding="async"
+                            fetchPriority="low"
+                            className="h-full w-full object-cover opacity-[0.15] mix-blend-luminosity"
+                        />
+                    )}
                 </motion.div>
             </AnimatePresence>
 

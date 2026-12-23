@@ -65,7 +65,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 bg-white p-10 rounded-3xl border border-gray-100 shadow-xl relative overflow-hidden">
                                 <div className="relative z-10">
                     <h2 className="text-3xl font-bold text-[#111111] tracking-tight mb-2">Contact Page Editor</h2>
-                    <p className="text-xs font-bold text-gray-400 flex items-center">
+                    <p className="text-xs font-bold text-slate-600 flex items-center">
                         <Activity className="h-3 w-3 mr-2 text-blue-600" /> Content Editor
                     </p>
                 </div>
@@ -73,13 +73,13 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                     <div className="flex bg-gray-50 p-1.5 rounded-2xl border border-gray-100 shadow-inner">
                         <button
                             onClick={() => setActiveLang('EN')}
-                            className={`px-6 py-2.5 rounded-xl text-xs font-bold transition-all  ${activeLang === 'EN' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}
+                            className={`px-6 py-2.5 rounded-xl text-xs font-bold transition-all  ${activeLang === 'EN' ? 'bg-white text-blue-600 shadow-md' : 'text-slate-600 hover:text-gray-600'}`}
                         >
                             EN
                         </button>
                         <button
                             onClick={() => setActiveLang('AM')}
-                            className={`px-6 py-2.5 rounded-xl text-xs font-bold transition-all  ${activeLang === 'AM' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}
+                            className={`px-6 py-2.5 rounded-xl text-xs font-bold transition-all  ${activeLang === 'AM' ? 'bg-white text-blue-600 shadow-md' : 'text-slate-600 hover:text-gray-600'}`}
                         >
                             AM
                         </button>
@@ -98,7 +98,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             {isSaving ? 'Saving...' : 'Save Changes'}
                         </button>
                     ) : (
-                        <div className="flex items-center bg-gray-50 text-gray-400 px-8 py-4 rounded-2xl border border-gray-100 font-bold text-xs">
+                        <div className="flex items-center bg-gray-50 text-slate-600 px-8 py-4 rounded-2xl border border-gray-100 font-bold text-xs">
                             <Shield className="h-4 w-4 mr-3 opacity-50" /> Read-Only
                         </div>
                     )}
@@ -117,11 +117,11 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         onClick={() => setActiveSection(tab.id as typeof activeSection)}
                         className={`flex items-center p-8 rounded-2xl border transition-all ${activeSection === tab.id ? 'bg-white border-blue-600 shadow-xl' : 'bg-gray-50 border-transparent hover:border-gray-200'}`}
                     >
-                        <div className={`h-12 w-12 rounded-2xl flex items-center justify-center mr-6 transition-all ${activeSection === tab.id ? 'bg-blue-600 text-white shadow-xl shadow-blue-600/20' : 'bg-white text-gray-400 border border-gray-100 shadow-sm'}`}>
+                        <div className={`h-12 w-12 rounded-2xl flex items-center justify-center mr-6 transition-all ${activeSection === tab.id ? 'bg-blue-600 text-white shadow-xl shadow-blue-600/20' : 'bg-white text-slate-600 border border-gray-100 shadow-sm'}`}>
                             {tab.icon}
                         </div>
                         <div className="text-left">
-                            <h3 className={`text-xs font-bold   ${activeSection === tab.id ? 'text-[#111111]' : 'text-gray-400'}`}>{tab.label}</h3>
+                            <h3 className={`text-xs font-bold   ${activeSection === tab.id ? 'text-[#111111]' : 'text-slate-600'}`}>{tab.label}</h3>
                             <div className={`h-1 w-8 rounded-full mt-3 transition-all ${activeSection === tab.id ? 'bg-blue-600' : 'bg-transparent'}`}></div>
                         </div>
                     </button>
@@ -140,7 +140,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                     {activeSection === 'header' && (
                         <div className="space-y-8">
                             <div className="space-y-6">
-                                <label className="text-xs font-bold text-gray-400 ml-1">Page Title</label>
+                                <label className="text-xs font-bold text-slate-600 ml-1">Page Title</label>
                                 <input aria-label="Page Title"
                                     type="text"
                                     value={isAmharic ? content.header.titleAm : content.header.title}
@@ -149,7 +149,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 />
                             </div>
                             <div className="space-y-6">
-                                <label className="text-xs font-bold text-gray-400 ml-1">Subtitle</label>
+                                <label className="text-xs font-bold text-slate-600 ml-1">Subtitle</label>
                                 <textarea aria-label="Subtitle"
                                     rows={4}
                                     value={isAmharic ? content.header.subtitleAm : content.header.subtitle}
@@ -175,7 +175,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         placeholder="Label"
                                         value={isAmharic ? content.details.hq.titleAm : content.details.hq.title}
                                         onChange={(e) => updateNestedField('details', 'hq', isAmharic ? 'titleAm' : 'title', e.target.value)}
-                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-gray-400   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-slate-600   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                     />
                                     <input aria-label="Address"
                                         type="text"
@@ -188,7 +188,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                                 <div className="p-8 bg-gray-50/50 rounded-2xl border border-gray-100 space-y-6 group hover:bg-white hover:shadow-xl transition-all duration-500">
                                     <div className="flex items-center space-x-4 mb-2">
-                                        <div className="h-10 w-10 bg-white rounded-xl flex items-center justify-center shadow-sm border border-gray-100 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                                        <div className="h-10 w-10 bg-white rounded-xl flex items-center justify-center shadow-sm border border-gray-100 text-emerald-800 group-hover:bg-emerald-600 group-hover:text-white transition-all">
                                             <Phone className="h-5 w-5" />
                                         </div>
                                         <h3 className="text-xs font-bold text-[#111111]">Phone</h3>
@@ -197,7 +197,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         type="text"
                                         value={isAmharic ? content.details.hotline.titleAm : content.details.hotline.title}
                                         onChange={(e) => updateNestedField('details', 'hotline', isAmharic ? 'titleAm' : 'title', e.target.value)}
-                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-gray-400   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-slate-600   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                     />
                                     <input aria-label="Phone text"
                                         type="text"
@@ -218,7 +218,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         type="text"
                                         value={isAmharic ? content.details.email.titleAm : content.details.email.title}
                                         onChange={(e) => updateNestedField('details', 'email', isAmharic ? 'titleAm' : 'title', e.target.value)}
-                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-gray-400   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-slate-600   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                     />
                                     <input aria-label="Email text"
                                         type="text"
@@ -239,7 +239,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         type="text"
                                         value={isAmharic ? content.details.digital.titleAm : content.details.digital.title}
                                         onChange={(e) => updateNestedField('details', 'digital', isAmharic ? 'titleAm' : 'title', e.target.value)}
-                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-gray-400   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3 text-xs font-bold text-slate-600   focus:ring-1 focus:ring-blue-600/20 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                     />
                                     <input aria-label="Website text"
                                         type="text"
@@ -250,17 +250,40 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 </div>
                             </div>
 
+                            {/* Opening hours and map (optional; shown on the public Contact page only when filled in) */}
+                            <div className="mt-12 space-y-4 rounded-3xl border border-gray-100 bg-white p-8 shadow-sm">
+                                <h3 className="text-sm font-bold text-[#111111]">Opening hours and map (optional)</h3>
+                                <label className="block space-y-2">
+                                    <span className="text-xs font-bold text-slate-600">{isAmharic ? 'Opening hours (Amharic)' : 'Opening hours (English)'}</span>
+                                    <textarea
+                                        rows={3}
+                                        value={(isAmharic ? content.hoursAm : content.hours) ?? ''}
+                                        onChange={(e) => setContent({ ...content, [isAmharic ? 'hoursAm' : 'hours']: e.target.value })}
+                                        className={`w-full rounded-2xl border border-gray-100 bg-white px-6 py-4 text-sm font-bold text-[#111111] shadow-sm outline-none ${isAmharic ? 'Amharic-font' : ''}`}
+                                    />
+                                </label>
+                                <label className="block space-y-2">
+                                    <span className="text-xs font-bold text-slate-600">Map link (full address starting with https://)</span>
+                                    <input
+                                        type="url"
+                                        value={content.mapUrl ?? ''}
+                                        onChange={(e) => setContent({ ...content, mapUrl: e.target.value })}
+                                        className="w-full rounded-2xl border border-gray-100 bg-white px-6 py-4 text-sm font-bold text-[#111111] shadow-sm outline-none"
+                                    />
+                                </label>
+                            </div>
+
                             {/* Direct Access Promo */}
                             <div className="mt-12 p-12 bg-[#111111] rounded-3xl text-white relative overflow-hidden group">
                                 <div className="absolute top-0 right-0 w-80 h-80 bg-blue-600/10 blur-[100px] pointer-events-none group-hover:bg-blue-600/20 transition-all duration-700"></div>
                                 <div className="relative z-10 space-y-10">
                                     <div className="flex items-center space-x-4">
                                         <div className="h-1 w-10 bg-blue-600"></div>
-                                        <h3 className="text-xs font-bold text-blue-500">Call-to-Action Banner</h3>
+                                        <h3 className="text-xs font-bold text-blue-700">Call-to-Action Banner</h3>
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                                         <div className="space-y-4">
-                                            <label className="text-xs font-bold text-white/30 ml-1">Heading</label>
+                                            <label className="text-xs font-bold text-white/80 ml-1">Heading</label>
                                             <input aria-label="Heading"
                                                 type="text"
                                                 value={isAmharic ? content.directAccess.titleAm : content.directAccess.title}
@@ -269,17 +292,17 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             />
                                         </div>
                                         <div className="space-y-4">
-                                            <label className="text-xs font-bold text-white/30 ml-1">Description</label>
+                                            <label className="text-xs font-bold text-white/80 ml-1">Description</label>
                                             <textarea aria-label="Description"
                                                 rows={2}
                                                 value={isAmharic ? content.directAccess.descAm : content.directAccess.desc}
                                                 onChange={(e) => updateField('directAccess', isAmharic ? 'descAm' : 'desc', e.target.value)}
-                                                className={`w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm font-bold text-white/60 leading-relaxed resize-none focus:ring-1 focus:ring-blue-600/40 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
+                                                className={`w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm font-bold text-white/80 leading-relaxed resize-none focus:ring-1 focus:ring-blue-600/40 outline-none transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                             />
                                         </div>
                                     </div>
                                     <div className="space-y-4">
-                                        <label className="text-xs font-bold text-white/30 ml-1">Button Label</label>
+                                        <label className="text-xs font-bold text-white/80 ml-1">Button Label</label>
                                         <input aria-label="Button Label"
                                             type="text"
                                             value={isAmharic ? content.directAccess.ctaAm : content.directAccess.cta}
@@ -295,7 +318,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                     {activeSection === 'form' && (
                         <div className="space-y-8">
                             <div className="space-y-6">
-                                <label className="text-xs font-bold text-gray-400 ml-1">Form Title</label>
+                                <label className="text-xs font-bold text-slate-600 ml-1">Form Title</label>
                                 <input aria-label="Form Title"
                                     type="text"
                                     value={isAmharic ? content.form.titleAm : content.form.title}
@@ -312,7 +335,7 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     </h3>
                                     {Object.keys(content.form.labels).filter(k => !k.endsWith('Am')).map(labelKey => (
                                         <div key={labelKey} className="space-y-3">
-                                            <label className="text-xs font-bold text-gray-400 ml-1">{labelKey}</label>
+                                            <label className="text-xs font-bold text-slate-600 ml-1">{labelKey}</label>
                                             <input aria-label={`Field label: ${labelKey}`}
                                                 type="text"
                                                 value={(content.form.labels as Record<string, string>)[isAmharic ? `${labelKey}Am` : labelKey]}
@@ -330,12 +353,12 @@ const ContactManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     </h3>
                                     {Object.keys(content.form.placeholders).filter(k => !k.endsWith('Am')).map(pk => (
                                         <div key={pk} className="space-y-3">
-                                            <label className="text-xs font-bold text-gray-400 ml-1">{pk}</label>
+                                            <label className="text-xs font-bold text-slate-600 ml-1">{pk}</label>
                                             <input aria-label={`Placeholder: ${pk}`}
                                                 type="text"
                                                 value={(content.form.placeholders as Record<string, string>)[isAmharic ? `${pk}Am` : pk]}
                                                 onChange={(e) => updateNestedField('form', 'placeholders', isAmharic ? `${pk}Am` : pk, e.target.value)}
-                                                className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3.5 text-sm font-bold text-gray-500 italic outline-none focus:ring-1 focus:ring-indigo-600/20 transition-all ${isAmharic ? 'Amharic-font' : ''}`}
+                                                className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-6 py-3.5 text-sm font-bold text-slate-600 italic outline-none focus:ring-1 focus:ring-indigo-600/20 transition-all ${isAmharic ? 'Amharic-font' : ''}`}
                                             />
                                         </div>
                                     ))}

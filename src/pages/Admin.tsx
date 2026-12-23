@@ -86,7 +86,7 @@ const Admin = () => {
             value: counts.news,
             change: 'Published Updates',
             icon: <Newspaper className="h-5 w-5" />,
-            accent: 'text-emerald-600',
+            accent: 'text-emerald-800',
             bg: 'bg-emerald-50',
         },
         {
@@ -94,7 +94,7 @@ const Admin = () => {
             value: counts.resources,
             change: 'Resource Assets',
             icon: <Database className="h-5 w-5" />,
-            accent: 'text-amber-600',
+            accent: 'text-amber-800',
             bg: 'bg-amber-50',
         },
         {
@@ -102,44 +102,57 @@ const Admin = () => {
             value: counts.feedback,
             change: 'Citizen Inquiries',
             icon: <MessageSquare className="h-5 w-5" />,
-            accent: 'text-teal-600',
+            accent: 'text-teal-800',
             bg: 'bg-teal-50',
         },
     ];
 
     const navGroups = [
         {
-            label: 'Analytics',
+            label: 'Overview',
             items: [
                 { id: 'overview', icon: <BarChart3 className="h-4 w-4" />, label: 'Dashboard', roles: ['admin', 'editor', 'guest'] },
             ],
         },
         {
-            label: 'Content Strategy',
+            label: 'Content',
             items: [
-                { id: 'news', icon: <Newspaper className="h-4 w-4" />, label: 'News Center', roles: ['admin', 'editor', 'guest'] },
-                { id: 'home', icon: <Home className="h-4 w-4" />, label: 'Home System', roles: ['admin', 'guest'] },
-                { id: 'about', icon: <Info className="h-4 w-4" />, label: 'About Institutional', roles: ['admin', 'guest'] },
-                { id: 'contact', icon: <Phone className="h-4 w-4" />, label: 'Contact Node', roles: ['admin', 'guest'] },
-                { id: 'downloads', icon: <FileUp className="h-4 w-4" />, label: 'Resource Hub', roles: ['admin', 'editor', 'guest'] },
-                { id: 'services', icon: <Settings className="h-4 w-4" />, label: 'Service Matrix', roles: ['admin', 'editor', 'guest'] },
-                { id: 'gallery', icon: <Camera className="h-4 w-4" />, label: 'Visual Archive', roles: ['admin', 'editor', 'guest'] },
-                { id: 'footer', icon: <Globe className="h-4 w-4" />, label: 'Global Footer', roles: ['admin', 'guest'] },
-                { id: 'workflow', icon: <Activity className="h-4 w-4" />, label: 'Review & Trash', roles: ['admin', 'editor'] },
-                { id: 'media', icon: <Camera className="h-4 w-4" />, label: 'Media Library', roles: ['admin', 'editor'] },
+                { id: 'news', icon: <Newspaper className="h-4 w-4" />, label: 'News', roles: ['admin', 'editor', 'guest'] },
+                { id: 'services', icon: <Settings className="h-4 w-4" />, label: 'Services', roles: ['admin', 'editor', 'guest'] },
+                { id: 'downloads', icon: <FileUp className="h-4 w-4" />, label: 'Resources (documents)', roles: ['admin', 'editor', 'guest'] },
+                { id: 'gallery', icon: <Camera className="h-4 w-4" />, label: 'Gallery', roles: ['admin', 'editor', 'guest'] },
+                { id: 'workflow', icon: <Activity className="h-4 w-4" />, label: 'Review and trash', roles: ['admin', 'editor'] },
             ],
         },
         {
-            label: 'System Governance',
+            label: 'Pages',
             items: [
-                { id: 'users', icon: <Shield className="h-4 w-4" />, label: 'User Control', roles: ['admin'] },
-                { id: 'audit', icon: <Lock className="h-4 w-4" />, label: 'Activity Log', roles: ['admin'] },
+                { id: 'home', icon: <Home className="h-4 w-4" />, label: 'Home page', roles: ['admin', 'guest'] },
+                { id: 'about', icon: <Info className="h-4 w-4" />, label: 'About page', roles: ['admin', 'guest'] },
+                { id: 'contact', icon: <Phone className="h-4 w-4" />, label: 'Contact page', roles: ['admin', 'guest'] },
+                { id: 'footer', icon: <Globe className="h-4 w-4" />, label: 'Footer and links', roles: ['admin', 'guest'] },
+            ],
+        },
+        {
+            label: 'Media and messages',
+            items: [
+                { id: 'media', icon: <Camera className="h-4 w-4" />, label: 'Media library', roles: ['admin', 'editor'] },
                 { id: 'messages', icon: <Mail className="h-4 w-4" />, label: 'Messages', roles: ['admin', 'editor'] },
-                { id: 'feedback', icon: <Activity className="h-4 w-4" />, label: 'Feedback Inbox', roles: ['admin'] },
-                { id: 'security', icon: <Lock className="h-4 w-4" />, label: 'Access Security', roles: ['admin', 'editor', 'guest'] },
+                { id: 'feedback', icon: <MessageSquare className="h-4 w-4" />, label: 'Feedback', roles: ['admin'] },
+            ],
+        },
+        {
+            label: 'Users and security',
+            items: [
+                { id: 'users', icon: <Shield className="h-4 w-4" />, label: 'Users', roles: ['admin'] },
+                { id: 'audit', icon: <FlaskConical className="h-4 w-4" />, label: 'Activity log', roles: ['admin'] },
+                { id: 'security', icon: <Lock className="h-4 w-4" />, label: 'My security (2-step sign-in)', roles: ['admin', 'editor', 'guest'] },
             ],
         },
     ];
+    const allowedGroups = navGroups
+        .map(g => ({ ...g, items: g.items.filter(i => i.roles.includes(user.role)) }))
+        .filter(g => g.items.length > 0);
 
     return (
         <div className="flex min-h-screen bg-white">
@@ -161,20 +174,19 @@ const Admin = () => {
                         <div className="flex flex-col">
                             <div className="flex flex-col">
                                 <span className="font-bold text-emerald-800 text-xs tracking-tight leading-none">CCIIRDC</span>
-                                <span className="font-bold text-amber-600 text-xs leading-none mt-1">Admin Panel</span>
+                                <span className="font-bold text-amber-800 text-xs leading-none mt-1">Admin Panel</span>
                             </div>
                             <div className="h-[2px] w-8 bg-emerald-100 mt-2 group-hover:w-full transition-all duration-700" />
                         </div>
                     </div>
 
                     {/* Navigation */}
-                    <nav className="flex-grow space-y-8 overflow-y-auto hide-scrollbar">
-                        {navGroups.map((group) => {
-                            const filtered = group.items.filter(i => i.roles.includes(user.role));
-                            if (!filtered.length) return null;
+                    <nav aria-label="Admin sections" className="flex-grow space-y-6 overflow-y-auto hide-scrollbar">
+                        {allowedGroups.map((group) => {
+                            const filtered = group.items;
                             return (
-                                <div key={group.label}>
-                                    <div className="font-mono text-xs font-bold text-slate-300 px-4 mb-4">
+                                <div key={group.label} role="group" aria-label={group.label}>
+                                    <div className="px-4 mb-3 text-sm font-bold text-slate-600">
                                         {group.label}
                                     </div>
                                     <div className="space-y-1">
@@ -183,15 +195,17 @@ const Admin = () => {
                                             return (
                                                 <button
                                                     key={item.id}
+                                                    type="button"
                                                     onClick={() => setActiveTab(item.id)}
+                                                    aria-current={isActive ? 'page' : undefined}
                                                     className={cn(
-                                                        "flex items-center w-full px-4 py-3.5 rounded-2xl transition-all font-bold text-xs relative group",
+                                                        "flex items-center w-full min-h-11 px-4 py-2.5 rounded-xl transition-colors font-semibold text-sm relative group",
                                                         isActive
                                                             ? "bg-emerald-700 text-white shadow-lg shadow-emerald-900/20"
-                                                            : "text-slate-400 hover:text-emerald-700 hover:bg-emerald-50"
+                                                            : "text-slate-700 hover:text-emerald-800 hover:bg-emerald-50"
                                                     )}
                                                 >
-                                                    <span className={cn("mr-4 transition-transform group-hover:scale-110", isActive ? "scale-110" : "opacity-40")}>
+                                                    <span className="mr-3">
                                                         {item.icon}
                                                     </span>
                                                     {item.label}
@@ -228,11 +242,12 @@ const Admin = () => {
                         </div>
 
                         <button
+                            type="button"
                             onClick={handleLogout}
-                            className="flex items-center w-full px-4 py-3 rounded-2xl text-red-400 hover:bg-red-50 transition-all font-bold text-xs"
+                            className="flex items-center w-full min-h-11 px-4 py-2.5 rounded-xl text-red-700 hover:bg-red-50 transition-colors font-semibold text-sm"
                         >
                             <LogOut className="h-4 w-4 mr-4" />
-                            Sign Out Access
+                            Sign out
                         </button>
                     </div>
                 </div>
@@ -241,12 +256,12 @@ const Admin = () => {
             {/* ── Main ── */}
             <div className="flex-grow lg:ml-80 min-h-screen flex flex-col relative z-10">
                 {/* Header */}
-                <header className="sticky top-0 z-20 bg-white/80 backdrop-blur-md border-b border-emerald-50 px-12 py-6 flex items-center justify-between">
+                <header className="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-emerald-50 px-4 py-4 lg:px-12 lg:py-6 flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                        <div className="h-8 w-8 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-600">
+                        <div className="h-8 w-8 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-800">
                              {navGroups.flatMap(g => g.items).find(i => i.id === activeTab)?.icon}
                         </div>
-                        <h1 className="font-bold text-slate-900 text-xl tracking-tight leading-none">
+                        <h1 className="font-bold text-slate-900 text-lg lg:text-xl tracking-tight leading-none">
                             {navGroups.flatMap(g => g.items).find(i => i.id === activeTab)?.label ?? 'Dashboard'}
                         </h1>
                     </div>
@@ -255,10 +270,11 @@ const Admin = () => {
                         <a
                             href="/"
                             target="_blank"
-                            className="hidden md:flex items-center space-x-3 px-6 py-3 rounded-xl bg-white border border-emerald-100 font-mono text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition-all shadow-sm"
+                            rel="noopener noreferrer"
+                            className="flex min-h-11 items-center gap-2 px-4 rounded-xl bg-white border border-emerald-200 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 transition-colors"
                         >
-                            <Layout className="h-4 w-4" />
-                            <span>Preview Live Site</span>
+                            <Layout className="h-4 w-4" aria-hidden="true" />
+                            <span>View public site</span>
                         </a>
                         <div className="h-10 w-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center font-bold text-emerald-700 shadow-sm">
                             {user.username[0].toUpperCase()}
@@ -266,7 +282,24 @@ const Admin = () => {
                     </div>
                 </header>
 
-                <main className="flex-grow p-12">
+                <main className="flex-grow p-4 lg:p-12">
+                    {/* Phones and tablets have no sidebar: a labelled list of sections replaces it */}
+                    <div className="mb-6 lg:hidden">
+                        <label htmlFor="admin-section" className="mb-1.5 block text-sm font-semibold text-slate-800">Section</label>
+                        <select
+                            id="admin-section"
+                            value={activeTab}
+                            onChange={(e) => setActiveTab(e.target.value)}
+                            disabled={mfaEnrollmentRequired}
+                            className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900"
+                        >
+                            {allowedGroups.map(g => (
+                                <optgroup key={g.label} label={g.label}>
+                                    {g.items.map(i => <option key={i.id} value={i.id}>{i.label}</option>)}
+                                </optgroup>
+                            ))}
+                        </select>
+                    </div>
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={activeTab}
@@ -291,11 +324,11 @@ const Admin = () => {
                                                             {stat.icon}
                                                         </div>
                                                     </div>
-                                                    <p className="font-mono text-xs font-bold text-slate-400 mb-2">{stat.label}</p>
+                                                    <p className="font-mono text-xs font-bold text-slate-600 mb-2">{stat.label}</p>
                                                     <div className="text-5xl font-bold text-slate-900 tracking-tight mb-2">{stat.value}</div>
                                                     <div className="flex items-center gap-2">
                                                         <div className="h-1 w-1 bg-emerald-500 rounded-full animate-pulse" />
-                                                        <p className="font-mono text-xs font-bold text-emerald-600">{stat.change}</p>
+                                                        <p className="font-mono text-xs font-bold text-emerald-800">{stat.change}</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -316,9 +349,9 @@ const Admin = () => {
                                                             <span className="font-mono text-xs font-bold">Analytics_Active</span>
                                                         </div>
                                                         <h3 className="font-bold text-slate-900 text-xl tracking-tight">{title}</h3>
-                                                        <p className="font-mono text-xs font-bold text-slate-300 mt-1">{sub}</p>
+                                                        <p className="font-mono text-xs font-bold text-slate-600 mt-1">{sub}</p>
                                                     </div>
-                                                    <div className="h-12 w-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 shadow-sm">
+                                                    <div className="h-12 w-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-800 shadow-sm">
                                                         {icon}
                                                     </div>
                                                 </div>
@@ -332,7 +365,7 @@ const Admin = () => {
                                         <div className="px-10 py-8 border-b border-slate-50 flex items-center justify-between bg-slate-50/30">
                                             <div>
                                                 <h2 className="font-bold text-slate-900 text-lg tracking-tight">Recent System Logs</h2>
-                                                <p className="font-mono text-xs font-bold text-slate-400 mt-1">Real-time status updates</p>
+                                                <p className="font-mono text-xs font-bold text-slate-600 mt-1">Real-time status updates</p>
                                             </div>
                                             <div className="h-2 w-2 bg-emerald-500 rounded-full animate-ping" />
                                         </div>
@@ -346,7 +379,7 @@ const Admin = () => {
                                                     <div className="h-2 w-2 bg-emerald-500 rounded-full flex-shrink-0" />
                                                     <div>
                                                         <p className="font-bold text-slate-800 text-sm tracking-tight">{log}</p>
-                                                        <p className="font-mono text-xs font-bold text-slate-300 mt-1">{ts}</p>
+                                                        <p className="font-mono text-xs font-bold text-slate-600 mt-1">{ts}</p>
                                                     </div>
                                                 </div>
                                             ))}
@@ -387,7 +420,7 @@ const Admin = () => {
                                 <div className="sci-card p-24 text-center">
                                     <Shield className="h-16 w-16 text-slate-100 mx-auto mb-8" />
                                     <h2 className="text-3xl font-bold text-slate-900 tracking-tight mb-4">Module Unlinked</h2>
-                                    <p className="font-mono text-xs font-bold text-slate-400">Selected scientific module is unavailable in this cluster.</p>
+                                    <p className="font-mono text-xs font-bold text-slate-600">Selected scientific module is unavailable in this cluster.</p>
                                 </div>
                             )}
                         </motion.div>

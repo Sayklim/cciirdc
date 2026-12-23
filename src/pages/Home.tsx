@@ -10,10 +10,13 @@ import RDWorksSection from '../components/home/RDWorksSection';
 import EthiopiaTamritSection from '../components/home/EthiopiaTamritSection';
 import PartnerAlliance from '../components/home/PartnerAlliance';
 import FeedbackSection from '../components/home/FeedbackSection';
+import FeaturedServices from '../components/home/FeaturedServices';
+import { serviceService, type ServiceItemWithMedia } from '../services/serviceService';
 
 const Home = () => {
     const [allNews, setAllNews] = useState<NewsItem[] | null>(null);
     const [homeContent, setHomeContent] = useState<HomeContent | null>(null);
+    const [services, setServices] = useState<ServiceItemWithMedia[] | undefined>(undefined);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
@@ -31,6 +34,8 @@ const Home = () => {
             }
         };
         fetchData();
+        // Featured services are optional: a failure here must not break the home page
+        serviceService.getServiceContent({ summary: true }).then(c => setServices(c.items)).catch(() => setServices([]));
     }, []);
 
     if (error) {
@@ -40,6 +45,7 @@ const Home = () => {
         <div className="flex flex-col min-h-screen">
             <HeroCarousel content={homeContent} />
             <StrategySection content={homeContent?.strategy} />
+            <FeaturedServices items={services} />
             <IntelligenceFeed 
                 newsItems={allNews || undefined} 
                 title={homeContent?.labels?.updatesTitle}

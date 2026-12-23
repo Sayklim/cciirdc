@@ -171,12 +171,12 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 bg-white p-8 rounded-3xl border border-gray-100 shadow-lg">
                 <div>
                     <h2 className="text-2xl font-bold text-[#111111] tracking-tight">Gallery Editor</h2>
-                    <p className="text-xs font-bold text-gray-400 mt-1">Content Editor</p>
+                    <p className="text-xs font-bold text-slate-600 mt-1">Content Editor</p>
                 </div>
                 <div className="flex items-center gap-4 flex-wrap">
                     <div className="flex bg-gray-100 p-1 rounded-2xl">
-                        <button onClick={() => setActiveSection('items')} className={`px-5 py-2 rounded-xl text-xs font-bold  transition-all  ${activeSection === 'items' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>Photos</button>
-                        <button onClick={() => setActiveSection('header')} className={`px-5 py-2 rounded-xl text-xs font-bold  transition-all  ${activeSection === 'header' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>Page Header</button>
+                        <button onClick={() => setActiveSection('items')} className={`px-5 py-2 rounded-xl text-xs font-bold  transition-all  ${activeSection === 'items' ? 'bg-white text-blue-600 shadow-md' : 'text-slate-600 hover:text-gray-600'}`}>Photos</button>
+                        <button onClick={() => setActiveSection('header')} className={`px-5 py-2 rounded-xl text-xs font-bold  transition-all  ${activeSection === 'header' ? 'bg-white text-blue-600 shadow-md' : 'text-slate-600 hover:text-gray-600'}`}>Page Header</button>
                     </div>
                     {!readOnly ? (
                         <div className="flex items-center gap-3">
@@ -189,7 +189,7 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             </button>
                         </div>
                     ) : (
-                        <div className="flex items-center gap-2 bg-gray-50 text-gray-400 px-6 py-3 rounded-2xl border border-gray-100 font-bold text-xs">
+                        <div className="flex items-center gap-2 bg-gray-50 text-slate-600 px-6 py-3 rounded-2xl border border-gray-100 font-bold text-xs">
                             <Shield className="h-4 w-4 opacity-50" /> Read-Only
                         </div>
                     )}
@@ -206,13 +206,13 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         className="bg-white p-10 rounded-3xl border border-gray-100 shadow-lg"
                     >
                     <div className="flex justify-between items-center bg-gray-50 p-5 rounded-2xl border border-gray-100 mb-6">
-                        <h3 className="text-xs font-bold text-gray-400">Page Header</h3>
+                        <h3 className="text-xs font-bold text-slate-600">Page Header</h3>
                         <div className="flex bg-white p-1 rounded-xl shadow-sm border border-gray-100">
                             {['EN', 'AM'].map(l => (
                                 <button
                                     key={l}
                                     onClick={() => setActiveLangTab(l as typeof activeLangTab)}
-                                    className={`px-5 py-2 rounded-lg text-xs font-bold transition-all ${activeLangTab === l ? 'bg-blue-600 text-white shadow-md' : 'text-gray-400 hover:text-gray-600'}`}
+                                    className={`px-5 py-2 rounded-lg text-xs font-bold transition-all ${activeLangTab === l ? 'bg-blue-600 text-white shadow-md' : 'text-slate-600 hover:text-gray-600'}`}
                                 >
                                     {l}
                                 </button>
@@ -222,7 +222,7 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                         <div className="grid grid-cols-1 gap-8">
                             <div className="space-y-4">
-                                <label className="text-xs font-bold text-gray-400 ml-1">Display Title</label>
+                                <label className="text-xs font-bold text-slate-600 ml-1">Display Title</label>
                                 <input aria-label="Display Title"
                                     type="text"
                                     value={activeLangTab === 'EN' ? content.header.title : content.header.titleAm}
@@ -231,7 +231,7 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 />
                             </div>
                             <div className="space-y-4">
-                                <label className="text-xs font-bold text-gray-400 ml-1">Subtitle</label>
+                                <label className="text-xs font-bold text-slate-600 ml-1">Subtitle</label>
                                 <textarea aria-label="Subtitle"
                                     rows={4}
                                     value={activeLangTab === 'EN' ? content.header.subtitle : content.header.subtitleAm}
@@ -305,7 +305,7 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         {stat.icon}
                                     </div>
                                     <div>
-                                        <p className="text-xs font-bold text-gray-400 mb-1">{stat.label}</p>
+                                        <p className="text-xs font-bold text-slate-600 mb-1">{stat.label}</p>
                                         <p className="font-bold text-[#111111] text-lg tracking-tight leading-none">{stat.value}</p>
                                     </div>
                                 </div>
@@ -319,10 +319,10 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 <table className="w-full text-left border-collapse">
                                     <thead>
                                         <tr className="border-b border-gray-50 bg-gray-50/10">
-                                            <th className="px-10 py-8 text-xs font-bold text-gray-400">Title</th>
-                                            <th className="px-8 py-8 text-xs font-bold text-gray-400">Category</th>
-                                            <th className="px-8 py-8 text-xs font-bold text-gray-400">Timestamp</th>
-                                            <th className="px-10 py-8 text-xs font-bold text-gray-400 text-right">Ops</th>
+                                            <th className="px-10 py-8 text-xs font-bold text-slate-600">Title</th>
+                                            <th className="px-8 py-8 text-xs font-bold text-slate-600">Category</th>
+                                            <th className="px-8 py-8 text-xs font-bold text-slate-600">Timestamp</th>
+                                            <th className="px-10 py-8 text-xs font-bold text-slate-600 text-right">Ops</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-gray-50 text-sm">
@@ -336,15 +336,15 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                     <div className="flex items-center">
                                                         <div className="h-16 w-16 bg-gray-50 border border-gray-100 rounded-2xl mr-6 flex items-center justify-center group-hover:bg-blue-600 transition-all shadow-sm group-hover:shadow-blue-600/20 overflow-hidden">
                                                             {item.imageUrl ? (
-                                                                <img src={item.imageUrl} className="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform" />
+                                                                <img src={item.imageUrl} alt={item.title} className="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform" />
                                                             ) : (
-                                                                <ImageIcon className="h-6 w-6 text-gray-400 group-hover:text-white transition-all" />
+                                                                <ImageIcon className="h-6 w-6 text-slate-600 group-hover:text-white transition-all" />
                                                             )}
                                                         </div>
                                                         <div>
                                                             <p className="font-bold text-[#111111] tracking-tight group-hover:text-blue-600 transition-colors line-clamp-1 text-base">{item.title}</p>
                                                             <StatusBadge status={item.status} className="mt-1" />
-                                                            <p className="text-xs font-bold text-gray-400 mt-1.5 font-technical">{item.location || 'GLOBAL'}</p>
+                                                            <p className="text-xs font-bold text-slate-600 mt-1.5 font-technical">{item.location || 'GLOBAL'}</p>
                                                         </div>
                                                     </div>
                                                 </td>
@@ -353,20 +353,20 @@ const GalleryManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                         {item.category}
                                                     </span>
                                                 </td>
-                                                <td className="px-8 py-6 text-xs font-bold text-gray-500 group-hover:text-[#111111] transition-colors">{item.date}</td>
+                                                <td className="px-8 py-6 text-xs font-bold text-slate-600 group-hover:text-[#111111] transition-colors">{item.date}</td>
                                                 <td className="px-10 py-6 text-right">
                                                     <div className="flex items-center justify-end space-x-3">
                                                         <button
                                                             onClick={() => handleOpenModal(item)}
                                                             aria-label={`Edit ${item.title}`}
-                                                            className="h-10 w-10 rounded-xl bg-white border border-gray-100 flex items-center justify-center text-gray-400 hover:text-blue-600 hover:border-blue-600 hover:shadow-xl transition-all"
+                                                            className="h-10 w-10 rounded-xl bg-white border border-gray-100 flex items-center justify-center text-slate-600 hover:text-blue-600 hover:border-blue-600 hover:shadow-xl transition-all"
                                                         >
                                                             <Edit2 className="h-4 w-4" />
                                                         </button>
                                                         <button
                                                             onClick={() => setIsDeleting(item.id)}
                                                             aria-label={`Delete ${item.title}`}
-                                                            className="h-10 w-10 rounded-xl bg-white border border-gray-100 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 hover:shadow-xl transition-all"
+                                                            className="h-10 w-10 rounded-xl bg-white border border-gray-100 flex items-center justify-center text-slate-600 hover:text-red-500 hover:border-red-500 hover:shadow-xl transition-all"
                                                         >
                                                             <Trash2 className="h-4 w-4" />
                                                         </button>

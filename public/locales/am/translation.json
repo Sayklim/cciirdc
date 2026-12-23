@@ -172,6 +172,21 @@
             }
         }
     },
+    "newsFilters": { "year": "ዓመት", "category": "በምድብ አጣራ" },
+    "contactPage": { "hours": "የሥራ ሰዓት", "map": "ቦታውን በካርታ ክፈት" },
+    "homeSections": { "featuredServices": "አገልግሎቶቻችን" },
+    "serviceDetail": {
+        "about": "ስለ አገልግሎቱ",
+        "details": "ዝርዝር",
+        "requestTitle": "ይህን አገልግሎት ይጠይቁ",
+        "requestText": "ጥያቄዎን በማነጋገሪያ ገጹ በኩል ይላኩ፤ ቡድናችን ምላሽ ይሰጣል።",
+        "type": "የአገልግሎት ዓይነት",
+        "back": "ሁሉም አገልግሎቶች",
+        "filterLabel": "በአገልግሎት ዓይነት አጣራ",
+        "count": "{{count}} አገልግሎቶች ይታያሉ",
+        "all": "ሁሉም",
+        "tags": { "rd": "ምርምርና ልማት", "technical": "ቴክኒካዊ አገልግሎቶች", "capacity": "አቅም ግንባታ", "support": "የኢንዱስትሪ ድጋፍ" }
+    },
     "footer": {
         "desc": "CCIIRDC በኢትዮጵያ የኬሚካል እና ኮንስትራክሽን ግብዓቶች ኢንዱስትሪ ውስጥ ለምርምርና ልማት ዋና ማዕከል ሲሆን፣ ዘመናዊነትንና ዓለም አቀፍ ተወዳዳሪነትን ያፋጥናል።",
         "nav_head": "Quick Links",

@@ -1,7 +1,7 @@
 import { pickLang } from '../lib/utils';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, MessageSquare, Globe2, ShieldCheck, FlaskConical, Shield, Sparkles } from 'lucide-react';
+import { Mail, Phone, MapPin, MessageSquare, Globe2, Shield } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { contactService, type ContactContent } from '../services/contactService';
 import { clsx, type ClassValue } from 'clsx';
@@ -11,11 +11,11 @@ function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));
 }
 
-import { ContactSkeleton } from '../components/common/Skeleton';
+import { Skeleton, LoadingRegion } from '../components/ui/Skeleton';
 import MessageForm from '../components/forms/MessageForm';
 
 const Contact = () => {
-    const { i18n } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [content, setContent] = useState<ContactContent | null>(null);
 
     useEffect(() => {
@@ -33,43 +33,22 @@ const Contact = () => {
     return (
         <div className="bg-white min-h-screen">
             
-            {/* ── Header Section ── */}
-            <section className="relative pt-24 pb-28 lg:pt-32 lg:pb-36 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-emerald-50/50 to-white" />
-                <div className="absolute inset-0 dot-grid opacity-50 z-0 pointer-events-none" />
-                <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-emerald-600/5 blur-[150px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
-                
-                <div className="compact-container relative z-10">
-                    <motion.div
-                        initial={{ opacity: 0, x: -40 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8 }}
-                        className="max-w-4xl"
-                    >
-                        <div className="badge-green mb-8">
-                            <Sparkles className="h-3 w-3 text-emerald-700" />
-                            <span className={cn('font-mono text-xs', isAmharic && 'Amharic-font text-xs')}>
-                                {isAmharic ? 'የመገናኛ መስመሮች' : 'Direct Communication Channels'}
-                            </span>
-                        </div>
-
-                        <h1 className={cn(
-                            "font-bold text-slate-900 leading-[0.9] mb-10",
-                            isAmharic ? "Amharic-font text-4xl md:text-6xl lg:text-7xl" : "text-5xl md:text-7xl lg:text-8xl tracking-tight"
-                        )}>
-                            {isReady ? (pickLang(isAmharic, content.header.titleAm, content.header.title)) : "Contact Us"}
-                        </h1>
-                        <p className={cn(
-                            "text-xl md:text-2xl text-slate-600 font-medium leading-relaxed max-w-xl border-l-4 border-emerald-600 pl-10",
-                            isAmharic && "Amharic-font"
-                        )}>
-                            {isReady ? (pickLang(isAmharic, content.header.subtitleAm, content.header.subtitle)) : "Connecting industrial research with stakeholder needs."}
-                        </p>
-                    </motion.div>
+            {/* ── Header ── */}
+            <section className="bg-emerald-50/60 pb-10 pt-28 lg:pb-14 lg:pt-36">
+                <div className="compact-container">
+                    <h1 className={cn(
+                        'mb-4 max-w-4xl font-bold leading-tight text-slate-900',
+                        isAmharic ? 'Amharic-font text-3xl md:text-4xl lg:text-5xl' : 'text-4xl md:text-5xl tracking-tight'
+                    )}>
+                        {isReady ? pickLang(isAmharic, content.header.titleAm, content.header.title) : t('nav.contact')}
+                    </h1>
+                    <p className={cn('min-h-[3.75rem] max-w-2xl text-lg leading-relaxed text-slate-700', isAmharic && 'Amharic-font')}>
+                        {isReady ? pickLang(isAmharic, content.header.subtitleAm, content.header.subtitle) : '\u00a0'}
+                    </p>
                 </div>
             </section>
 
-            <section className="py-24 relative z-10 bg-slate-50/50">
+            <section className="py-12 lg:py-16 relative z-10 bg-slate-50/50">
                 <div className="compact-container">
                     <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-2 gap-10 lg:gap-24 items-start">
                         {isReady ? (
@@ -88,10 +67,9 @@ const Contact = () => {
                                             { icon: <Mail />, title: pickLang(isAmharic, content.details.email.titleAm, content.details.email.title), desc: content.details.email.value, color: "text-teal-700 bg-teal-50" },
                                             { icon: <Globe2 />, title: pickLang(isAmharic, content.details.digital.titleAm, content.details.digital.title), desc: content.details.digital.value, color: "text-cyan-700 bg-cyan-50" }
                                         ].map((info, idx) => (
-                                            <motion.div
+                                            <div
                                                 key={idx}
-                                                whileHover={{ y: -5 }}
-                                                className="sci-card p-8 flex flex-col group bg-white border-emerald-50 hover:border-emerald-200 transition-all duration-500 shadow-sm hover:shadow-xl"
+                                                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6"
                                             >
                                                 <div className={cn(
                                                     "h-12 w-12 rounded-xl flex items-center justify-center mb-6 transition-all duration-500 group-hover:scale-110 shadow-sm",
@@ -105,9 +83,33 @@ const Contact = () => {
                                                 <p className={cn("text-lg font-bold text-slate-900 tracking-tight leading-tight", isAmharic && "Amharic-font text-lg")}>
                                                     {info.desc}
                                                 </p>
-                                            </motion.div>
+                                            </div>
                                         ))}
                                     </div>
+
+                                    {(content.hours || content.hoursAm || content.mapUrl) && (
+                                        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+                                            {(content.hours || content.hoursAm) && (
+                                                <>
+                                                    <h2 className={cn('mb-2 text-sm font-bold text-slate-700', isAmharic && 'Amharic-font')}>{t('contactPage.hours')}</h2>
+                                                    <p className={cn('whitespace-pre-line text-base text-slate-900', isAmharic && 'Amharic-font')}>
+                                                        {pickLang(isAmharic, content.hoursAm ?? '', content.hours ?? '')}
+                                                    </p>
+                                                </>
+                                            )}
+                                            {content.mapUrl && /^https?:\/\//i.test(content.mapUrl) && (
+                                                <a
+                                                    href={content.mapUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className={cn('mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-emerald-800 underline', isAmharic && 'Amharic-font')}
+                                                >
+                                                    <MapPin className="h-4 w-4" aria-hidden="true" />
+                                                    {t('contactPage.map')}
+                                                </a>
+                                            )}
+                                        </div>
+                                    )}
 
                                     {/* Direct Access Banner */}
                                     <div className="sci-card p-6 sm:p-10 overflow-hidden group shadow-2xl relative bg-gradient-to-br from-emerald-800 to-teal-700 border-none">
@@ -171,21 +173,11 @@ const Contact = () => {
                                             }}
                                         />
 
-                                        <div className="mt-16 pt-10 border-t border-slate-100 flex flex-wrap items-center justify-between gap-8">
-                                            <div className="flex items-center gap-3 text-emerald-700">
-                                                <ShieldCheck className="h-5 w-5" />
-                                                <span className="font-mono text-xs font-bold">{isAmharic ? 'የተረጋገጠ ግኑኝነት' : 'Secure Protocol'}</span>
-                                            </div>
-                                            <div className="flex items-center gap-3 text-slate-500">
-                                                <FlaskConical className="h-5 w-5" />
-                                                <span className="font-mono text-xs font-bold">{isAmharic ? 'የምርምር ማዕከል' : 'Research_Node'}</span>
-                                            </div>
-                                        </div>
                                     </div>
                                 </motion.div>
                             </>
                         ) : (
-                            <ContactSkeleton />
+                            <div className="min-h-[720px] lg:col-span-2"><LoadingRegion label={t('ui.loading')}><Skeleton className="h-96 w-full rounded-2xl" /></LoadingRegion></div>
                         )}
                     </div>
                 </div>

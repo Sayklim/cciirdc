@@ -11,6 +11,10 @@ export interface ContactContent {
         email: { title: string; titleAm: string; value: string };
         digital: { title: string; titleAm: string; value: string };
     };
+    /** Optional: opening hours (free text, line breaks kept) and a link to a map. Shown only when filled in. */
+    hours?: string;
+    hoursAm?: string;
+    mapUrl?: string;
     directAccess: {
         title: string;
         titleAm: string;

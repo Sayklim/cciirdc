@@ -82,8 +82,8 @@ const Downloads = () => {
                     )}>
                         {isReady ? pickLang(isAmharic, content.header.titleAm, content.header.title) : t('pages.downloads.title')}
                     </h1>
-                    <p className={cn('max-w-2xl text-lg leading-relaxed text-slate-700', isAmharic && 'Amharic-font')}>
-                        {isReady ? pickLang(isAmharic, content.header.subtitleAm, content.header.subtitle) : t('pages.downloads.desc')}
+                    <p className={cn('min-h-[3.75rem] max-w-2xl text-lg leading-relaxed text-slate-700', isAmharic && 'Amharic-font')}>
+                        {isReady ? pickLang(isAmharic, content.header.subtitleAm, content.header.subtitle) : '\u00a0'}
                     </p>
                 </div>
             </section>

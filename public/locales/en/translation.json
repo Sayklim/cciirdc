@@ -172,6 +172,21 @@
             }
         }
     },
+    "newsFilters": { "year": "Year", "category": "Filter by category" },
+    "contactPage": { "hours": "Opening hours", "map": "Open location on a map" },
+    "homeSections": { "featuredServices": "Our services" },
+    "serviceDetail": {
+        "about": "About this service",
+        "details": "Details",
+        "requestTitle": "Request this service",
+        "requestText": "Send us your request through the contact page and our team will reply.",
+        "type": "Service type",
+        "back": "All services",
+        "filterLabel": "Filter by service type",
+        "count": "{{count}} services shown",
+        "all": "All",
+        "tags": { "rd": "Research and development", "technical": "Technical services", "capacity": "Capacity building", "support": "Industry support" }
+    },
     "footer": {
         "desc": "CCIIRDC is a primary center under the Ministry of Industry for building capacity and technology transfer in Ethiopia's chemical and construction inputs sector.",
         "nav_head": "Quick Links",

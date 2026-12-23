@@ -51,7 +51,7 @@ const FeedbackManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-[#111111] p-10 rounded-[3rem] relative overflow-hidden shadow-2xl">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/10 blur-[80px]"></div>
                 <div className="relative z-10">
-                    <div className="flex items-center space-x-3 text-blue-500 mb-4">
+                    <div className="flex items-center space-x-3 text-blue-700 mb-4">
                         <Shield className="h-4 w-4" />
                         <span className="text-xs font-bold">Content Editor</span>
                     </div>
@@ -60,13 +60,13 @@ const FeedbackManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                 <div className="relative z-10 flex flex-wrap gap-4">
                     <div className="bg-white/5 border border-white/10 backdrop-blur-md px-6 py-4 rounded-2xl flex flex-col min-w-[120px]">
-                        <span className="text-xs font-bold text-gray-400 mb-1">Total Entries</span>
+                        <span className="text-xs font-bold text-slate-300 mb-1">Total Entries</span>
                         <span className="text-2xl font-bold text-white">{feedbacks.length}</span>
                     </div>
                     <div className="bg-white/5 border border-white/10 backdrop-blur-md px-6 py-4 rounded-2xl flex flex-col min-w-[120px]">
-                        <span className="text-xs font-bold text-gray-400 mb-1">Avg Rating</span>
+                        <span className="text-xs font-bold text-slate-300 mb-1">Avg Rating</span>
                         <div className="flex items-center space-x-2">
-                            <span className="text-2xl font-bold text-blue-500">{averageRating}</span>
+                            <span className="text-2xl font-bold text-blue-700">{averageRating}</span>
                             <Star className="h-4 w-4 text-yellow-500 fill-current" />
                         </div>
                     </div>
@@ -82,7 +82,7 @@ const FeedbackManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         <Activity className="h-8 w-8 text-blue-600 animate-spin" />
                     </div>
                 ) : feedbacks.length === 0 ? (
-                    <div className="bg-white rounded-[2.5rem] p-20 text-center border border-gray-100 italic font-bold text-gray-400">
+                    <div className="bg-white rounded-[2.5rem] p-20 text-center border border-gray-100 italic font-bold text-slate-600">
                         No feedback transmissions detected in archive.
                     </div>
                 ) : (
@@ -105,7 +105,7 @@ const FeedbackManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                 </div>
                                                 <div>
                                                     <h3 className="font-bold text-[#111111] tracking-tight text-sm">{f.name}</h3>
-                                                    <div className="flex items-center space-x-2 text-xs font-bold text-gray-400">
+                                                    <div className="flex items-center space-x-2 text-xs font-bold text-slate-600">
                                                         <Mail className="h-3 w-3" />
                                                         <span>{f.email}</span>
                                                     </div>
@@ -127,7 +127,7 @@ const FeedbackManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     </div>
 
                                     <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                                        <div className="flex items-center space-x-2 text-xs font-bold text-gray-400">
+                                        <div className="flex items-center space-x-2 text-xs font-bold text-slate-600">
                                             <Calendar className="h-3 w-3" />
                                             <span>{f.created_at ? new Date(f.created_at).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }) : 'Recently'}</span>
                                         </div>

@@ -133,7 +133,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 bg-white p-8 rounded-3xl border border-gray-100 shadow-lg">
                 <div>
                     <h2 className="text-2xl font-bold text-[#111111] tracking-tight">News Editor</h2>
-                    <p className="text-xs font-bold text-gray-400 mt-1 flex items-center gap-2">
+                    <p className="text-xs font-bold text-slate-600 mt-1 flex items-center gap-2">
                         <Activity className="h-3 w-3 text-blue-600" /> Content Editor
                     </p>
                 </div>
@@ -142,13 +142,13 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                     <div className="flex bg-gray-100 p-1 rounded-2xl">
                         <button
                             onClick={() => setActiveSection('items')}
-                            className={`px-5 py-2 rounded-xl text-xs font-bold  transition-all  ${activeSection === 'items' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}
+                            className={`px-5 py-2 rounded-xl text-xs font-bold  transition-all  ${activeSection === 'items' ? 'bg-white text-blue-600 shadow-md' : 'text-slate-600 hover:text-gray-600'}`}
                         >
                             Articles
                         </button>
                         <button
                             onClick={() => setActiveSection('header')}
-                            className={`px-5 py-2 rounded-xl text-xs font-bold  transition-all  ${activeSection === 'header' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}
+                            className={`px-5 py-2 rounded-xl text-xs font-bold  transition-all  ${activeSection === 'header' ? 'bg-white text-blue-600 shadow-md' : 'text-slate-600 hover:text-gray-600'}`}
                         >
                             Page Header
                         </button>
@@ -171,7 +171,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             </button>
                         </>
                     ) : (
-                        <div className="flex items-center gap-2 bg-gray-50 text-gray-400 px-6 py-3 rounded-2xl border border-gray-100 font-bold text-xs">
+                        <div className="flex items-center gap-2 bg-gray-50 text-slate-600 px-6 py-3 rounded-2xl border border-gray-100 font-bold text-xs">
                             <Shield className="h-4 w-4 opacity-50" /> Read-Only
                         </div>
                     )}
@@ -188,7 +188,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         className="bg-white p-10 rounded-3xl border border-gray-100 shadow-lg space-y-12 relative overflow-hidden"
                     >
                                                 <div className="flex justify-between items-center bg-gray-50/50 p-6 rounded-2xl border border-gray-100 relative z-10">
-                            <h3 className="text-xs font-bold text-gray-400 flex items-center">
+                            <h3 className="text-xs font-bold text-slate-600 flex items-center">
                                 <Layout className="h-4 w-4 mr-4" /> Page Header Metadata
                             </h3>
                             <div className="flex bg-white border border-gray-100 p-1.5 rounded-xl shadow-sm">
@@ -196,7 +196,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     <button
                                         key={l}
                                         onClick={() => setActiveLangTab(l as typeof activeLangTab)}
-                                        className={`px-5 py-2 rounded-lg text-xs font-bold transition-all ${activeLangTab === l ? 'bg-blue-600 text-white' : 'text-gray-400 hover:text-gray-600'}`}
+                                        className={`px-5 py-2 rounded-lg text-xs font-bold transition-all ${activeLangTab === l ? 'bg-blue-600 text-white' : 'text-slate-600 hover:text-gray-600'}`}
                                     >
                                         {l}
                                     </button>
@@ -206,7 +206,7 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                         <div className="grid grid-cols-1 gap-10 relative z-10">
                             <div className="space-y-4">
-                                <label className="text-xs font-bold text-gray-400 ml-1">Display Title</label>
+                                <label className="text-xs font-bold text-slate-600 ml-1">Display Title</label>
                                 <input aria-label="Display Title"
                                     type="text"
                                     value={activeLangTab === 'EN' ? content.header.title : content.header.titleAm}
@@ -215,12 +215,12 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 />
                             </div>
                             <div className="space-y-4">
-                                <label className="text-xs font-bold text-gray-400 ml-1">Executive Summary</label>
+                                <label className="text-xs font-bold text-slate-600 ml-1">Executive Summary</label>
                                 <textarea aria-label="Executive Summary"
                                     rows={4}
                                     value={activeLangTab === 'EN' ? content.header.subtitle : content.header.subtitleAm}
                                     onChange={(e) => handleHeaderUpdate(activeLangTab === 'EN' ? 'subtitle' : 'subtitleAm', e.target.value)}
-                                    className={`w-full bg-gray-50 border border-transparent rounded-2xl p-8 text-base font-bold text-gray-500 leading-relaxed focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all resize-none italic ${activeLangTab === 'AM' ? 'Amharic-font text-base' : ''}`}
+                                    className={`w-full bg-gray-50 border border-transparent rounded-2xl p-8 text-base font-bold text-slate-600 leading-relaxed focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all resize-none italic ${activeLangTab === 'AM' ? 'Amharic-font text-base' : ''}`}
                                 />
                             </div>
                         </div>
@@ -242,24 +242,24 @@ const NewsManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     <div className="flex flex-wrap justify-center md:justify-start items-center gap-4 text-xs font-bold text-[#111111] font-technical">
                                         <span className="text-blue-600 bg-blue-50/50 px-3 py-1 rounded-full">{item.id}</span>
                                         <StatusBadge status={item.status} />
-                                        <span className="text-gray-400">{item.date}</span>
-                                        <span className="bg-gray-50 border border-gray-100 px-3 py-1 rounded-full text-gray-500">{item.category}</span>
+                                        <span className="text-slate-600">{item.date}</span>
+                                        <span className="bg-gray-50 border border-gray-100 px-3 py-1 rounded-full text-slate-600">{item.category}</span>
                                     </div>
                                     <h3 className="text-lg font-bold text-[#111111] tracking-tight line-clamp-1 Amharic-font">{item.title}</h3>
-                                    <p className="text-sm text-gray-500 font-bold line-clamp-1 Amharic-font opacity-70 leading-relaxed">{item.excerpt}</p>
+                                    <p className="text-sm text-slate-600 font-bold line-clamp-1 Amharic-font leading-relaxed">{item.excerpt}</p>
                                 </div>
                                 <div className="flex items-center space-x-3 pr-4">
                                     <button
                                         onClick={() => handleOpenModal(item)}
                                         aria-label={`Edit ${item.title}`}
-                                        className="h-12 w-12 rounded-2xl bg-gray-50 text-gray-400 hover:text-blue-600 hover:bg-white hover:shadow-xl transition-all flex items-center justify-center btn-haptic border border-gray-100 shadow-sm"
+                                        className="h-12 w-12 rounded-2xl bg-gray-50 text-slate-600 hover:text-blue-600 hover:bg-white hover:shadow-xl transition-all flex items-center justify-center btn-haptic border border-gray-100 shadow-sm"
                                     >
                                         <Edit2 className="h-4 w-4" />
                                     </button>
                                     <button
                                         onClick={() => setIsDeleting(item.id)}
                                         aria-label={`Delete ${item.title}`}
-                                        className="h-12 w-12 rounded-2xl bg-gray-50 text-gray-400 hover:text-red-500 hover:bg-white hover:shadow-xl transition-all flex items-center justify-center btn-haptic border border-gray-100 shadow-sm"
+                                        className="h-12 w-12 rounded-2xl bg-gray-50 text-slate-600 hover:text-red-500 hover:bg-white hover:shadow-xl transition-all flex items-center justify-center btn-haptic border border-gray-100 shadow-sm"
                                     >
                                         <Trash2 className="h-4 w-4" />
                                     </button>

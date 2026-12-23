@@ -139,12 +139,12 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 bg-white p-8 rounded-3xl border border-gray-100 shadow-lg">
                 <div>
                     <h2 className="text-2xl font-bold text-[#111111] tracking-tight">Services Editor</h2>
-                    <p className="text-xs font-bold text-gray-400 mt-1">Content Editor</p>
+                    <p className="text-xs font-bold text-slate-600 mt-1">Content Editor</p>
                 </div>
                 <div className="flex items-center gap-4 flex-wrap">
                     <div className="flex bg-gray-100 p-1 rounded-2xl">
-                        <button onClick={() => setActiveSection('items')} className={`px-5 py-2 rounded-xl text-xs font-bold  transition-all  ${activeSection === 'items' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>Services</button>
-                        <button onClick={() => setActiveSection('header')} className={`px-5 py-2 rounded-xl text-xs font-bold  transition-all  ${activeSection === 'header' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>Page Header</button>
+                        <button onClick={() => setActiveSection('items')} className={`px-5 py-2 rounded-xl text-xs font-bold  transition-all  ${activeSection === 'items' ? 'bg-white text-blue-600 shadow-md' : 'text-slate-600 hover:text-gray-600'}`}>Services</button>
+                        <button onClick={() => setActiveSection('header')} className={`px-5 py-2 rounded-xl text-xs font-bold  transition-all  ${activeSection === 'header' ? 'bg-white text-blue-600 shadow-md' : 'text-slate-600 hover:text-gray-600'}`}>Page Header</button>
                     </div>
                     {!readOnly ? (
                         <div className="flex items-center gap-3">
@@ -157,7 +157,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             </button>
                         </div>
                     ) : (
-                        <div className="flex items-center gap-2 bg-gray-50 text-gray-400 px-6 py-3 rounded-2xl border border-gray-100 font-bold text-xs">
+                        <div className="flex items-center gap-2 bg-gray-50 text-slate-600 px-6 py-3 rounded-2xl border border-gray-100 font-bold text-xs">
                             <Shield className="h-4 w-4 opacity-50" /> Read-Only
                         </div>
                     )}
@@ -174,7 +174,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                         className="bg-white p-12 rounded-3xl border border-slate-100 shadow-xl relative overflow-hidden"
                     >
                                                 <div className="flex justify-between items-center bg-slate-50 p-8 rounded-3xl border border-slate-100 relative z-10 mb-12">
-                            <h3 className="text-xs font-bold text-slate-400 flex items-center">
+                            <h3 className="text-xs font-bold text-slate-600 flex items-center">
                                 <Layout className="h-4 w-4 mr-4" /> Page Header Metadata
                             </h3>
                             <div className="flex bg-white p-1 rounded-xl shadow-sm border border-slate-100">
@@ -182,7 +182,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     <button
                                         key={l}
                                         onClick={() => setActiveLangTab(l as typeof activeLangTab)}
-                                        className={`px-6 py-2 rounded-lg text-xs font-bold transition-all ${activeLangTab === l ? 'bg-[#111111] text-white' : 'text-slate-400 hover:text-slate-600'}`}
+                                        className={`px-6 py-2 rounded-lg text-xs font-bold transition-all ${activeLangTab === l ? 'bg-[#111111] text-white' : 'text-slate-600 hover:text-slate-600'}`}
                                     >
                                         {l}
                                     </button>
@@ -192,7 +192,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                         <div className="grid grid-cols-1 gap-8">
                             <div className="space-y-6">
-                                <label className="text-xs font-bold text-slate-400 ml-1">Display Title</label>
+                                <label className="text-xs font-bold text-slate-600 ml-1">Display Title</label>
                                 <input aria-label="Display Title"
                                     type="text"
                                     value={activeLangTab === 'EN' ? content.header.title : content.header.titleAm}
@@ -201,7 +201,7 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 />
                             </div>
                             <div className="space-y-6">
-                                <label className="text-xs font-bold text-slate-400 ml-1">Subtitle</label>
+                                <label className="text-xs font-bold text-slate-600 ml-1">Subtitle</label>
                                 <textarea aria-label="Subtitle"
                                     rows={4}
                                     value={activeLangTab === 'EN' ? content.header.subtitle : content.header.subtitleAm}
@@ -234,19 +234,19 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                                         <div className="mb-2"><StatusBadge status={service.status} /></div>
                                         <div className="flex justify-between items-start mb-4">
-                                            <div className="text-xs font-bold text-blue-500 line-clamp-1">{service.category}</div>
+                                            <div className="text-xs font-bold text-blue-700 line-clamp-1">{service.category}</div>
                                             <div className="flex space-x-2 -mt-1">
                                                 <button
                                                     onClick={() => handleOpenModal(service)}
                                                     aria-label={`Edit ${service.title}`}
-                                                    className="h-8 w-8 rounded-lg bg-white flex items-center justify-center text-slate-400 hover:text-blue-600 hover:shadow-lg transition-all border border-slate-100 shadow-sm"
+                                                    className="h-8 w-8 rounded-lg bg-white flex items-center justify-center text-slate-600 hover:text-blue-600 hover:shadow-lg transition-all border border-slate-100 shadow-sm"
                                                 >
                                                     <Edit2 className="h-3.5 w-3.5" />
                                                 </button>
                                                 <button
                                                     onClick={() => setIsDeleting(service.id)}
                                                     aria-label={`Delete ${service.title}`}
-                                                    className="h-8 w-8 rounded-lg bg-white flex items-center justify-center text-slate-400 hover:text-red-500 hover:shadow-lg transition-all border border-slate-100 shadow-sm"
+                                                    className="h-8 w-8 rounded-lg bg-white flex items-center justify-center text-slate-600 hover:text-red-500 hover:shadow-lg transition-all border border-slate-100 shadow-sm"
                                                 >
                                                     <Trash2 className="h-3.5 w-3.5" />
                                                 </button>
@@ -254,13 +254,13 @@ const ServiceManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         </div>
 
                                         <h3 className="text-xl font-bold mb-3 text-slate-900 tracking-tight line-clamp-1 leading-none group-hover:text-blue-600 transition-colors">{service.title}</h3>
-                                        <p className="text-slate-400 font-bold text-xs leading-relaxed mb-8 line-clamp-2 opacity-80">
+                                        <p className="text-slate-600 font-bold text-xs leading-relaxed mb-8 line-clamp-2 opacity-80">
                                             {service.description}
                                         </p>
                                     </div>
 
                                     <div className="pt-6 border-t border-slate-50">
-                                        <div className="flex items-center space-x-4 text-xs font-bold text-slate-300 font-technical">
+                                        <div className="flex items-center space-x-4 text-xs font-bold text-slate-600 font-technical">
                                             <div className="h-1.5 w-1.5 rounded-full bg-blue-600 shadow-[0_0_8px_rgba(37,99,235,0.5)]"></div>
                                             <span>{service.tag}</span>
                                         </div>

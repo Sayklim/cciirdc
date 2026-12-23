@@ -73,7 +73,7 @@ const Footer = () => {
                     <div>
                         <div className="mb-5 flex items-start gap-3">
                             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/10 p-2">
-                                <img loading="lazy" decoding="async" src="/logo.png" alt="" className="h-full w-full object-contain" />
+                                <img loading="lazy" decoding="async" src="/logo-96.png" srcSet="/logo-96.png 1x, /logo-192.png 2x" width={48} height={48} alt="" className="h-full w-full object-contain" />
                             </div>
                             <div className="min-w-0">
                                 <p className={cn('text-base font-bold leading-tight text-white', isAmharic && 'Amharic-font')}>

@@ -80,7 +80,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             subtitle: "Enter description here...",
             subtitleAm: "መግለጫ እዚህ ያስገቡ...",
             image: "/images/lab.webp",
-            accent: "text-blue-500"
+            accent: "text-blue-700"
         };
         setContent({ ...content, heroSlides: [...content.heroSlides, newSlide] });
     };
@@ -190,12 +190,12 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 bg-white p-8 rounded-3xl border border-gray-100 shadow-lg">
                 <div>
                     <h2 className="text-2xl font-bold text-[#111111] tracking-tight">Home Page Editor</h2>
-                    <p className="text-xs font-bold text-gray-400 mt-1">Content Editor</p>
+                    <p className="text-xs font-bold text-slate-600 mt-1">Content Editor</p>
                 </div>
                 <div className="flex items-center gap-4 flex-wrap">
                     <div className="flex bg-gray-100 p-1 rounded-2xl">
-                        <button onClick={() => setActiveLang('EN')} className={`px-4 py-2 rounded-xl text-xs font-bold  transition-all  ${activeLang === 'EN' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>EN</button>
-                        <button onClick={() => setActiveLang('AM')} className={`px-4 py-2 rounded-xl text-xs font-bold  transition-all  ${activeLang === 'AM' ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>AM</button>
+                        <button onClick={() => setActiveLang('EN')} className={`px-4 py-2 rounded-xl text-xs font-bold  transition-all  ${activeLang === 'EN' ? 'bg-white text-blue-600 shadow-md' : 'text-slate-600 hover:text-gray-600'}`}>EN</button>
+                        <button onClick={() => setActiveLang('AM')} className={`px-4 py-2 rounded-xl text-xs font-bold  transition-all  ${activeLang === 'AM' ? 'bg-white text-blue-600 shadow-md' : 'text-slate-600 hover:text-gray-600'}`}>AM</button>
                     </div>
                     {!readOnly ? (
                         <button onClick={handleSave} disabled={isSaving} className="flex items-center bg-blue-600 text-white px-5 py-2.5 rounded-2xl shadow-lg shadow-blue-600/20 hover:bg-blue-700 font-bold text-xs transition-all">
@@ -203,7 +203,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             {isSaving ? 'Saving...' : 'Save Changes'}
                         </button>
                     ) : (
-                        <div className="flex items-center gap-2 bg-gray-50 text-gray-400 px-6 py-3 rounded-2xl border border-gray-100 font-bold text-xs">
+                        <div className="flex items-center gap-2 bg-gray-50 text-slate-600 px-6 py-3 rounded-2xl border border-gray-100 font-bold text-xs">
                             <Shield className="h-4 w-4 opacity-50" /> Read-Only
                         </div>
                     )}
@@ -225,7 +225,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                     <button
                         key={tab.id}
                         onClick={() => setActiveSection(tab.id as typeof activeSection)}
-                        className={`px-5 py-2 rounded-2xl text-xs font-bold  transition-all  ${activeSection === tab.id ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'bg-gray-100 text-gray-400 hover:text-gray-600'}`}
+                        className={`px-5 py-2 rounded-2xl text-xs font-bold  transition-all  ${activeSection === tab.id ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'bg-gray-100 text-slate-600 hover:text-gray-600'}`}
                     >
                         {tab.label}
                     </button>
@@ -246,7 +246,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 <Target className="h-8 w-8 text-blue-600" />
                                 <div>
                                     <h3 className="text-xl font-bold text-[#111111] italic tracking-tight italic">Institutional <span className="text-blue-600">Pillars</span></h3>
-                                    <p className="text-xs font-bold text-gray-400 mt-1">Core Organizational Values & Focus Areas</p>
+                                    <p className="text-xs font-bold text-slate-600 mt-1">Core Organizational Values & Focus Areas</p>
                                 </div>
                             </div>
 
@@ -258,7 +258,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         </div>
                                         <div className="grid grid-cols-2 gap-4">
                                             <div className="space-y-2">
-                                                <label className="text-xs font-bold text-gray-400">Title (EN)</label>
+                                                <label className="text-xs font-bold text-slate-600">Title (EN)</label>
                                                 <input aria-label="Title (EN)"
                                                     type="text"
                                                     value={pillar.en}
@@ -267,7 +267,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                 />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-xs font-bold text-gray-400">Title (AM)</label>
+                                                <label className="text-xs font-bold text-slate-600">Title (AM)</label>
                                                 <input aria-label="Title (AM)"
                                                     type="text"
                                                     value={pillar.am}
@@ -277,7 +277,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             </div>
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-bold text-gray-400">Icon Type (Lucide Name)</label>
+                                            <label className="text-xs font-bold text-slate-600">Icon Type (Lucide Name)</label>
                                             <select aria-label="Icon Type (Lucide Name)"
                                                 value={pillar.iconType}
                                                 onChange={(e) => updatePillar(pillar.id, 'iconType', e.target.value)}
@@ -303,15 +303,15 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 <Building2 className="h-8 w-8 text-blue-600" />
                                 <div>
                                     <h3 className="text-xl font-bold text-[#111111] italic tracking-tight">Brand <span className="text-blue-600">Identity</span></h3>
-                                    <p className="text-xs font-bold text-gray-400 mt-1">Global Institutional Branding & Core Identifiers</p>
+                                    <p className="text-xs font-bold text-slate-600 mt-1">Global Institutional Branding & Core Identifiers</p>
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                                 <div className="space-y-6">
-                                    <h4 className="text-xs font-bold text-gray-400 border-b border-gray-100 pb-2">Primary Branding</h4>
+                                    <h4 className="text-xs font-bold text-slate-600 border-b border-gray-100 pb-2">Primary Branding</h4>
                                     <div className="space-y-4">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Company Name (EN)</label>
+                                        <label className="text-xs font-bold text-slate-600 ml-1">Company Name (EN)</label>
                                         <input aria-label="Company Name (EN)"
                                             type="text"
                                             value={brand.companyName}
@@ -320,7 +320,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         />
                                     </div>
                                     <div className="space-y-4">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Company Name (AM)</label>
+                                        <label className="text-xs font-bold text-slate-600 ml-1">Company Name (AM)</label>
                                         <input aria-label="Company Name (AM)"
                                             type="text"
                                             value={brand.companyNameAm}
@@ -331,10 +331,10 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 </div>
 
                                 <div className="space-y-6">
-                                    <h4 className="text-xs font-bold text-gray-400 border-b border-gray-100 pb-2">Visual & Abbreviations</h4>
+                                    <h4 className="text-xs font-bold text-slate-600 border-b border-gray-100 pb-2">Visual & Abbreviations</h4>
                                     <div className="grid grid-cols-2 gap-4">
                                         <div className="space-y-4">
-                                            <label className="text-xs font-bold text-gray-400 ml-1">Abbr (e.g. CCI)</label>
+                                            <label className="text-xs font-bold text-slate-600 ml-1">Abbr (e.g. CCI)</label>
                                             <input aria-label="Abbr (e.g. CCI)"
                                                 type="text"
                                                 value={brand.abbreviation}
@@ -343,7 +343,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             />
                                         </div>
                                         <div className="space-y-4">
-                                            <label className="text-xs font-bold text-gray-400 ml-1">Abbr Alt (e.g. IRDC)</label>
+                                            <label className="text-xs font-bold text-slate-600 ml-1">Abbr Alt (e.g. IRDC)</label>
                                             <input aria-label="Abbr Alt (e.g. IRDC)"
                                                 type="text"
                                                 value={brand.abbreviationAlt}
@@ -362,9 +362,9 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 pt-10 border-t border-gray-100">
                                 <div className="space-y-6">
-                                    <h4 className="text-xs font-bold text-gray-400 border-b border-gray-100 pb-2">Institutional Hierarchy</h4>
+                                    <h4 className="text-xs font-bold text-slate-600 border-b border-gray-100 pb-2">Institutional Hierarchy</h4>
                                     <div className="space-y-4">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Parent Org (EN)</label>
+                                        <label className="text-xs font-bold text-slate-600 ml-1">Parent Org (EN)</label>
                                         <input aria-label="Parent Org (EN)"
                                             type="text"
                                             value={brand.parentOrg}
@@ -373,7 +373,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         />
                                     </div>
                                     <div className="space-y-4">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Parent Org (AM)</label>
+                                        <label className="text-xs font-bold text-slate-600 ml-1">Parent Org (AM)</label>
                                         <input aria-label="Parent Org (AM)"
                                             type="text"
                                             value={brand.parentOrgAm}
@@ -384,9 +384,9 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 </div>
 
                                 <div className="space-y-6">
-                                    <h4 className="text-xs font-bold text-gray-400 border-b border-gray-100 pb-2">Slogan & Taglines</h4>
+                                    <h4 className="text-xs font-bold text-slate-600 border-b border-gray-100 pb-2">Slogan & Taglines</h4>
                                     <div className="space-y-4">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Tagline (EN)</label>
+                                        <label className="text-xs font-bold text-slate-600 ml-1">Tagline (EN)</label>
                                         <input aria-label="Tagline (EN)"
                                             type="text"
                                             value={brand.tagline}
@@ -395,7 +395,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         />
                                     </div>
                                     <div className="space-y-4">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Tagline (AM)</label>
+                                        <label className="text-xs font-bold text-slate-600 ml-1">Tagline (AM)</label>
                                         <input aria-label="Tagline (AM)"
                                             type="text"
                                             value={brand.taglineAm}
@@ -414,7 +414,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 <Rocket className="h-8 w-8 text-blue-600" />
                                 <div>
                                     <h3 className="text-xl font-bold text-[#111111] italic tracking-tight italic">Ethiopia Tamrit <span className="text-blue-600">Protocol</span></h3>
-                                    <p className="text-xs font-bold text-gray-400 mt-1">Industrial Production National Initiative</p>
+                                    <p className="text-xs font-bold text-slate-600 mt-1">Industrial Production National Initiative</p>
                                 </div>
                             </div>
 
@@ -430,7 +430,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 <div className="lg:col-span-8 space-y-8">
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div className="space-y-3">
-                                            <label className="text-xs font-bold text-gray-400 ml-1">Section Title</label>
+                                            <label className="text-xs font-bold text-slate-600 ml-1">Section Title</label>
                                             <input aria-label="Section Title"
                                                 type="text"
                                                 value={isAmharic ? content.ethiopiaTamrit.titleAm : content.ethiopiaTamrit.title}
@@ -440,7 +440,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             />
                                         </div>
                                         <div className="space-y-3">
-                                            <label className="text-xs font-bold text-gray-400 ml-1">Phase Status / Tagline</label>
+                                            <label className="text-xs font-bold text-slate-600 ml-1">Phase Status / Tagline</label>
                                             <input aria-label="Phase Status / Tagline"
                                                 type="text"
                                                 value={isAmharic ? content.ethiopiaTamrit.subtitleAm : content.ethiopiaTamrit.subtitle}
@@ -452,18 +452,18 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     </div>
 
                                     <div className="space-y-3">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Description</label>
+                                        <label className="text-xs font-bold text-slate-600 ml-1">Description</label>
                                         <textarea aria-label="Description"
                                             rows={4}
                                             value={isAmharic ? content.ethiopiaTamrit.descriptionAm : content.ethiopiaTamrit.description}
                                             onChange={(e) => setContent({ ...content, ethiopiaTamrit: { ...content.ethiopiaTamrit, [isAmharic ? 'descriptionAm' : 'description']: e.target.value } })}
                                             readOnly={readOnly}
-                                            className={`w-full bg-gray-50 border border-gray-100 rounded-2xl p-6 text-sm font-bold text-gray-500 leading-relaxed resize-none focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                            className={`w-full bg-gray-50 border border-gray-100 rounded-2xl p-6 text-sm font-bold text-slate-600 leading-relaxed resize-none focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                         />
                                     </div>
 
                                     <div className="space-y-3">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Button Label</label>
+                                        <label className="text-xs font-bold text-slate-600 ml-1">Button Label</label>
                                         <input aria-label="Button Label"
                                             type="text"
                                             value={isAmharic ? content.ethiopiaTamrit.buttonTextAm : content.ethiopiaTamrit.buttonText}
@@ -480,7 +480,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                     {activeSection === 'hero' && (
                         <div className="space-y-8">
                             <div className="flex justify-between items-center bg-gray-50/50 p-6 rounded-2xl border border-gray-100">
-                                <h3 className="text-xs font-bold text-gray-400 flex items-center">
+                                <h3 className="text-xs font-bold text-slate-600 flex items-center">
                                     <Layout className="h-5 w-5 mr-4" /> Hero Slides
                                 </h3>
                                 <button
@@ -495,7 +495,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                 {content.heroSlides.map((slide, idx) => (
                                     <div key={slide.id} className="relative p-10 bg-gray-50 border border-gray-100 rounded-2xl group hover:bg-white hover:shadow-2xl transition-all">
                                         <div className="absolute top-8 right-8 flex space-x-3 z-10">
-                                            <span className="h-10 px-4 bg-white border border-gray-100 rounded-xl flex items-center justify-center text-xs font-bold text-gray-400 shadow-sm">SLIDE-0{idx + 1}</span>
+                                            <span className="h-10 px-4 bg-white border border-gray-100 rounded-xl flex items-center justify-center text-xs font-bold text-slate-600 shadow-sm">SLIDE-0{idx + 1}</span>
                                             <button aria-label="Delete"
                                                 onClick={() => deleteSlide(slide.id)}
                                                 className="h-10 w-10 bg-white text-red-500 rounded-xl flex items-center justify-center hover:bg-red-50 transition-all shadow-sm border border-gray-100"
@@ -515,7 +515,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             </div>
                                             <div className="lg:col-span-8 space-y-6">
                                                 <div className="space-y-3">
-                                                    <label className="text-xs font-bold text-gray-400 ml-1">Main Heading</label>
+                                                    <label className="text-xs font-bold text-slate-600 ml-1">Main Heading</label>
                                                     <input aria-label="Main Heading"
                                                         type="text"
                                                         value={isAmharic ? slide.titleAm : slide.title}
@@ -525,13 +525,13 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                     />
                                                 </div>
                                                 <div className="space-y-3">
-                                                    <label className="text-xs font-bold text-gray-400 ml-1">Description</label>
+                                                    <label className="text-xs font-bold text-slate-600 ml-1">Description</label>
                                                     <textarea aria-label="Description"
                                                         rows={2}
                                                         value={isAmharic ? slide.subtitleAm : slide.subtitle}
                                                         onChange={(e) => updateSlide(slide.id, isAmharic ? 'subtitleAm' : 'subtitle', e.target.value)}
                                                         readOnly={readOnly}
-                                                        className={`w-full bg-white border border-gray-100 rounded-2xl p-6 text-sm font-bold text-gray-500 leading-relaxed resize-none italic focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                        className={`w-full bg-white border border-gray-100 rounded-2xl p-6 text-sm font-bold text-slate-600 leading-relaxed resize-none italic focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                                     />
                                                 </div>
                                             </div>
@@ -598,13 +598,13 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         value={isAmharic ? (content.rdDescAm || '') : (content.rdDesc || '')}
                                         onChange={(e) => setContent({ ...content, [isAmharic ? 'rdDescAm' : 'rdDesc']: e.target.value })}
                                         readOnly={readOnly}
-                                        className={`w-full bg-white border border-gray-100 rounded-xl px-6 py-4 text-sm font-bold text-gray-500 focus:ring-2 focus:ring-blue-600/10 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                        className={`w-full bg-white border border-gray-100 rounded-xl px-6 py-4 text-sm font-bold text-slate-600 focus:ring-2 focus:ring-blue-600/10 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                     />
                                 </div>
                             </div>
 
                             <div className="flex justify-between items-center bg-gray-50/50 p-6 rounded-2xl border border-gray-100">
-                                <h3 className="text-xs font-bold text-gray-400 flex items-center">
+                                <h3 className="text-xs font-bold text-slate-600 flex items-center">
                                     <Cpu className="h-5 w-5 mr-4 text-blue-600" /> {isAmharic ? content.rdTitleAm : content.rdTitle}
                                 </h3>
                                 <button
@@ -617,7 +617,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50/50 p-6 rounded-2xl border border-gray-100">
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold text-gray-400 ml-1">Button Text (e.g. View Project)</label>
+                                    <label className="text-xs font-bold text-slate-600 ml-1">Button Text (e.g. View Project)</label>
                                     <input aria-label="Button Text (e.g. View Project)"
                                         type="text"
                                         value={isAmharic ? (content.viewProjectTextAm || '') : (content.viewProjectText || '')}
@@ -641,7 +641,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         <div className="space-y-6 relative z-0">
                                             <div className="flex gap-4">
                                                 <div className="flex-grow space-y-2">
-                                                    <label className="text-xs font-bold text-gray-400 ml-1">Identity</label>
+                                                    <label className="text-xs font-bold text-slate-600 ml-1">Identity</label>
                                                     <input aria-label="Identity"
                                                         type="text"
                                                         value={isAmharic ? (work.titleAm || '') : (work.title || '')}
@@ -651,7 +651,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                     />
                                                 </div>
                                                 <div className="w-1/3 space-y-2">
-                                                    <label className="text-xs font-bold text-gray-400 ml-1">Class</label>
+                                                    <label className="text-xs font-bold text-slate-600 ml-1">Class</label>
                                                     <input aria-label="Class"
                                                         type="text"
                                                         value={isAmharic ? (work.tagAm || '') : (work.tag || '')}
@@ -662,13 +662,13 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                 </div>
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-xs font-bold text-gray-400 ml-1">Description</label>
+                                                <label className="text-xs font-bold text-slate-600 ml-1">Description</label>
                                                 <textarea aria-label="Description"
                                                     rows={4}
                                                     value={isAmharic ? (work.descriptionAm || '') : (work.description || '')}
                                                     onChange={(e) => updateRDWork(work.id, isAmharic ? 'descriptionAm' : 'description', e.target.value)}
                                                     readOnly={readOnly}
-                                                    className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-5 py-4 text-sm font-bold text-gray-500 leading-relaxed resize-none focus:ring-1 focus:ring-blue-600/30 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                    className={`w-full bg-white border border-gray-100 shadow-sm rounded-2xl px-5 py-4 text-sm font-bold text-slate-600 leading-relaxed resize-none focus:ring-1 focus:ring-blue-600/30 outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                                 />
                                             </div>
                                         </div>
@@ -680,14 +680,14 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                     {activeSection === 'strategy' && (
                         <div className="space-y-12">
-                            <h3 className="text-xs font-bold text-gray-400 flex items-center">
+                            <h3 className="text-xs font-bold text-slate-600 flex items-center">
                                 <Target className="h-5 w-5 mr-4 text-blue-600" /> Strategy Section
                             </h3>
 
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                                 <div className="space-y-8">
                                     <div className="space-y-3">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Tag / Label</label>
+                                        <label className="text-xs font-bold text-slate-600 ml-1">Tag / Label</label>
                                         <input aria-label="Tag / Label"
                                             type="text"
                                             value={isAmharic ? (content.strategy.missionDirectiveAm || '') : (content.strategy.missionDirective || '')}
@@ -697,7 +697,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         />
                                     </div>
                                     <div className="space-y-3">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Strategic Title</label>
+                                        <label className="text-xs font-bold text-slate-600 ml-1">Strategic Title</label>
                                         <input aria-label="Strategic Title"
                                             type="text"
                                             value={isAmharic ? (content.strategy.titleAm || '') : (content.strategy.title || '')}
@@ -707,7 +707,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         />
                                     </div>
                                     <div className="space-y-3">
-                                        <label className="text-xs font-bold text-gray-400 ml-1">Summary</label>
+                                        <label className="text-xs font-bold text-slate-600 ml-1">Summary</label>
                                         <textarea aria-label="Summary"
                                             rows={4}
                                             value={isAmharic ? (content.strategy.descAm || '') : (content.strategy.desc || '')}
@@ -747,7 +747,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                 value={isAmharic ? (content.strategy.aiDescAm || '') : (content.strategy.aiDesc || '')}
                                                 onChange={(e) => updateHeader(isAmharic ? 'aiDescAm' : 'aiDesc', e.target.value)}
                                                 readOnly={readOnly}
-                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-xs font-bold text-gray-500 leading-relaxed resize-none outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-xs font-bold text-slate-600 leading-relaxed resize-none outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                             />
                                         </div>
                                         <div className="p-6 bg-gray-50 rounded-3xl border border-gray-100 space-y-4">
@@ -779,14 +779,14 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                                 value={isAmharic ? (content.strategy.dataDescAm || '') : (content.strategy.dataDesc || '')}
                                                 onChange={(e) => updateHeader(isAmharic ? 'dataDescAm' : 'dataDesc', e.target.value)}
                                                 readOnly={readOnly}
-                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-xs font-bold text-gray-500 leading-relaxed resize-none outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                                className={`w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-xs font-bold text-slate-600 leading-relaxed resize-none outline-none ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                             />
                                         </div>
                                     </div>
 
                                     <div className="grid grid-cols-2 gap-4 bg-white/50 p-6 rounded-3xl border border-gray-100">
                                         <div className="space-y-2">
-                                            <label className="text-xs font-bold text-gray-400">Explore Button Text</label>
+                                            <label className="text-xs font-bold text-slate-600">Explore Button Text</label>
                                             <input aria-label="Explore Button Text"
                                                 type="text"
                                                 value={isAmharic ? (content.strategy.exploreRoadmapTextAm || '') : (content.strategy.exploreRoadmapText || '')}
@@ -796,7 +796,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-bold text-gray-400">Phase Status Label</label>
+                                            <label className="text-xs font-bold text-slate-600">Phase Status Label</label>
                                             <input aria-label="Phase Status Label"
                                                 type="text"
                                                 value={isAmharic ? (content.strategy.phaseLabelAm || '') : (content.strategy.phaseLabel || '')}
@@ -806,7 +806,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-bold text-gray-400">Research Hub Label</label>
+                                            <label className="text-xs font-bold text-slate-600">Research Hub Label</label>
                                             <input aria-label="Research Hub Label"
                                                 type="text"
                                                 value={isAmharic ? (content.strategy.aiModuleLabelAm || '') : (content.strategy.aiModuleLabel || '')}
@@ -816,7 +816,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-bold text-gray-400">Technical Backbone Label</label>
+                                            <label className="text-xs font-bold text-slate-600">Technical Backbone Label</label>
                                             <input aria-label="Technical Backbone Label"
                                                 type="text"
                                                 value={isAmharic ? (content.strategy.dataFabricLabelAm || '') : (content.strategy.dataFabricLabel || '')}
@@ -841,7 +841,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                         <div className="absolute top-0 right-0 w-48 h-48 bg-blue-600/10 blur-[80px]"></div>
                                         <div className="relative z-10">
                                             <div className="flex justify-between items-center mb-6">
-                                                <label className="text-xs font-bold text-blue-500">Phase Completion %</label>
+                                                <label className="text-xs font-bold text-blue-700">Phase Completion %</label>
                                                 <span className="text-3xl font-bold italic">{content.strategy.phaseProgress}%</span>
                                             </div>
                                             <input aria-label="Phase completion percentage"
@@ -884,7 +884,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                             </div>
 
                             <div className="flex justify-between items-center bg-gray-50/50 p-6 rounded-2xl border border-gray-100">
-                                <h3 className="text-xs font-bold text-gray-400 flex items-center">
+                                <h3 className="text-xs font-bold text-slate-600 flex items-center">
                                     <Users className="h-5 w-5 mr-4 text-blue-600" /> {isAmharic ? content.alliancesSubtitleAm : content.alliancesSubtitle}
                                 </h3>
                                 <button
@@ -939,13 +939,13 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                     )}
                     {activeSection === 'feedback' && (
                         <div className="space-y-10">
-                            <h3 className="text-xs font-bold text-gray-400 flex items-center">
+                            <h3 className="text-xs font-bold text-slate-600 flex items-center">
                                 <Activity className="h-5 w-5 mr-4 text-blue-600" /> Feedback Section
                             </h3>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                                 <div className="space-y-3">
-                                    <label className="text-xs font-bold text-gray-400 ml-1">Section Title</label>
+                                    <label className="text-xs font-bold text-slate-600 ml-1">Section Title</label>
                                     <input aria-label="Section Title"
                                         type="text"
                                         value={isAmharic ? (content.feedback.titleAm || '') : (content.feedback.title || '')}
@@ -955,20 +955,20 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     />
                                 </div>
                                 <div className="space-y-3">
-                                    <label className="text-xs font-bold text-gray-400 ml-1">Rate Us Label</label>
+                                    <label className="text-xs font-bold text-slate-600 ml-1">Rate Us Label</label>
                                     <input aria-label="Rate Us Label"
                                         type="text"
                                         value={isAmharic ? (content.feedback.rateUsAm || '') : (content.feedback.rateUs || '')}
                                         onChange={(e) => updateFeedback(isAmharic ? 'rateUsAm' : 'rateUs', e.target.value)}
                                         readOnly={readOnly}
-                                        className={`w-full bg-gray-50 border border-gray-100 rounded-2xl px-6 py-5 text-sm font-bold text-gray-500   outline-none focus:ring-1 focus:ring-blue-600/30 ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                        className={`w-full bg-gray-50 border border-gray-100 rounded-2xl px-6 py-5 text-sm font-bold text-slate-600   outline-none focus:ring-1 focus:ring-blue-600/30 ${isAmharic ? 'Amharic-font' : ''} ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
                                     />
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-gray-50/50 p-6 rounded-3xl border border-gray-100">
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold text-gray-400">Name Label</label>
+                                    <label className="text-xs font-bold text-slate-600">Name Label</label>
                                     <input aria-label="Name Label"
                                         type="text"
                                         value={isAmharic ? (content.feedback.fullNameLabelAm || '') : (content.feedback.fullNameLabel || '')}
@@ -978,7 +978,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold text-gray-400">Email Label</label>
+                                    <label className="text-xs font-bold text-slate-600">Email Label</label>
                                     <input aria-label="Email Label"
                                         type="text"
                                         value={isAmharic ? (content.feedback.emailLabelAm || '') : (content.feedback.emailLabel || '')}
@@ -988,7 +988,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold text-gray-400">Message Label</label>
+                                    <label className="text-xs font-bold text-slate-600">Message Label</label>
                                     <input aria-label="Message Label"
                                         type="text"
                                         value={isAmharic ? (content.feedback.messageLabelAm || '') : (content.feedback.messageLabel || '')}
@@ -998,7 +998,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold text-gray-400">Submit Text</label>
+                                    <label className="text-xs font-bold text-slate-600">Submit Text</label>
                                     <input aria-label="Submit Text"
                                         type="text"
                                         value={isAmharic ? (content.feedback.submitButtonTextAm || '') : (content.feedback.submitButtonText || '')}
@@ -1026,17 +1026,17 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                     {activeSection === 'labels' && (
                         <div className="space-y-12">
-                            <h3 className="text-xs font-bold text-gray-400 flex items-center">
+                            <h3 className="text-xs font-bold text-slate-600 flex items-center">
                                 <Layout className="h-5 w-5 mr-4 text-blue-600" /> Section Headings & Labels
                             </h3>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                                 {/* News Section */}
                                 <div className="p-8 bg-gray-50 rounded-3xl border border-gray-100 space-y-6">
-                                    <p className="text-xs font-bold text-gray-400 ml-1">News Section (Latest Updates)</p>
+                                    <p className="text-xs font-bold text-slate-600 ml-1">News Section (Latest Updates)</p>
                                     <div className="space-y-4">
                                         <div className="space-y-2">
-                                            <label className="text-xs font-bold text-gray-400 ml-1">Title (EN)</label>
+                                            <label className="text-xs font-bold text-slate-600 ml-1">Title (EN)</label>
                                             <input aria-label="Title (EN)"
                                                 type="text"
                                                 value={content.labels?.updatesTitle || ''}
@@ -1045,7 +1045,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-bold text-gray-400 ml-1">Title (AM)</label>
+                                            <label className="text-xs font-bold text-slate-600 ml-1">Title (AM)</label>
                                             <input aria-label="Title (AM)"
                                                 type="text"
                                                 value={content.labels?.updatesTitleAm || ''}
@@ -1058,10 +1058,10 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
 
                                 {/* R&D Section */}
                                 <div className="p-8 bg-gray-50 rounded-3xl border border-gray-100 space-y-6">
-                                    <p className="text-xs font-bold text-gray-400 ml-1">Research Hub Badge</p>
+                                    <p className="text-xs font-bold text-slate-600 ml-1">Research Hub Badge</p>
                                     <div className="space-y-4">
                                         <div className="space-y-2">
-                                            <label className="text-xs font-bold text-gray-400 ml-1">Badge Text (EN)</label>
+                                            <label className="text-xs font-bold text-slate-600 ml-1">Badge Text (EN)</label>
                                             <input aria-label="Badge Text (EN)"
                                                 type="text"
                                                 value={content.labels?.rdBadge || ''}
@@ -1070,7 +1070,7 @@ const HomeManager = ({ readOnly = false }: { readOnly?: boolean }) => {
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-bold text-gray-400 ml-1">Badge Text (AM)</label>
+                                            <label className="text-xs font-bold text-slate-600 ml-1">Badge Text (AM)</label>
                                             <input aria-label="Badge Text (AM)"
                                                 type="text"
                                                 value={content.labels?.rdBadgeAm || ''}
